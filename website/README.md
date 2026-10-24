@@ -2,7 +2,7 @@
 
 The project site, published at <https://brendanjmeade.github.io/mhs/>.
 
-Astro, ten pages, no framework runtime. Built and deployed by
+Astro, eleven pages, no framework runtime. Built and deployed by
 `.github/workflows/deploy-website.yml` on every push to `main` that touches
 `website/`. The workflow passes `SITE` and `BASE`, deriving the base path from
 the repository name, so `astro.config.mjs`'s defaults exist only for `npm run
@@ -45,6 +45,7 @@ python studies/active_fractal/onfault.py solve && ... field --k 1 && ... payload
 python studies/active_fractal/onfault.py thresholds                                 # /avalanche/, the opening figure
 python studies/active_fractal/avalanche.py assemble A && ... run A && ... lcp A && ... figure   # /avalanche/, per variant
 python studies/active_fractal/taiwan.py assemble && ... assemble --form galerkin && ... run && ... figure && ... payload   # /taiwan/
+python studies/active_fractal/taiwan_system.py assemble && ... run && ... collect && ... figure && ... payload   # /taiwan_system/
 ```
 
 The avalanche page is prose and four PNG figures in `src/figures/`, written

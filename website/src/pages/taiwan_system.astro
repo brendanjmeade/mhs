@@ -1,0 +1,320 @@
+---
+import Base from "../layouts/Base.astro";
+import About from "../components/About.astro";
+import sweepFig from "../figures/taiwan_system_sweep.png";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const sections = [
+  { id: "the-system-and-the-meshes", label: "The system and the meshes" },
+  { id: "what-is-swept", label: "What is swept" },
+  { id: "what-the-sweep-says", label: "What the sweep says" },
+  { id: "what-this-is-not", label: "What this is not" },
+  { id: "reproducing-it", label: "Reproducing it" },
+];
+---
+<Base
+  title="mhs — Taiwan system"
+  description="Sixty-five seismogenic structures of the Taiwan Earthquake Model in one half space under the Longitudinal Valley Fault page's sweep of regional stress tensors: the static Coulomb LCP's slip, activation load and rake on 20,944 elements, with every structure loading every other, two effective-stress models, two slip rules, loads to six times the first failure."
+  current="taiwan_system"
+>
+  <Fragment slot="sidebar">
+    <h1>Taiwan system<span class="sub">sixty-five structures under one sweep of stress tensors</span></h1>
+    <p>
+      The <a href={`${base}taiwan/`}>Taiwan page</a> loads one fault. This
+      page loads the system it belongs to: every seismogenic structure of
+      the Taiwan Earthquake Model except the plate interface, 65 meshes and
+      20,944 triangles in one half space, 28,000&nbsp;km&sup2; of fault
+      surface along 1,480&nbsp;km of trace, from the vertical faults of the
+      north to the 15&deg; thrusts of the west, under the same seventy
+      regional stress tensors, the same two effective-stress models and
+      the same two slip rules. Every structure now loads every other, so
+      the maps carry the shadows and the transfers the single fault could
+      not.
+    </p>
+    <p>
+      What is painted is one value per element: the slip at three times the
+      first failure, the load at which the element first slipped, the rake
+      of that slip, or the rake the tensor imposes. The legend says how many
+      of the 65 structures are half active under the chosen tensor, and the
+      figure says which structures fail first, at which azimuth, and what
+      the rest of the system does to the Longitudinal Valley Fault.
+    </p>
+    <nav class="toc">
+      <h3>Contents</h3>
+      <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ol>
+    </nav>
+    <hr />
+    <p class="contact">
+      Produced by <code>studies/active_fractal/taiwan_system.py</code> on
+      the <a href={`${base}taiwan/`}>Taiwan page</a>&rsquo;s inputs and
+      solvers. The meshes are the user&rsquo;s, of the Taiwan Earthquake
+      Model seismogenic structures, used as supplied.
+    </p>
+    <About />
+  </Fragment>
+
+  <div id="viewer" class="onfault">
+    <div class="panel">
+      <label data-ctl="rake"><span>slip rule</span></label>
+      <label data-ctl="theta"><span>S<sub>Hmax</sub> azimuth</span></label>
+      <label data-ctl="r"><span>regime r</span></label>
+      <label data-ctl="model"><span>effective stress</span></label>
+    </div>
+    <div class="panel">
+      <label data-ctl="metric"><span>metric</span></label>
+      <label data-ctl="load"><span>load</span></label>
+      <div class="rng" data-ctl="window"><span class="lbl">window</span></div>
+    </div>
+    <div data-canvas class="canvas" aria-label="Sixty-five Taiwan fault structures coloured by the static LCP's slip, activation load or rake, one value per element"></div>
+    <div data-bar class="bar"></div>
+    <p data-legend class="legend"></p>
+    <div class="panel">
+      <label data-ctl="mark"><span>mark saturated</span></label>
+      <label data-ctl="wire"><span>element edges</span></label>
+      <span class="lbl">view</span>
+      <span class="btns" data-ctl="view"></span>
+      <span class="btns" data-ctl="shot"></span>
+      <label data-ctl="publication"><span>publication view</span></label>
+    </div>
+    <p data-status class="status">loading&hellip;</p>
+  </div>
+
+  <h2 id="the-system-and-the-meshes">The system and the meshes</h2>
+  <p>
+    The Taiwan Earthquake Model describes the island&rsquo;s seismogenic
+    structures as 66 surfaces. One of them, the Ryukyu&ndash;Nankai plate
+    interface, is 2,000&nbsp;km long and not a Taiwan fault, and it is left
+    out; the other 65 are here, between longitudes 120.1&deg; and 122.0&deg;
+    and latitudes 21.8&deg; and 25.3&deg;, in the frame of the Taiwan page:
+    x east and y north in kilometres from the junction of the two
+    Longitudinal Valley Fault segments, z up, the surface at zero. The
+    system spans 129&nbsp;km east&ndash;west and 203&nbsp;km north&ndash;south
+    and reaches 20&nbsp;km down. Eight structures dip under 20&deg;, the
+    low-angle thrusts of the western foothills; seventeen dip between 20&deg;
+    and 45&deg;; twenty-eight between 45&deg; and 80&deg;, the Longitudinal
+    Valley Fault among them; and twelve are vertical. The largest is the
+    2,600&nbsp;km&sup2; thrust of the west, the two Longitudinal Valley
+    segments are the second and fifth, and the smallest has 54 elements.
+  </p>
+  <p>
+    The meshes are used as supplied, with a median edge of 1.85&nbsp;km;
+    one mollification width of a tenth of the median edge, 0.185&nbsp;km,
+    serves every structure, and the free surface is folded into the kernel
+    as on the <a href={`${base}onfault/`}>on-fault page</a>. Three things
+    about the facets had to be settled that the single fault never raised.
+    The package takes the slip jump across each
+    triangle&rsquo;s vertex-order normal and builds its strike and dip frame
+    from the same normal flipped upward, so a triangle wound downward has
+    the sign of its own self-interaction reversed and the matrix is refused;
+    every triangle is therefore wound upward, and on the twelve vertical
+    structures, whose facets tilt a fraction of a degree either way, this
+    makes the sign of the dip component of the painted rake a per-facet
+    convention (the solve is unaffected: each element&rsquo;s slip and
+    traction live in its own frame). Forty-seven triangles of the
+    low-angle thrusts lie entirely in the free surface, where the mesher
+    laid the trace flat: slip there has no traction, their self-interaction
+    is exactly zero and the complementarity problem would be singular, so
+    they are dropped, 8&nbsp;km&sup2; of 28,000. And the method has a
+    resolution floor, the mollification width itself, which the supplied
+    meshes go under in two ways: 572 slivers are thinner than it, down to
+    36&nbsp;m&sup2; and 0.6&nbsp;m of altitude, and 60 facets reach less
+    than one width below the surface, among them a fan of one-degree
+    triangles 10&nbsp;m deep. The first assembled matrix kept them, and on
+    exactly those facets the symmetrised operator was not positive
+    definite (the next section says what that cost), so every facet
+    thinner than the width or shallower than it is dropped: 579 triangles,
+    33&nbsp;km&sup2;, 0.12&nbsp;% of the area, leaving 20,944. Twenty-nine
+    buried triangles are exactly horizontal; on those the strike is east by
+    convention and the painted rake means nothing.
+  </p>
+
+  <h2 id="what-is-swept">What is swept</h2>
+  <p>
+    The tensors, the friction, the effective-stress models, the loads and
+    the two slip rules are the <a href={`${base}taiwan/#the-tensors`}>Taiwan
+    page</a>&rsquo;s, unchanged: the most compressive axis horizontal at
+    seven azimuths from 90&deg; to 150&deg;, a regime from pure thrust to
+    pure strike-slip in five steps, friction 0.6, an effective normal stress
+    of 150&nbsp;MPa everywhere or lithostatic minus a pore ratio of 0.4, and
+    a scan from &lambda;<sub>0</sub>, the load at which the best-oriented
+    element of the whole system reaches its strength with no interaction,
+    to six times it, under the fixed rake and the free one. One kernel,
+    the Galerkin one of the <a href={`${base}taiwan/#what-is-solved`}>Taiwan
+    page</a>, and here it is not a choice. The collocation operator, which
+    drew the same map as the other two on the Longitudinal Valley Fault
+    alone, is far from symmetric on the system: the smallest eigenvalue of
+    its area-weighted symmetric part is &minus;0.58 of the median diagonal,
+    projected Gauss&ndash;Seidel grows its residual tenfold every eight
+    sweeps on the thrust tensors, and the active-set solver cycles. The
+    Galerkin operator is symmetric by construction and positive definite
+    by the elastic energy argument wherever the quadrature resolves the
+    smeared slip, which is what the resolution floor above enforces: with
+    the sub-width facets in, a dense block of the operator on them had three
+    negative eigenvalues and one free-rake scan ran away at 6&nbsp;&lambda;<sub>0</sub>;
+    without them the full 41,888-square symmetric part has its smallest
+    eigenvalue at +0.37, a hundredth of the median diagonal, measured by
+    Lanczos. On that operator the fixed-rake problem is a strictly convex
+    quadratic programme and the free-rake one a strongly convex cone
+    problem, and projected Gauss&ndash;Seidel converges by theorem, so it is
+    the only solver used. The matrix is 20,944 by 20,944 elements by three
+    traction components by two slip components, 19.6&nbsp;GiB, assembled
+    once in sixteen hours on sixteen workers and shared by memory map
+    between twelve, each of which takes one tensor&rsquo;s scan of thirteen
+    loads as a task: 140 scans, 1,820 solves.
+  </p>
+  <p>
+    What changes is that every element&rsquo;s slip now loads every other
+    element of the system, not only its own fault. A structure may be
+    brought to failure by its neighbours&rsquo; slip before the regional
+    load alone would do it, or held below failure in their shadow; the
+    Taiwan page&rsquo;s <a href={`${base}taiwan/#what-the-sweep-says`}>numbers
+    for the Longitudinal Valley Fault alone</a> are the control, and the
+    figure&rsquo;s last panel puts the two side by side. Where two
+    structures pass within a mollification width of each other (18 pairs
+    of element centroids, 312 within two and a half widths) the operator
+    carries a slip mode of almost no energy, positive but soft, and that
+    is where the largest slips and the slowest sweeps are.
+  </p>
+
+  <h2 id="what-the-sweep-says">What the sweep says</h2>
+  <figure class="panels">
+    <img src={sweepFig.src} alt="Five panels: first-failure load, half-active load of the system for both stress models, a heat map of the load at which each structure is half active, and the Longitudinal Valley Fault's half-active load inside the system against alone" />
+    <figcaption>
+      <b>The system in five panels.</b> <b>a</b> the first-failure load
+      &lambda;<sub>0</sub> of the whole system against the azimuth of the
+      most compressive axis, one line per regime. <b>b</b>, <b>c</b> the load
+      at which half the system&rsquo;s area is slipping, uniform and
+      lithostatic effective stress, solid for the free rake and dashed for
+      the fixed one. <b>d</b> for every structure (rows, by mesh number) and
+      every tensor (columns, azimuth by regime), the load in MPa at which half
+      of that structure is active, fixed rake, uniform model; grey where it
+      is not by 6&nbsp;&lambda;<sub>0</sub>. <b>e</b> the load at which half
+      the Longitudinal Valley Fault is active inside the system against the
+      same load on the Taiwan page, where it is alone, one point per tensor,
+      rule and model.
+    </figcaption>
+  </figure>
+  <p>
+    <b>Every solve converged, by the solver the theorem covers.</b> The
+    1,820 solves of the 140 scans all converged under projected
+    Gauss&ndash;Seidel alone, none fell to a Newton step and none ran away:
+    255 sweeps per solve at the median and 867 at most, on the operator
+    whose unreduced version had sent one free-rake scan to infinity. A
+    fixed-rake scan of thirteen loads took ten minutes at the median, a
+    free-rake scan 1.7 hours; 110 processor-hours in all, ten hours of wall
+    clock on twelve workers sharing the matrix.
+  </p>
+  <p>
+    <b>The system is not choosy about azimuth; the single fault was.</b> On
+    the Taiwan page the fault-normal thrust was the hardest tensor and the
+    oblique strike-slip the easiest, a factor of 2.5 apart. With 65
+    structures at every strike and dip something is always well oriented,
+    and the load at which half of the system&rsquo;s area slips depends on
+    the regime and barely on the azimuth: 158&ndash;186&nbsp;MPa for the
+    thrust tensor, 188&ndash;234 at r&nbsp;=&nbsp;0.25, 207&ndash;219 at
+    r&nbsp;=&nbsp;0.5, which is 1.3&ndash;1.8 times &lambda;<sub>0</sub>
+    throughout (panel b). The strike-slip-like tensors see a different
+    system: at r&nbsp;=&nbsp;0.75 half the area is reached only between
+    390 and 770&nbsp;MPa and at azimuth 110 not at all, and the pure
+    strike-slip tensor reaches it only at azimuth 150, at 623&nbsp;MPa. At
+    three times &lambda;<sub>0</sub> the thrust-like tensors have
+    67&ndash;85&nbsp;% of the area slipping and the strike-slip tensor
+    17&ndash;37&nbsp;%; by six times, 84&nbsp;% at the median and never
+    more than 92&nbsp;%, so under every tensor a tenth of the system is
+    misoriented or shadowed. Under the lithostatic model the shallow rows
+    are so weak that half the area is already slipping at the uniform
+    model&rsquo;s &lambda;<sub>0</sub> for every thrust-like tensor
+    (panel c): there the quoted load is &lambda;<sub>0</sub> itself.
+  </p>
+  <p>
+    <b>Who carries the moment.</b> Under the fault-normal thrust at
+    azimuth 110 the low-angle thrusts of the west take it: structure 55
+    alone carries 23&nbsp;% of the moment at 3&nbsp;&lambda;<sub>0</sub>,
+    50 another 14&nbsp;%, then 19, 23 and 10, and the Longitudinal Valley
+    Fault none at all. Under the strike-slip tensor at the same azimuth
+    the vertical and steep structures of the north take over, 63 with
+    18&nbsp;%, then 22, 48 and 57, and the Longitudinal Valley Fault
+    0.7&nbsp;%. Only under the strike-slip tensor at azimuth 150 does the
+    Longitudinal Valley Fault lead, 24&nbsp;% of the moment, with 61, the
+    long north-striking structure beside it, at 23&nbsp;%. In the heat map
+    (panel d) three structures are half active under every tensor and
+    none stays grey under all of them; the earliest at the median over
+    tensors are 8, 24, 27 and 18 at about 170&nbsp;MPa, the latest 36,
+    31, 40, 49 and 41, the northern half of the Longitudinal Valley
+    Fault, at 410&ndash;440.
+  </p>
+  <p>
+    <b>The system makes the Longitudinal Valley Fault harder, never
+    easier.</b> Panel e puts the fault&rsquo;s half-active load inside the
+    system against its load alone on the Taiwan page, tensor by tensor.
+    Every point lies on or above the line: the ratio is 1.14 at the median
+    under the uniform model and 1.27 under the lithostatic, 1.47 and 1.90
+    at most, and at three times &lambda;<sub>0</sub> the fault&rsquo;s
+    active fraction is 0.27 inside the system at the median against 0.37
+    alone, lower by up to 0.30 and never higher by more than 0.001. The
+    structures that fail first, at 135&ndash;185&nbsp;MPa against the
+    fault&rsquo;s own 190&ndash;480, unload it: this is the stress shadow
+    of the whole-system solve, larger than anything the single-fault page
+    could show. (The alone values are the Taiwan page&rsquo;s collocation
+    kernel, whose Galerkin values differ by 2&nbsp;%; the comparison is
+    good to that.)
+  </p>
+  <p>
+    <b>The free rake adds moment, not area, as on the single fault.</b>
+    Letting the slip direction go moves the half-active loads by at most
+    3&nbsp;% and the active fraction at 3&nbsp;&lambda;<sub>0</sub> by at
+    most 0.015, and rotates the slip by 2&nbsp;degrees at the area-median
+    and 7 at the 90th percentile (2.4 and 9 under the lithostatic model).
+    The moment rises by 9&nbsp;% at the median, least (3&nbsp;%) at
+    r&nbsp;=&nbsp;0.75 and azimuth 110 and most (17&ndash;27&nbsp;%) for
+    the pure thrust, which is oblique to much of the system: the rake is
+    the tensor&rsquo;s, and the free rule lets the obliquely loaded
+    structures slip a little further along it.
+  </p>
+  <p>
+    <b>Magnitudes, and the floor.</b> Three times &lambda;<sub>0</sub> is
+    a static load of 350&ndash;480&nbsp;MPa of maximum shear, so the slips
+    are not earthquakes: 34&nbsp;m at the median active element,
+    160&nbsp;m at the 99th percentile and 257&nbsp;m at most, on the
+    interior of the 15&deg; thrust 55, and up to a kilometre at six times
+    &lambda;<sub>0</sub> under the free rake. The largest slips sit on
+    full-width elements of the largest low-angle structure, not on
+    slivers: the resolution floor took the collocation kernel&rsquo;s
+    2&nbsp;km slips on 40&nbsp;m slivers with it. Against the unreduced
+    system&rsquo;s 80 completed fixed-rake scans, dropping the 579
+    sub-width facets, 0.12&nbsp;% of the area, moved the active fraction
+    by at most 0.002, the half-active loads by at most 0.5&nbsp;% and the
+    moment by 1&nbsp;%; against the four collocation scans that
+    converged, the active fraction agrees to 0.001 and the Galerkin
+    moment is 7&nbsp;% lower, as on the single fault.
+  </p>
+
+  <h2 id="what-this-is-not">What this is not</h2>
+  <ul>
+    <li>Not a model of Taiwan&rsquo;s loading: the plate interface is left
+      out, the load is one uniform regional stress on every structure at
+      once, and there is no time, no geodesy and no geologic rate.</li>
+    <li>Not an absolute stress: everything is quoted relative to the
+      system&rsquo;s own first failure or in MPa of maximum shear, and the
+      150&nbsp;MPa and the pore ratio are assumptions.</li>
+    <li>Not a converged mesh: the structures are used as supplied, at one
+      resolution, with 47 in-surface triangles and 579 sub-width ones
+      dropped and nothing else re-meshed; where two structures meet, the
+      mollification width is what keeps their elements apart.</li>
+    <li>Uniform friction on every structure, the normal stress uncoupled
+      from slip, opening not modelled, and one kernel; the other two are
+      not run at this size, and one of them cannot be.</li>
+  </ul>
+
+  <h2 id="reproducing-it">Reproducing it</h2>
+  <pre><code class="language-sh">python studies/active_fractal/taiwan_system.py assemble --workers 16   # the Galerkin matrix, 19.6 GiB, 16 h, cached
+python studies/active_fractal/taiwan_system.py run --workers 12        # 140 scans as tasks, resumable
+python studies/active_fractal/taiwan_system.py collect                 # out/taiwan_system_sweep.npz
+python studies/active_fractal/taiwan_system.py figure                  # website/src/figures/taiwan_system_sweep.png
+python studies/active_fractal/taiwan_system.py payload                 # website/public/data/taiwan_system_*</code></pre>
+
+  <script>
+    import { startTaiwan } from "../viz/taiwan";
+    startTaiwan(document.getElementById("viewer")!, import.meta.env.BASE_URL,
+                "taiwan_system_manifest.json", "taiwan_system");
+  </script>
+</Base>

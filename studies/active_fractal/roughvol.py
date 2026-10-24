@@ -198,14 +198,17 @@ def classical(pts, tris, slip, chunk=4000) -> np.ndarray:
     return out
 
 
-def rim_outline(tris: np.ndarray, tol_over_h: float = 1e-9) -> list[list[float]]:
-    """The crack's rim as one closed loop of vertices.
+def rim_loops(tris: np.ndarray, tol_over_h: float = 1e-9) -> list[list[list[float]]]:
+    """Every closed loop of the mesh's rim, longest perimeter first.
 
-    The viewer draws ``fault.outline`` as a closed polyline, so the rim is sent
-    as the ordered boundary rather than as a bounding box: a dipping rough disc
-    inside its own bounding box would read as a second body in the half space.
-    Boundary edges are those used by exactly one triangle, which is the same
-    ``edge_sharing`` test the mesh is gated on.
+    Boundary edges are those used by exactly one triangle, the same
+    ``edge_sharing`` test the mesh is gated on. On a surface with boundary
+    every rim vertex has an even number of boundary edges, so walking unused
+    edges from any starting edge must return to its start (Hierholzer): a
+    mesh with holes gives one loop per hole after the outer rim, and a rim
+    that touches itself at a pinch vertex is walked through as one loop.
+    Refused if a walk cannot close, which means the mesh is not a manifold
+    with boundary.
     """
     tol = tol_over_h * H_KM
     key: dict = {}
@@ -217,24 +220,52 @@ def rim_outline(tris: np.ndarray, tol_over_h: float = 1e-9) -> list[list[float]]
     bnd = [v[0] for v in key.values() if len(v) == 1]
     pos = {}
     adj: dict = {}
-    for i, p, q in bnd:
+    edges = []
+    for e, (i, p, q) in enumerate(bnd):
         kp = tuple(np.round(tris[i][p] / tol).astype(np.int64))
         kq = tuple(np.round(tris[i][q] / tol).astype(np.int64))
         pos[kp], pos[kq] = tris[i][p], tris[i][q]
-        adj.setdefault(kp, []).append(kq)
-        adj.setdefault(kq, []).append(kp)
-    start = next(iter(adj))
-    loop, prev, cur = [start], None, start
-    while True:
-        nxt = [v for v in adj[cur] if v != prev]
-        if not nxt or nxt[0] == start:
-            break
-        prev, cur = cur, nxt[0]
-        loop.append(cur)
-    if len(loop) != len(adj):
-        raise SystemExit(f"the rim is not one loop: walked {len(loop)} of "
-                         f"{len(adj)} boundary vertices")
-    return [[round(float(c), 4) for c in pos[k]] for k in loop]
+        edges.append((kp, kq))
+        adj.setdefault(kp, []).append((kq, e))
+        adj.setdefault(kq, []).append((kp, e))
+    used: set = set()
+    loops = []
+    for e0, (a, b) in enumerate(edges):
+        if e0 in used:
+            continue
+        used.add(e0)
+        loop, cur = [a], b
+        while cur != a:
+            loop.append(cur)
+            nxt = [(v, e) for v, e in adj[cur] if e not in used]
+            if not nxt:
+                raise SystemExit(f"the rim does not close: a walk of {len(loop)} "
+                                 f"boundary vertices ends at a dead end")
+            cur, e = nxt[0]
+            used.add(e)
+        loops.append(loop)
+
+    def perimeter(loop):
+        P = np.array([pos[k] for k in loop])
+        return float(np.linalg.norm(np.roll(P, -1, axis=0) - P, axis=1).sum())
+
+    loops.sort(key=perimeter, reverse=True)
+    return [[[round(float(c), 4) for c in pos[k]] for k in loop] for loop in loops]
+
+
+def rim_outline(tris: np.ndarray, tol_over_h: float = 1e-9) -> list[list[float]]:
+    """The crack's rim as one closed loop of vertices.
+
+    The viewer draws ``fault.outline`` as a closed polyline, so the rim is sent
+    as the ordered boundary rather than as a bounding box: a dipping rough disc
+    inside its own bounding box would read as a second body in the half space.
+    Refused unless the rim is exactly one loop (``rim_loops``): a crack with a
+    hole would be drawn as a different crack.
+    """
+    loops = rim_loops(tris, tol_over_h)
+    if len(loops) != 1:
+        raise SystemExit(f"the rim is not one loop: {len(loops)} closed loops")
+    return loops[0]
 
 
 def surface(tris: np.ndarray, tol_over_h: float = 1e-9) -> dict:

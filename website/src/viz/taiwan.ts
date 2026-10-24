@@ -4,7 +4,8 @@
 // effective-stress model, the kernel and the load. The scene, the shader and
 // the colour lookup are the on-fault page's (`onfault.ts`): colour is data,
 // unlit, one value per facet sampled at its centroid; only the controls and
-// the manifest differ.
+// the manifest differ. The same viewer serves the whole-system page
+// (`taiwan_system.astro`) under another manifest and array prefix.
 
 import { OnFaultScene } from "./onfault";
 import { cssGradient, lut, type MapName } from "./colormaps";
@@ -13,9 +14,11 @@ import type { Preset } from "./stage";
 interface Case {
   lam0_MPa: number; lam_half_MPa: number | null; never_fail: number;
   never_fail_area: number; active_fraction: number[]; moment_Nm: number[];
-  max_slip_m: number[]; rake_mean_deg: number; min_eig_sym_negPA: number;
-  branching_ratio: number; newton_solves: number; lam_tensile_over_lam0: number;
-  sweeps: number;
+  max_slip_m: number[]; rake_mean_deg: number; min_eig_sym_negPA: number | null;
+  branching_ratio: number | null; newton_solves: number;
+  lam_tensile_over_lam0: number | null; sweeps: number;
+  // the system page only
+  structures_half_active?: number[]; structure_lam_half_MPa?: (number | null)[];
   // free rule only
   moment_vs_fixed?: (number | null)[]; rotation_median_deg?: (number | null)[];
   rotation_p90_deg?: (number | null)[]; n_reversed?: number[]; n_on?: number[];
@@ -23,7 +26,7 @@ interface Case {
 }
 
 export interface TaiwanManifest {
-  schema: number; units: string; git: string; n_elements: number;
+  schema: number; units: string; git: string; n_elements: number; n_structures?: number;
   h_km: number; eps_km: number; frame: string;
   origin: { lon: number; lat: number };
   faults: { name: string; n: number; trace_km: number; depth_km: number;
@@ -39,7 +42,7 @@ export interface TaiwanManifest {
   cases: Record<string, Case>;
   arrays: Record<string, { dtype: string; shape: number[]; bytes: number }>;
   defaults: { rake: string; kernel: string; model: string; theta: number; r: number;
-              load: number; metric: string };
+              load: number; metric: string; preset?: Preset; view_fault?: number };
 }
 
 interface FaultGeom {
@@ -115,7 +118,8 @@ const az3 = (t: number) => String(Math.round(t)).padStart(3, "0");
 const r2 = (r: number) => r.toFixed(2);
 
 export async function startTaiwan(root: HTMLElement, baseUrl: string,
-                                  manifestName = "taiwan_manifest.json") {
+                                  manifestName = "taiwan_manifest.json",
+                                  prefix = "taiwan") {
   const canvasEl = root.querySelector<HTMLElement>("[data-canvas]")!;
   const status = root.querySelector<HTMLElement>("[data-status]")!;
   const legend = root.querySelector<HTMLElement>("[data-legend]");
@@ -126,7 +130,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   let geom: { faults: FaultGeom[] };
   try {
     man = await (await fetch(base + manifestName)).json();
-    geom = await (await fetch(base + "taiwan_geometry.json")).json();
+    geom = await (await fetch(base + `${prefix}_geometry.json`)).json();
   } catch (e) {
     status.textContent = `Could not load the Taiwan data: ${e}`;
     return;
@@ -139,14 +143,16 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   let area: Float32Array;
   try {
     const [t, c, ar] = await Promise.all([
-      load("taiwan.tris"), load("taiwan.corners"), load("taiwan.area")]);
-    // The fault's mean upward normal, for the strike and cross views.
-    const f0 = man.faults[0];
+      load(`${prefix}.tris`), load(`${prefix}.corners`), load(`${prefix}.area`)]);
+    // The fault's mean upward normal, for the strike and cross views: the
+    // first fault, or the one the manifest names on a many-fault page.
+    const f0 = man.faults[man.defaults.view_fault ?? 0];
     const dip = f0.dip_deg[1] * Math.PI / 180;
     const dipAz = (f0.strike_azimuth_deg + 90) * Math.PI / 180;
     const normal = [Math.sin(dip) * Math.sin(dipAz), Math.sin(dip) * Math.cos(dipAz),
                     Math.cos(dip)];
     view.build(new Float32Array(t), new Float32Array(c), geom.faults, normal);
+    if (man.defaults.preset) view.preset(man.defaults.preset);
     area = new Float32Array(ar);
   } catch (err) {
     status.textContent = `failed to build the mesh: ${err}`;
@@ -165,12 +171,12 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
 
   const caseKey = () => `${rake}.${kernel}.${model}.az${az3(theta)}.r${r2(r)}`;
   const arrayKey = () => {
-    if (metric === "slip") return `taiwan.${caseKey()}.slip${loadF.toFixed(2)}`;
-    if (metric === "act") return `taiwan.${caseKey()}.act`;
+    if (metric === "slip") return `${prefix}.${caseKey()}.slip${loadF.toFixed(2)}`;
+    if (metric === "act") return `${prefix}.${caseKey()}.act`;
     if (metric === "srake") return rake === "free"
-      ? `taiwan.${caseKey()}.srake${loadF.toFixed(2)}`
+      ? `${prefix}.${caseKey()}.srake${loadF.toFixed(2)}`
       : `srake:${caseKey()}.${loadF.toFixed(2)}`;      // derived, below
-    return `taiwan.az${az3(theta)}.r${r2(r)}.${metric}`;
+    return `${prefix}.az${az3(theta)}.r${r2(r)}.${metric}`;
   };
 
   const cache = new Map<string, Float32Array>();
@@ -190,14 +196,17 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
       // Under the fixed rule the rake of the slip is the tensor's wherever
       // the element slips, and nothing where it is locked.
       const [rk, sl] = await Promise.all([
-        fetchArray(`taiwan.az${az3(theta)}.r${r2(r)}.rake`),
-        fetchArray(`taiwan.${caseKey()}.slip${loadF.toFixed(2)}`)]);
+        fetchArray(`${prefix}.az${az3(theta)}.r${r2(r)}.rake`),
+        fetchArray(`${prefix}.${caseKey()}.slip${loadF.toFixed(2)}`)]);
       const out = new Float32Array(rk.length);
       for (let i = 0; i < rk.length; i++) out[i] = sl[i] > 0 ? rk[i] : NaN;
       cache.set(key, out);
       return out;
     }
-    if (!A[key]) throw new Error(`${key} is not in the manifest`);
+    if (!A[key]) {
+      throw new Error(man.cases[caseKey()] ? `${key} is not in the manifest`
+        : `this case has not been run (${caseKey()})`);
+    }
     let v = new Float32Array(await load(key));
     if (metric === "slip") {                   // km -> m
       const out = new Float32Array(v.length);
@@ -245,7 +254,8 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   const loadSel = sel("load", S.ship_loads.map((f) => [String(f), `${f} λ₀`]),
                       String(loadF), (v) => { loadF = Number(v); win = 0; void refresh(); });
   const usesLoad = (m: string) => m === "slip" || m === "srake";
-  sel("metric", Object.keys(METRICS).map((k) => [k, METRICS[k].label]), metric,
+  const metrics = Object.keys(METRICS).filter((k) => k !== "d" || A[`${prefix}.az${az3(S.thetas[0])}.r${r2(S.rs[0])}.d`]);
+  sel("metric", metrics.map((k) => [k, METRICS[k].label]), metric,
       (v) => { metric = v; win = 0; if (loadSel) loadSel.disabled = !usesLoad(v); void refresh(); });
 
   const winWrap = root.querySelector<HTMLElement>(`[data-ctl="window"]`);
@@ -278,7 +288,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
                        `${e.mid} — ${describe()}`).then((url) => {
         const a = document.createElement("a");
         a.href = url;
-        a.download = `mhs-taiwan-${caseKey()}-${metric}${metric === "slip" ? "-" + loadF : ""}.png`;
+        a.download = `mhs-${prefix}-${caseKey()}-${metric}${metric === "slip" ? "-" + loadF : ""}.png`;
         a.click();
       });
     });
@@ -375,13 +385,18 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
       }
       bits.push(`${(100 * c.never_fail_area).toFixed(1)} % of the area can never fail under this tensor`);
       bits.push(`area-mean rake the tensor imposes ${c.rake_mean_deg.toFixed(0)}°`);
+      if (c.structures_half_active && il >= 0 && man.n_structures) {
+        bits.push(`${c.structures_half_active[il]} of ${man.n_structures} structures half active at ${loadF} λ₀`);
+      }
       if (rake === "free" && il >= 0 && c.moment_vs_fixed) {
         const mv = c.moment_vs_fixed[il], rm = c.rotation_median_deg?.[il], rp = c.rotation_p90_deg?.[il];
         bits.push(`against the fixed rake at ${loadF} λ₀: moment ×${mv === null ? "—" : mv.toFixed(3)}`
           + (rm === null || rm === undefined ? "" : `, rake turned ${rm.toFixed(1)}° (median), ${(rp ?? 0).toFixed(1)}° (p90)`)
           + `, ${c.n_on?.[il] ?? 0} elements switched on, ${c.n_off?.[il] ?? 0} off, ${c.n_reversed?.[il] ?? 0} reversed`);
       }
-      bits.push(`min eig sym(−PA) ${c.min_eig_sym_negPA.toFixed(3)} of its median, branching ratio ${c.branching_ratio.toFixed(3)}`
+      bits.push((c.min_eig_sym_negPA === null ? "" : `min eig sym(−PA) ${c.min_eig_sym_negPA.toFixed(3)} of its median, `)
+        + `branching ratio ${c.branching_ratio === null ? "—" : c.branching_ratio.toFixed(3)}`
+        + `, ${c.sweeps} sweeps over the scan`
         + (c.newton_solves ? `, ${c.newton_solves} of ${S.loads.length} loads by the active-set solver` : ""));
     }
     if (current && (metric === "slip" || metric === "d")) {
