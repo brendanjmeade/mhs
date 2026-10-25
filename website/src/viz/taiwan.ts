@@ -40,8 +40,15 @@ export interface TaiwanManifest {
   labels: { models: Record<string, string>; kernels: Record<string, string>;
             rakes: Record<string, string> };
   cases: Record<string, Case>;
-  arrays: Record<string, { dtype: string; shape: number[]; bytes: number }>;
-  defaults: { rake: string; kernel: string; model: string; theta: number; r: number;
+  arrays: Record<string, { dtype: string; shape: number[]; bytes: number;
+                           log_min?: number; log_max?: number; levels?: number; log_ref?: number }>;
+  // the system page only: a horizontal slice of von Mises stress per case
+  slice?: { depth_km: number; spacing_km: number; x0: number; y0: number;
+            nx: number; ny: number; unit: string; fields: string[];
+            labels: Record<string, string>; levels: number;
+            window_log10: Record<string, [number, number]>;
+            window_rel?: Record<string, number>; load: number };
+  defaults: { rake: string; kernel: string; model: string; theta: number; r: number; slice?: string;
               load: number; metric: string; preset?: Preset; view_fault?: number };
 }
 
@@ -81,8 +88,9 @@ const fmt = (v: number, d = 1) => {
 /** The saved PNG with the colour bar and its caption drawn in, so that the
  * image stands on its own: the WebGL frame is copied onto a 2-D canvas and
  * the bar is painted from the same LUT the shader samples. */
-function composeShot(dataUrl: string, map: MapName, lo: string, hi: string,
-                     caption: string): Promise<string> {
+interface Bar { map: MapName; lo: string; hi: string; caption: string }
+
+function composeShot(dataUrl: string, bars: Bar[]): Promise<string> {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -93,22 +101,26 @@ function composeShot(dataUrl: string, map: MapName, lo: string, hi: string,
       g.drawImage(img, 0, 0);
       const s = Math.max(1, Math.round(W / 750));           // device-pixel scale
       const bw = Math.round(0.28 * W), bh = 12 * s;
-      const x0 = W - bw - 24 * s, y0 = H - bh - 40 * s;
-      const table = lut(map);
-      for (let i = 0; i < bw; i++) {
-        const k = Math.min(255, Math.floor((i / (bw - 1)) * 255)) * 4;
-        g.fillStyle = `rgb(${table[k]},${table[k + 1]},${table[k + 2]})`;
-        g.fillRect(x0 + i, y0, 1, bh);
-      }
-      g.strokeStyle = "#3c4046"; g.lineWidth = s;
-      g.strokeRect(x0 + 0.5, y0 + 0.5, bw - 1, bh - 1);
-      g.fillStyle = "#2a2d31";
-      g.font = `${12 * s}px system-ui, -apple-system, sans-serif`;
-      g.textBaseline = "top";
-      g.textAlign = "left"; g.fillText(lo, x0, y0 + bh + 4 * s);
-      g.textAlign = "right"; g.fillText(hi, x0 + bw, y0 + bh + 4 * s);
-      g.textAlign = "center"; g.textBaseline = "bottom";
-      g.fillText(caption, x0 + bw / 2, y0 - 4 * s, bw + 80 * s);
+      const x0 = W - bw - 24 * s;
+      // The bars stack upward from the bottom-right corner, the first lowest.
+      bars.forEach((b, j) => {
+        const y0 = H - bh - 40 * s - j * (bh + 44 * s);
+        const table = lut(b.map);
+        for (let i = 0; i < bw; i++) {
+          const k = Math.min(255, Math.floor((i / (bw - 1)) * 255)) * 4;
+          g.fillStyle = `rgb(${table[k]},${table[k + 1]},${table[k + 2]})`;
+          g.fillRect(x0 + i, y0, 1, bh);
+        }
+        g.strokeStyle = "#3c4046"; g.lineWidth = s;
+        g.strokeRect(x0 + 0.5, y0 + 0.5, bw - 1, bh - 1);
+        g.fillStyle = "#2a2d31";
+        g.font = `${12 * s}px system-ui, -apple-system, sans-serif`;
+        g.textBaseline = "top";
+        g.textAlign = "left"; g.fillText(b.lo, x0, y0 + bh + 4 * s);
+        g.textAlign = "right"; g.fillText(b.hi, x0 + bw, y0 + bh + 4 * s);
+        g.textAlign = "center"; g.textBaseline = "bottom";
+        g.fillText(b.caption, x0 + bw / 2, y0 - 4 * s, bw + 80 * s);
+      });
       resolve(c.toDataURL("image/png"));
     };
     img.src = dataUrl;
@@ -124,6 +136,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   const status = root.querySelector<HTMLElement>("[data-status]")!;
   const legend = root.querySelector<HTMLElement>("[data-legend]");
   const bar = root.querySelector<HTMLElement>("[data-bar]");
+  const bar2 = root.querySelector<HTMLElement>("[data-bar2]");
   const base = baseUrl.replace(/\/?$/, "/") + "data/";
 
   let man: TaiwanManifest;
@@ -168,6 +181,11 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   let metric = man.defaults.metric;
   let win = 0;              // upper bound of the window in the metric's unit
   let mark = false;
+  // The cutting plane is on by default where the manifest ships one.
+  let sliceField = man.slice
+    ? (man.slice.fields.includes(man.defaults.slice ?? "") ? man.defaults.slice! : man.slice.fields[0])
+    : "none";
+  const SLICE_MAP: MapName = "plasma";
 
   const caseKey = () => `${rake}.${kernel}.${model}.az${az3(theta)}.r${r2(r)}`;
   const arrayKey = () => {
@@ -258,6 +276,17 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   sel("metric", metrics.map((k) => [k, METRICS[k].label]), metric,
       (v) => { metric = v; win = 0; if (loadSel) loadSel.disabled = !usesLoad(v); void refresh(); });
 
+  const sliceWrap = root.querySelector<HTMLElement>(`[data-ctl="slice"]`);
+  if (man.slice && sliceWrap) {
+    const d = man.slice.depth_km;
+    sliceWrap.querySelector("span")!.textContent = `stress at ${d} km`;
+    sel("slice", [["none", "no cutting plane"],
+                  ...man.slice.fields.map((f): [string, string] => [f, `${man.slice!.labels[f]} at ${man.slice!.load} λ₀`])],
+        sliceField, (v) => { sliceField = v; void refreshSlice(); });
+  } else if (sliceWrap) {
+    sliceWrap.remove();
+  }
+
   const winWrap = root.querySelector<HTMLElement>(`[data-ctl="window"]`);
   let winIn: HTMLInputElement | null = null, winOut: HTMLElement | null = null;
   if (winWrap) {
@@ -284,8 +313,11 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
     b.type = "button"; b.textContent = "save PNG";
     b.addEventListener("click", () => {
       const e = barEnds();
-      void composeShot(view.screenshot(), METRICS[metric].map, e.lo, e.hi,
-                       `${e.mid} — ${describe()}`).then((url) => {
+      const bars: Bar[] = [{ map: METRICS[metric].map, lo: e.lo, hi: e.hi,
+                             caption: `${e.mid} — ${describe()}` }];
+      const s2 = sliceEnds();
+      if (s2) bars.push({ map: SLICE_MAP, lo: s2.lo, hi: s2.hi, caption: s2.mid });
+      void composeShot(view.screenshot(), bars).then((url) => {
         const a = document.createElement("a");
         a.href = url;
         a.download = `mhs-${prefix}-${caseKey()}-${metric}${metric === "slip" ? "-" + loadF : ""}.png`;
@@ -348,6 +380,94 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   const describe = () => `${rake} rake, S_Hmax ${theta}°, r ${r} (${REGIME(r).split(":")[1].trim()}), `
     + `${man.labels.models[model]}, ${man.labels.kernels[kernel]}`;
 
+  const sliceKey = () => `${prefix}.${caseKey()}.slice${man.slice?.depth_km}.${sliceField}`;
+
+  /** The cutting plane's colour window in log10 MPa for the current case:
+   * the manifest's one window for every case, or, for a field the manifest
+   * windows relatively, the case's own regional level plus and minus the
+   * half-width, so the same colour means the same fraction of the regional
+   * level in every case. */
+  function sliceWindow(): { lo: number; hi: number; ref: number | null } | null {
+    const S2 = man.slice;
+    if (!S2 || sliceField === "none") return null;
+    const w = S2.window_rel?.[sliceField];
+    const ref = A[sliceKey()]?.log_ref;
+    if (w !== undefined && ref !== undefined) return { lo: ref - w, hi: ref + w, ref };
+    const [lo, hi] = S2.window_log10[sliceField];
+    return { lo, hi, ref: null };
+  }
+
+  /** The cutting plane's bar ends and caption, or null when it is off. */
+  function sliceEnds(): { lo: string; hi: string; mid: string; how: string } | null {
+    const w = sliceWindow();
+    if (!w || !man.slice) return null;
+    const how = w.ref === null ? "one window for every case"
+      : `window centred on this case's regional level, ${fmt(10 ** w.ref)} MPa, ±${man.slice.window_rel![sliceField]} decades`;
+    return { lo: `${fmt(10 ** w.lo)} MPa`, hi: `${fmt(10 ** w.hi)} MPa`, how,
+             mid: `${man.slice.labels[sliceField]}, log scale, on the plane ${man.slice.depth_km} km down`
+                  + (w.ref === null ? "" : `, regional ${fmt(10 ** w.ref)} MPa at the centre`) };
+  }
+
+  function paintBar2() {
+    if (!bar2) return;
+    const e = sliceEnds();
+    bar2.innerHTML = "";
+    bar2.hidden = !e;
+    if (!e) return;
+    const strip = document.createElement("div");
+    strip.className = "strip";
+    strip.style.background = cssGradient(SLICE_MAP);
+    const ends = document.createElement("div");
+    ends.className = "ends";
+    ends.innerHTML = `<span>${e.lo}</span><span class="mid">${e.mid}</span><span>${e.hi}</span>`;
+    bar2.append(strip, ends);
+  }
+
+  const sliceCache = new Map<string, Uint8Array>();
+  let sliceSeq = 0;
+  /** Paint the cutting plane for the current case: the quantised log10
+   * field through `sliceWindow()`. */
+  async function refreshSlice() {
+    const mine = ++sliceSeq;
+    paintBar2();
+    const S2 = man.slice;
+    if (!S2 || sliceField === "none") { view.setSlice(null); paintLegend(); return; }
+    const key = sliceKey();
+    const a = A[key];
+    if (!a || a.log_min === undefined || a.log_max === undefined) {
+      view.setSlice(null); paintLegend(); return;
+    }
+    try {
+      let q = sliceCache.get(key);
+      if (!q) {
+        q = new Uint8Array(await bin(`${base}${key}.bin`, a.bytes));
+        sliceCache.set(key, q);
+      }
+      if (mine !== sliceSeq) return;
+      const w = sliceWindow();
+      if (!w) return;
+      const { lo, hi } = w;
+      const levels = a.levels ?? S2.levels;
+      const span = a.log_max - a.log_min;
+      const table = lut(SLICE_MAP);
+      const rgba = new Uint8Array(q.length * 4);
+      for (let i = 0; i < q.length; i++) {
+        const v = q[i];
+        if (v === 0) { rgba[4 * i] = rgba[4 * i + 1] = rgba[4 * i + 2] = 200; rgba[4 * i + 3] = 255; continue; }
+        const lg = a.log_min + ((v - 1) / (levels - 1)) * span;
+        const t = Math.min(1, Math.max(0, (lg - lo) / (hi - lo)));
+        const k = Math.round(t * 255) * 4;
+        rgba[4 * i] = table[k]; rgba[4 * i + 1] = table[k + 1]; rgba[4 * i + 2] = table[k + 2];
+        rgba[4 * i + 3] = 255;
+      }
+      view.setSlice({ z: -S2.depth_km, x0: S2.x0, y0: S2.y0, nx: S2.nx, ny: S2.ny,
+                      dx: S2.spacing_km, dy: S2.spacing_km, rgba });
+      paintLegend();
+    } catch (e) {
+      status.textContent = `failed to load the slice: ${e}`;
+    }
+  }
+
   function paintStatus() {
     const m = METRICS[metric];
     const what = metric === "slip" ? `slip at ${loadF} λ₀`
@@ -402,6 +522,11 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
     if (current && (metric === "slip" || metric === "d")) {
       bits.push(`saturated ${(100 * saturated(current)).toFixed(1)} % of the area`);
     }
+    const se = sliceEnds();
+    if (se && man.slice) {
+      bits.push(`cutting plane ${man.slice.depth_km} km down: ${man.slice.labels[sliceField]} at ${man.slice.load} λ₀, `
+        + `${se.lo} to ${se.hi} on a log scale (${se.how}), ${man.slice.spacing_km} km grid`);
+    }
     bits.push(`${man.n_elements} elements, h ${man.h_km.toFixed(2)} km, eps ${man.eps_km.toFixed(2)} km`);
     bits.push(`scale bar ${view.barKm} km; axes x east (red), y north (green), z up (blue); the grey sheet is the surface`);
     legend.textContent = bits.join(" · ");
@@ -424,6 +549,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
       view.setValues(v);
       applyWindow();
       root.dataset.shown = `${caseKey()}/${metric}`;
+      void refreshSlice();
     } catch (e) {
       status.textContent = `failed: ${e}`;
     }

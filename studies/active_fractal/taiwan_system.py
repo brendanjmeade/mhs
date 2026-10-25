@@ -273,7 +273,8 @@ def load_system(meshes=None) -> tuple[N.Network, dict]:
                 n_floor_dropped=int(below.sum()), resolution_floor_km=eps,
                 cross_pairs=cross,
                 vertical_tol=VERTICAL_TOL,
-                extent_km=[float(v) for v in np.abs(tris[:, :, :2]).reshape(-1, 2).max(axis=0)])
+                extent_km=[float(v) for v in (tris[:, :, :2].reshape(-1, 2).max(axis=0)
+                                            - tris[:, :, :2].reshape(-1, 2).min(axis=0))])
     net = N.Network(
         tris=tris, fault_id=fid,
         length=np.array([max(p["trace_km"], p["edge_km"][1]) for p in per]),
@@ -876,6 +877,44 @@ def cmd_payload(a) -> int:
                             n_on=[int(np.sum((fr_[il] > 0) & (fx[il] == 0))) for il in range(len(loads))],
                             n_off=[int(np.sum((fr_[il] == 0) & (fx[il] > 0))) for il in range(len(loads))])
                     cases[key] = c
+    slice_man = None
+    if SLICE.exists():
+        import payload as Pl
+        c = np.load(SLICE, allow_pickle=False)
+        if str(c["key"]) != str(z["key"]):
+            raise SystemExit(f"{SLICE} was computed from matrix {c['key']}, the sweep from {z['key']}")
+        snames = [str(v) for v in c["cases"]]
+        tag = f"slice{float(c['depth_km']):g}"
+        rnames, _, regs = slice_cases(z)
+        log_ref = dict(zip(rnames, np.log10(1e3 * von_mises(regs))))   # regional level, log10 MPa
+        win = {}
+        for f in SLICE_SHIPPED:
+            v = 1e3 * c[f]                                   # (C, ny, nx) MPa
+            good = np.isfinite(v) & (v > 0.0)
+            lg = np.log10(v[good])
+            win[f] = [float(np.percentile(lg, 0.5)), float(np.percentile(lg, 99.5))]
+            for ci, name in enumerate(snames):
+                if name not in cases:
+                    continue
+                buf, m = Pl.encode_log_u8(v[ci])
+                key = f"{PREFIX}.{name}.{tag}.{f}"
+                (out / f"{key}.bin").write_bytes(buf)
+                arrays[key] = dict(dtype="uint8", shape=list(v[ci].shape), bytes=len(buf),
+                                   sha256=hashlib.sha256(buf).hexdigest()[:16],
+                                   encoding=m["encoding"], log_min=m["log_min"],
+                                   log_max=m["log_max"], levels=Pl.LEVELS)
+                if f in SLICE_WINDOW_REL:
+                    arrays[key]["log_ref"] = float(log_ref[name])
+        slice_man = dict(depth_km=float(c["depth_km"]), spacing_km=float(c["spacing_km"]),
+                         x0=float(c["x"][0]), y0=float(c["y"][0]),
+                         nx=int(c["x"].size), ny=int(c["y"].size), unit="MPa",
+                         fields=list(SLICE_SHIPPED), labels={f: SLICE_LABEL[f] for f in SLICE_SHIPPED},
+                         levels=Pl.LEVELS, window_log10=win, window_rel=SLICE_WINDOW_REL,
+                         load=SHIP_LOAD,
+                         note="von Mises of the deviatoric stress on the plane z = -depth, "
+                              "log10 MPa quantised to uint8 per array (log_min, log_max; 0 = no data); "
+                              "the regional deviator at the load plus the mollified stress of the "
+                              "slip with its eigenstress removed")
     import roughvol as R
     geom = []
     for i, p in enumerate(meta["faults"]):
@@ -915,14 +954,179 @@ def cmd_payload(a) -> int:
              "fixed rule set per element by the tensor, under the free rule solved; "
              "on a vertical structure the sign of the dip component is a per-facet "
              "convention and on a horizontal facet the rake means nothing",
-        cases=cases, arrays=arrays,
+        cases=cases, arrays=arrays, slice=slice_man,
         defaults=dict(rake="free", kernel=KERNEL, model="uniform", theta=130.0,
-                      r=0.5, load=SHIP_LOAD, metric="slip", preset="top",
+                      r=0.5, load=SHIP_LOAD, metric="slip", preset="oblique",
+                      slice="vm_slip",
                       view_fault=lvf[0] if lvf else 0))
     (out / f"{PREFIX}_manifest.json").write_text(
         json.dumps(man, indent=1, sort_keys=True, allow_nan=False) + "\n")
     total = sum(v["bytes"] for v in arrays.values())
     print(f"  {len(cases)} cases, {len(arrays)} arrays, {total / 1024 ** 2:.1f} MiB -> {out}")
+    return 0
+
+
+# ---------------------------------------------------------------- slice --
+#: A horizontal slice through the system: von Mises of the deviatoric stress
+#: on the plane z = -SLICE_DEPTH_KM, sampled every SLICE_SPACING_KM over the
+#: footprint plus SLICE_PAD_KM on each side, at the shipped load, for every
+#: case. Two fields: the slip's own stress (mollified, eigenstress removed,
+#: ``mhs.stress_matrix``) and the total, that plus the regional deviator at
+#: the load, lam T. The isotropic part of the regional field plays no role
+#: in von Mises, so neither effective-stress model enters the slice except
+#: through the slip it produced.
+SLICE_DEPTH_KM = 10.0
+SLICE_SPACING_KM = 0.5
+SLICE_PAD_KM = 10.0
+#: Points per kernel call. The half-space image kernel spends ~100 s per
+#: call on per-source setup for this system and ~1 s per point after that,
+#: so a call must be large; ``(384, 3, 3, n, 3)`` float64 is 1.7 GiB per
+#: worker, the price of amortising the setup to a fifth of the call.
+SLICE_CHUNK = 384
+SLICE_FIELDS = ("vm_total", "vm_slip")
+#: What the payload ships, 157k bytes per case per field. Both, because
+#: they say different things: at 3 lambda0 the slip moves the total by a
+#: median 1 %, so the total reads as the regional level per case with the
+#: cuts drawn on it, and the slip's own field shows the shape of the
+#: perturbation (its default window spans three decades, the total's a
+#: quarter of one).
+SLICE_SHIPPED = ("vm_total", "vm_slip")
+SLICE_LABEL = {"vm_total": "von Mises of the total stress at the load (regional + slip)",
+               "vm_slip": "von Mises of the slip's own stress"}
+#: Colour window per field, in decades. The slip's own field takes one
+#: window over every case (the manifest's percentiles). The total cannot:
+#: the regional level alone differs by 0.2 decades between cases and the
+#: slip moves it by 1 %, so one global window paints each case's plane one
+#: colour. Its window is per case, this half-width either side of the
+#: case's regional von Mises (the far-field value of the plane), so the
+#: shadows and concentrations read as the fraction of the regional level
+#: they are and the same colour means the same fraction in every case.
+SLICE_WINDOW_REL = {"vm_total": 0.3}
+SLICE = Tw.OUT / "taiwan_system_slice.npz"
+_S: dict = {}
+
+
+def slice_grid(tris: np.ndarray, spacing: float = SLICE_SPACING_KM,
+               pad: float = SLICE_PAD_KM, depth: float = SLICE_DEPTH_KM):
+    """``(x, y, pts)``: the grid axes and the ``(ny * nx, 3)`` points, x fastest."""
+    lo = tris[:, :, :2].min(axis=(0, 1)) - pad
+    hi = tris[:, :, :2].max(axis=(0, 1)) + pad
+    nx, ny = (np.floor((hi - lo) / spacing).astype(int) + 1)
+    x = lo[0] + spacing * np.arange(nx)
+    y = lo[1] + spacing * np.arange(ny)
+    X, Y = np.meshgrid(x, y)
+    return x, y, np.c_[X.ravel(), Y.ravel(), np.full(X.size, -depth)]
+
+
+def slice_cases(z: dict):
+    """Every finished case in the payload's key form with its Cartesian slip
+    at the shipped load, ``(n, 3, C)``, and its regional deviator at that
+    load, ``(3, 3, C)``: lam T with lam the shipped multiple of the uniform
+    model's first failure, as in the scan."""
+    iq = list(z["loads"]).index(SHIP_LOAD)
+    tris = z["tris"]
+    names, slips, regs = [], [], []
+    for it, th in enumerate(z["thetas"]):
+        for ir, r in enumerate(z["rs"]):
+            T = Tw.tensor(float(th), float(r))
+            lam = SHIP_LOAD * float(z["lam0"][0, it, ir])
+            for im, model in enumerate(MODELS):
+                for iR, rule in enumerate(RAKES):
+                    if not z["done"][iR, im, it, ir]:
+                        continue
+                    mag = z["slip"][iR, 0, im, it, ir, iq].astype(float)
+                    rk = (z["rake"][it, ir] if rule == "fixed"
+                          else z["srake"][iR, 0, im, it, ir, iq].astype(float))
+                    rk = np.radians(np.where(mag > 0.0, rk, 0.0))
+                    names.append(f"{rule}.{Tw.case_key(KERNEL, model, float(th), float(r))}")
+                    slips.append(Tw.Fr.slip_cartesian(tris, np.c_[np.cos(rk), np.sin(rk)], mag))
+                    regs.append(lam * T)
+    return names, np.stack(slips, -1), np.stack(regs, -1)
+
+
+def von_mises(sig: np.ndarray) -> np.ndarray:
+    """``(..., 3, 3, C) -> (..., C)``, the same form roughvol's volume writes."""
+    tr = np.einsum("...iic->...c", sig) / 3.0
+    dev = sig - tr[..., None, None, :] * np.eye(3)[:, :, None]
+    return np.sqrt(1.5 * np.einsum("...ijc,...ijc->...c", dev, dev))
+
+
+def _slice_init(tris, eps, slips, regs) -> None:
+    import mhs
+    _S.update(tris=tris, eps=float(eps), slips=slips.reshape(-1, slips.shape[-1]),
+              regs=regs, mat=mhs.Material(mu=OF.MU, lam=OF.LAM))
+
+
+def _slice_chunk(args):
+    i0, pts = args
+    import mhs
+    from mhs.parallel import pinned_blas
+    with pinned_blas(1):
+        S = mhs.stress_matrix(pts, _S["tris"], _S["mat"], _S["eps"])
+        m = pts.shape[0]
+        sig = (S.reshape(m * 9, -1) @ _S["slips"]).reshape(m, 3, 3, -1)
+        del S
+        own = von_mises(sig)
+        tot = von_mises(sig + _S["regs"][None])
+    return i0, tot.astype(np.float32), own.astype(np.float32)
+
+
+def cmd_slice(a) -> int:
+    """The slice for every finished case, in a spawn pool, checkpointed to
+    ``SLICE`` so that a killed run resumes on the same grid."""
+    import concurrent.futures as cf
+    z = dict(np.load(a.sweep or SWEEP, allow_pickle=False))
+    meta = json.loads(str(z["meta"]))
+    tris, eps = z["tris"], float(meta["eps_km"])
+    x, y, pts = slice_grid(tris, a.spacing, depth=a.depth)
+    names, slips, regs = slice_cases(z)
+    npt, C = pts.shape[0], len(names)
+    fields = {f: np.full((npt, C), np.nan, np.float32) for f in SLICE_FIELDS}
+    done = np.zeros(npt, bool)
+    if SLICE.exists():
+        c = np.load(SLICE, allow_pickle=False)
+        same = (c["x"].shape == x.shape and c["y"].shape == y.shape
+                and np.allclose(c["x"], x) and np.allclose(c["y"], y)
+                and float(c["depth_km"]) == a.depth and list(c["cases"]) == names)
+        if not same:
+            raise SystemExit(f"{SLICE} is on another grid or case set; move it away")
+        done = c["done"]
+        for f in SLICE_FIELDS:
+            fields[f] = c[f].reshape(C, npt).T.copy()
+        print(f"  resuming {SLICE}: {int(done.sum())} of {npt} points done")
+    todo = [i0 for i0 in range(0, npt, a.chunk) if not done[i0:i0 + a.chunk].all()]
+    print(f"  slice at {a.depth} km: {len(x)} x {len(y)} points every {a.spacing} km, "
+          f"{C} cases, {len(todo)} chunks of {a.chunk} on {a.workers} workers")
+
+    def save():
+        np.savez(SLICE, **{f: fields[f].T.reshape(C, len(y), len(x)) for f in SLICE_FIELDS},
+                 x=x, y=y, depth_km=a.depth, spacing_km=a.spacing, cases=np.array(names),
+                 done=done, key=z["key"], git=z["git"], unit="GPa")
+
+    t0 = time.time()
+    finished = 0
+    with cf.ProcessPoolExecutor(max_workers=a.workers, mp_context=mp.get_context("spawn"),
+                                initializer=_slice_init,
+                                initargs=(tris, eps, slips, regs)) as ex:
+        futs = [ex.submit(_slice_chunk, (i0, pts[i0:i0 + a.chunk])) for i0 in todo]
+        for fut in cf.as_completed(futs):
+            i0, tot, own = fut.result()
+            m = tot.shape[0]
+            fields["vm_total"][i0:i0 + m] = tot
+            fields["vm_slip"][i0:i0 + m] = own
+            done[i0:i0 + m] = True
+            finished += 1
+            el = time.time() - t0
+            print(f"    {finished:4d}/{len(todo)} chunks  {el / 60:6.1f} min  "
+                  f"eta {el / finished * (len(todo) - finished) / 60:6.1f} min", flush=True)
+            if finished % 10 == 0:
+                save()
+    save()
+    for f in SLICE_FIELDS:
+        v = fields[f]
+        print(f"  {f}: {1e3 * np.nanmin(v):.3g} to {1e3 * np.nanmax(v):.3g} MPa, "
+              f"median {1e3 * np.nanmedian(v):.3g}")
+    print(f"  saved {SLICE} in {(time.time() - t0) / 3600:.2f} h")
     return 0
 
 
@@ -950,6 +1154,12 @@ def main(argv=None) -> int:
     p = sub.add_parser("figure", help="the summary figure from the collected npz")
     p.add_argument("--out", default=None)
     p.add_argument("--sweep", default=None, help="a collected npz other than the default")
+    p = sub.add_parser("slice", help="von Mises on a horizontal plane for every case")
+    p.add_argument("--workers", type=int, default=14)
+    p.add_argument("--depth", type=float, default=SLICE_DEPTH_KM)
+    p.add_argument("--spacing", type=float, default=SLICE_SPACING_KM)
+    p.add_argument("--chunk", type=int, default=SLICE_CHUNK)
+    p.add_argument("--sweep", default=None)
     p = sub.add_parser("payload", help="the collected npz -> website/public/data")
     p.add_argument("--out", default=str(Tw.PUBLIC))
     p.add_argument("--sweep", default=None)
@@ -963,6 +1173,8 @@ def main(argv=None) -> int:
         return cmd_collect(a)
     if a.cmd == "figure":
         return cmd_figure(a)
+    if a.cmd == "slice":
+        return cmd_slice(a)
     if a.cmd == "payload":
         return cmd_payload(a)
     return 1

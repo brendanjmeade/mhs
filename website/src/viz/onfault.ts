@@ -28,7 +28,7 @@
 import {
   Box3, BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, GLSL3,
   Group, LinearFilter, LineBasicMaterial, LineLoop, LineSegments, Mesh,
-  MeshBasicMaterial, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial,
+  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RGBAFormat, Scene, ShaderMaterial,
   Vector2, Vector3, WebGLRenderer, Color,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -113,6 +113,7 @@ export class OnFaultScene {
   private wire = new Group();
   private mat: ShaderMaterial;
   private mesh: Mesh | null = null;
+  private slice: Mesh | null = null;
   private valueAttr: Float32BufferAttribute | null = null;
   private el: HTMLElement;
   private stop: (() => void) | null = null;
@@ -241,6 +242,39 @@ export class OnFaultScene {
   }
 
   setMark(on: boolean) { this.mat.uniforms.uMark.value = on; this.render(); }
+
+  /** A horizontal image plane at height `z`: `rgba` is `nx * ny` texels,
+   * row-major from the south-west, texel (i, j) centred on
+   * (x0 + i dx, y0 + j dy). Translucent and drawn after the faults, so the
+   * faults pass through it: what rises above the plane is crisp, what goes
+   * on below shows through the paint, and the cut is where the two meet.
+   * `null` removes it. */
+  setSlice(spec: { z: number; x0: number; y0: number; nx: number; ny: number;
+                   dx: number; dy: number; rgba: Uint8Array } | null) {
+    if (this.slice) {
+      this.content.remove(this.slice);
+      const m = this.slice.material as MeshBasicMaterial;
+      m.map?.dispose(); m.dispose();
+      this.slice.geometry.dispose();
+      this.slice = null;
+    }
+    if (spec) {
+      const tex = new DataTexture(spec.rgba, spec.nx, spec.ny, RGBAFormat);
+      tex.minFilter = tex.magFilter = LinearFilter;
+      tex.needsUpdate = true;
+      const w = spec.nx * spec.dx, h = spec.ny * spec.dy;
+      const plane = new Mesh(new PlaneGeometry(w, h),
+                             new MeshBasicMaterial({ map: tex, side: DoubleSide,
+                                                     transparent: true, opacity: 0.72,
+                                                     depthWrite: false }));
+      plane.position.set(spec.x0 + (spec.nx - 1) * spec.dx / 2,
+                         spec.y0 + (spec.ny - 1) * spec.dy / 2, spec.z);
+      plane.renderOrder = 3;
+      this.slice = plane;
+      this.content.add(plane);
+    }
+    this.render();
+  }
   setWire(on: boolean) { this.wire.visible = on; this.render(); }
 
   preset(name: Preset) {

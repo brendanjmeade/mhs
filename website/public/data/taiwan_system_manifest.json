@@ -314,6 +314,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.25457763671875,
+   "log_min": -0.35763221979141235,
+   "sha256": "334e84299f4e1e53",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.330451250076294,
+   "log_min": 1.8244316577911377,
+   "log_ref": 2.785605210787452,
+   "sha256": "adeff9bde79812ac",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az090.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -328,6 +355,33 @@
    "sha256": "3b3038603a11314d",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2816660404205322,
+   "log_min": -0.28791987895965576,
+   "sha256": "000c5e1517f88038",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3443987369537354,
+   "log_min": 2.0195136070251465,
+   "log_ref": 2.8500343138837962,
+   "sha256": "210c7494560753c2",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az090.r0.25.slip3.00": {
@@ -346,6 +400,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1910815238952637,
+   "log_min": -0.46739909052848816,
+   "sha256": "1493aeb6c723b963",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.380256175994873,
+   "log_min": 2.485229730606079,
+   "log_ref": 2.9794466161338646,
+   "sha256": "0d7315f336b70879",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az090.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -360,6 +441,33 @@
    "sha256": "e66045dbd4d6a949",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.872453212738037,
+   "log_min": -1.1466515064239502,
+   "sha256": "5e1770636076c72c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.141228199005127,
+   "log_min": 2.333197593688965,
+   "log_ref": 2.8500280354561096,
+   "sha256": "8107d8f96c7bb279",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az090.r0.75.slip3.00": {
@@ -378,6 +486,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.851808547973633,
+   "log_min": -1.3448374271392822,
+   "sha256": "6136729625ffa607",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az090.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.113027334213257,
+   "log_min": 2.1531741619110107,
+   "log_ref": 2.785599140025912,
+   "sha256": "f94c1b3da4d8a7e0",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az090.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -392,6 +527,33 @@
    "sha256": "bfb7b595f16a2a9e",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3038971424102783,
+   "log_min": -0.40952080488204956,
+   "sha256": "3ac85fe83c4f0ff9",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.334782600402832,
+   "log_min": 1.910544753074646,
+   "log_ref": 2.7856036754657842,
+   "sha256": "da29861a28249e8c",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az100.r0.00.slip3.00": {
@@ -410,6 +572,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.233226776123047,
+   "log_min": -0.2610219120979309,
+   "sha256": "0c1baa768d0cbf72",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3477365970611572,
+   "log_min": 2.167080879211426,
+   "log_ref": 2.8500322123650186,
+   "sha256": "73f92564ac12ec16",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az100.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -424,6 +613,33 @@
    "sha256": "9365723499e8952a",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1990838050842285,
+   "log_min": -0.010375985875725746,
+   "sha256": "ae8aa4a1dbd225a0",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3429787158966064,
+   "log_min": 2.4416370391845703,
+   "log_ref": 2.979446615862137,
+   "sha256": "f95de1dc30fd84d0",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az100.r0.50.slip3.00": {
@@ -442,6 +658,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.922849655151367,
+   "log_min": -0.5900143384933472,
+   "sha256": "bece78cc9a88651e",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1473286151885986,
+   "log_min": 2.4315531253814697,
+   "log_ref": 2.8500314074763264,
+   "sha256": "df8f97d9b5e2016e",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az100.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -456,6 +699,33 @@
    "sha256": "6ce99268279171b6",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.926438808441162,
+   "log_min": -0.875171422958374,
+   "sha256": "aad01b226e0e2d59",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az100.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1248767375946045,
+   "log_min": 2.1502275466918945,
+   "log_ref": 2.7856022400045086,
+   "sha256": "bf85773322b2e3a9",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az100.r1.00.slip3.00": {
@@ -474,6 +744,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.340806007385254,
+   "log_min": -0.24685803055763245,
+   "sha256": "3fb0a4df85673b7f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3600692749023438,
+   "log_min": 1.8167123794555664,
+   "log_ref": 2.785604041108142,
+   "sha256": "c1a348be07c6dfb1",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az110.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -488,6 +785,33 @@
    "sha256": "3506e553ef650637",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3478081226348877,
+   "log_min": -0.3595168888568878,
+   "sha256": "cc8c02fc6fa442a7",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.37587833404541,
+   "log_min": 2.1078999042510986,
+   "log_ref": 2.8500327382088146,
+   "sha256": "3741886b410379dd",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az110.r0.25.slip3.00": {
@@ -506,6 +830,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.21132493019104,
+   "log_min": 0.08444498479366302,
+   "sha256": "dd381f548f1d08d7",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3483269214630127,
+   "log_min": 2.4485607147216797,
+   "log_ref": 2.9794466157643145,
+   "sha256": "1b64b5fea93ee5b3",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az110.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -520,6 +871,33 @@
    "sha256": "07d604fc6ac52e2f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.939512252807617,
+   "log_min": -0.45281943678855896,
+   "sha256": "8e2fa3cc738c9fc0",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1819212436676025,
+   "log_min": 2.30080246925354,
+   "log_ref": 2.8500289188356445,
+   "sha256": "fd7f68e526522f3b",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az110.r0.75.slip3.00": {
@@ -538,6 +916,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9491331577301025,
+   "log_min": -0.9429242610931396,
+   "sha256": "95d53e32a4779d5e",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az110.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1636598110198975,
+   "log_min": 2.2156174182891846,
+   "log_ref": 2.7855999434097827,
+   "sha256": "cc829cfdecf284ba",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az110.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -552,6 +957,33 @@
    "sha256": "9d41b5ab71ba46f5",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.334864854812622,
+   "log_min": -0.18217363953590393,
+   "sha256": "acda577738479e5c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.35516095161438,
+   "log_min": 2.0416674613952637,
+   "log_ref": 2.785621395098391,
+   "sha256": "51ef9c4d25fbd5bd",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az120.r0.00.slip3.00": {
@@ -570,6 +1002,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4286046028137207,
+   "log_min": -0.17821240425109863,
+   "sha256": "a7b7bf2083e664c5",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.451143741607666,
+   "log_min": 2.2528345584869385,
+   "log_ref": 2.8500489196075245,
+   "sha256": "bbaf9f04dcb334cd",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az120.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -584,6 +1043,33 @@
    "sha256": "e2eb562de784819a",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.236621618270874,
+   "log_min": -0.012216011062264442,
+   "sha256": "98c4368b4b88fa33",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3861827850341797,
+   "log_min": 2.4826583862304688,
+   "log_ref": 2.97944661578936,
+   "sha256": "11ef3671a00a7691",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az120.r0.50.slip3.00": {
@@ -602,6 +1088,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9758734703063965,
+   "log_min": -0.4407266080379486,
+   "sha256": "a55d260ccd07af93",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.183361053466797,
+   "log_min": 2.39727783203125,
+   "log_ref": 2.850042409475632,
+   "sha256": "71ab45622e425181",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az120.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -616,6 +1129,33 @@
    "sha256": "f78643081faed485",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9320080280303955,
+   "log_min": -0.9370409846305847,
+   "sha256": "f0bbd094cafd8f11",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az120.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1533448696136475,
+   "log_min": 2.2130932807922363,
+   "log_ref": 2.785613435324056,
+   "sha256": "3a73af51f9952b7d",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az120.r1.00.slip3.00": {
@@ -634,6 +1174,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.260817766189575,
+   "log_min": -0.21033278107643127,
+   "sha256": "22a2d7f26b1a7d6d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3405396938323975,
+   "log_min": 2.0126352310180664,
+   "log_ref": 2.785620115029896,
+   "sha256": "3e2b5fc3da431afd",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az130.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -648,6 +1215,33 @@
    "sha256": "d745a8af6eddd7d8",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.368175983428955,
+   "log_min": -0.17829769849777222,
+   "sha256": "baa7bcc67168ae37",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3949472904205322,
+   "log_min": 2.3241636753082275,
+   "log_ref": 2.85005156237349,
+   "sha256": "24eadb44961fc78e",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az130.r0.25.slip3.00": {
@@ -666,6 +1260,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.5857205390930176,
+   "log_min": -0.05033665522933006,
+   "sha256": "f1405966fc26f822",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.6076316833496094,
+   "log_min": 2.521667718887329,
+   "log_ref": 2.9794466157909185,
+   "sha256": "f22088296b12623f",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az130.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -680,6 +1301,33 @@
    "sha256": "115746fbeb9a503a",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9618637561798096,
+   "log_min": -0.8008163571357727,
+   "sha256": "8170d135a44ede2d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1461901664733887,
+   "log_min": 2.500885486602783,
+   "log_ref": 2.8501514374498074,
+   "sha256": "42c7c454622842ae",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az130.r0.75.slip3.00": {
@@ -698,6 +1346,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9303197860717773,
+   "log_min": -1.0609995126724243,
+   "sha256": "df44a67d72f53b6a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az130.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1195669174194336,
+   "log_min": 2.2387733459472656,
+   "log_ref": 2.7857334737628574,
+   "sha256": "f280b70381835069",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az130.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -712,6 +1387,33 @@
    "sha256": "5f90986b167d1778",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.194356679916382,
+   "log_min": -0.24444720149040222,
+   "sha256": "bac28bb8b17b9d00",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.319249391555786,
+   "log_min": 1.9862751960754395,
+   "log_ref": 2.7856501843660557,
+   "sha256": "4fea2116b9aaac21",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az140.r0.00.slip3.00": {
@@ -730,6 +1432,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.213207483291626,
+   "log_min": -0.20410051941871643,
+   "sha256": "0ecca17424c5740f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.356346845626831,
+   "log_min": 2.2107584476470947,
+   "log_ref": 2.8500749264304837,
+   "sha256": "ff75b62c1a8737c6",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az140.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -744,6 +1473,33 @@
    "sha256": "d536877e025f7637",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.297118902206421,
+   "log_min": -0.055658843368291855,
+   "sha256": "3903165515f4d38d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4514658451080322,
+   "log_min": 2.425326108932495,
+   "log_ref": 2.9794466235967554,
+   "sha256": "7e619d243f0dd12a",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az140.r0.50.slip3.00": {
@@ -762,6 +1518,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.969555139541626,
+   "log_min": -0.39021143317222595,
+   "sha256": "c847329d3129591b",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.050809860229492,
+   "log_min": 2.583463668823242,
+   "log_ref": 2.850042700286023,
+   "sha256": "633cb1ebbd94b980",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az140.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -776,6 +1559,33 @@
    "sha256": "c669f9bcd8c32ad0",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.963463544845581,
+   "log_min": -0.8810277581214905,
+   "sha256": "565947cbd4daa77e",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az140.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0220272541046143,
+   "log_min": 2.439626693725586,
+   "log_ref": 2.7856121642226044,
+   "sha256": "ca57c804bccda001",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az140.r1.00.slip3.00": {
@@ -794,6 +1604,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1577908992767334,
+   "log_min": -0.2927576005458832,
+   "sha256": "b0744b37aa017c89",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.290632963180542,
+   "log_min": 2.1569015979766846,
+   "log_ref": 2.7856627126824907,
+   "sha256": "76394e553444e539",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az150.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -808,6 +1645,33 @@
    "sha256": "7971fce9984dcc04",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1887049674987793,
+   "log_min": -0.21891872584819794,
+   "sha256": "2eba6e7a4e3d0fd4",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3405237197875977,
+   "log_min": 2.2062466144561768,
+   "log_ref": 2.85009741163917,
+   "sha256": "750af23f954a9ef6",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az150.r0.25.slip3.00": {
@@ -826,6 +1690,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3395984172821045,
+   "log_min": -0.031176377087831497,
+   "sha256": "0302fe1b50e2d0a3",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4782214164733887,
+   "log_min": 2.570556163787842,
+   "log_ref": 2.9794466167603373,
+   "sha256": "acc8dc29579c54ef",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az150.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -840,6 +1731,33 @@
    "sha256": "fce44b2b4bc3af7b",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.909947395324707,
+   "log_min": -0.5427173376083374,
+   "sha256": "6dbb29462873da17",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.129354476928711,
+   "log_min": 2.5465450286865234,
+   "log_ref": 2.8500895052112956,
+   "sha256": "c7cb2abf8250543f",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.lithostatic.az150.r0.75.slip3.00": {
@@ -858,6 +1776,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8840413093566895,
+   "log_min": -0.8421193361282349,
+   "sha256": "35c6bb6e06963a6a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.lithostatic.az150.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.996044397354126,
+   "log_min": 2.4763693809509277,
+   "log_ref": 2.7856537325005837,
+   "sha256": "2b8bf750b3e90709",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.lithostatic.az150.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -872,6 +1817,33 @@
    "sha256": "6fd42537be135c44",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.198777914047241,
+   "log_min": -0.5442479848861694,
+   "sha256": "91f71a6b4be4fdaa",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.315037965774536,
+   "log_min": 1.920960545539856,
+   "log_ref": 2.785605210787452,
+   "sha256": "21ff230f46ff3f25",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az090.r0.00.slip3.00": {
@@ -890,6 +1862,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2151236534118652,
+   "log_min": -0.4742777943611145,
+   "sha256": "77975ac24d2ab807",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3287479877471924,
+   "log_min": 1.914412498474121,
+   "log_ref": 2.8500343138837962,
+   "sha256": "766b0a84dcf99211",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az090.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -904,6 +1903,33 @@
    "sha256": "7cc940d820671695",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.164466381072998,
+   "log_min": -0.63902348279953,
+   "sha256": "a9ccc1b9ad2a1def",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.365849494934082,
+   "log_min": 2.5652222633361816,
+   "log_ref": 2.9794466161338646,
+   "sha256": "9bc50b43c1a52644",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az090.r0.50.slip3.00": {
@@ -922,6 +1948,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.806781053543091,
+   "log_min": -1.5629459619522095,
+   "sha256": "85a7a179ce561d01",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.127509117126465,
+   "log_min": 2.3040406703948975,
+   "log_ref": 2.8500280354561096,
+   "sha256": "6982d8252f2de9d2",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az090.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -936,6 +1989,33 @@
    "sha256": "32365fc815d533ac",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8127083778381348,
+   "log_min": -1.672479510307312,
+   "sha256": "ee53ae93df1c001c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az090.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0998127460479736,
+   "log_min": 2.1134653091430664,
+   "log_ref": 2.785599140025912,
+   "sha256": "3b9d81e703c84157",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az090.r1.00.slip3.00": {
@@ -954,6 +2034,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.247593641281128,
+   "log_min": -0.34185218811035156,
+   "sha256": "c1fad2ba48925e64",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3115673065185547,
+   "log_min": 2.0194449424743652,
+   "log_ref": 2.7856036754657842,
+   "sha256": "b8bc4ad9205d120f",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az100.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -968,6 +2075,33 @@
    "sha256": "98cc0a904c3798a6",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.163403272628784,
+   "log_min": -0.4058845043182373,
+   "sha256": "77b94fb4def4dd63",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3110647201538086,
+   "log_min": 2.074211597442627,
+   "log_ref": 2.8500322123650186,
+   "sha256": "ba9dfda37a0e4ff6",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az100.r0.25.slip3.00": {
@@ -986,6 +2120,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1485016345977783,
+   "log_min": -0.28134024143218994,
+   "sha256": "2646d6d0a828cd89",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.317537546157837,
+   "log_min": 2.5088050365448,
+   "log_ref": 2.979446615862137,
+   "sha256": "da8b0f2ce7a7ba92",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az100.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1000,6 +2161,33 @@
    "sha256": "4ce671a83bfa7dee",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.900764226913452,
+   "log_min": -0.8795194625854492,
+   "sha256": "86b25dede3ff0116",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.134932041168213,
+   "log_min": 2.3815758228302,
+   "log_ref": 2.8500314074763264,
+   "sha256": "456b767117ec0d61",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az100.r0.75.slip3.00": {
@@ -1018,6 +2206,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az100.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9096755981445312,
+   "log_min": -0.9658614993095398,
+   "sha256": "bd16876c25f0b2ac",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az100.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1148123741149902,
+   "log_min": 2.063703775405884,
+   "log_ref": 2.7856022400045086,
+   "sha256": "f1b26fc5907688fb",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az100.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1032,6 +2247,33 @@
    "sha256": "8392f64cf62dcb03",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.283588171005249,
+   "log_min": -0.35764971375465393,
+   "sha256": "a329896a855b0370",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3096656799316406,
+   "log_min": 1.9869978427886963,
+   "log_ref": 2.785604041108142,
+   "sha256": "028f813e456fa597",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az110.r0.00.slip3.00": {
@@ -1050,6 +2292,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2752015590667725,
+   "log_min": -0.5641981959342957,
+   "sha256": "253b5220a0511baf",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.319777011871338,
+   "log_min": 2.034809112548828,
+   "log_ref": 2.8500327382088146,
+   "sha256": "d5b630f3e447546a",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az110.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1064,6 +2333,33 @@
    "sha256": "13504eac149cf4fb",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1604552268981934,
+   "log_min": -0.15763434767723083,
+   "sha256": "3a63a4206ac46508",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.314654588699341,
+   "log_min": 2.4780027866363525,
+   "log_ref": 2.9794466157643145,
+   "sha256": "58386d7be1ecd2f2",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az110.r0.50.slip3.00": {
@@ -1082,6 +2378,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9264559745788574,
+   "log_min": -0.926098108291626,
+   "sha256": "2ee262ebc7194f91",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1746273040771484,
+   "log_min": 2.364132881164551,
+   "log_ref": 2.8500289188356445,
+   "sha256": "db462fd9ccb69aa1",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az110.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1096,6 +2419,33 @@
    "sha256": "316fa20b1d31b94a",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9339306354522705,
+   "log_min": -1.0902594327926636,
+   "sha256": "15341b667de77954",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az110.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.15455961227417,
+   "log_min": 2.24231219291687,
+   "log_ref": 2.7855999434097827,
+   "sha256": "9ea1b3a81c1c590c",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az110.r1.00.slip3.00": {
@@ -1114,6 +2464,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2775282859802246,
+   "log_min": -0.3659854829311371,
+   "sha256": "583801d424081ffd",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.310438394546509,
+   "log_min": 2.1188182830810547,
+   "log_ref": 2.785621395098391,
+   "sha256": "76816fc0c3793e5a",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az120.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1128,6 +2505,33 @@
    "sha256": "acfdbf9dc853172c",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3536484241485596,
+   "log_min": -0.3610105812549591,
+   "sha256": "bb2c7a13c400b306",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.382687568664551,
+   "log_min": 2.225656509399414,
+   "log_ref": 2.8500489196075245,
+   "sha256": "2d9df3215eb1bc5b",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az120.r0.25.slip3.00": {
@@ -1146,6 +2550,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.183432102203369,
+   "log_min": -0.19090232253074646,
+   "sha256": "6db1fd4d79a2c27e",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3514673709869385,
+   "log_min": 2.4763941764831543,
+   "log_ref": 2.97944661578936,
+   "sha256": "bac09895b28c3853",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az120.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1160,6 +2591,33 @@
    "sha256": "cf42c0497694920d",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9453651905059814,
+   "log_min": -0.957666277885437,
+   "sha256": "16dcede5d83ce41f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.175920248031616,
+   "log_min": 2.420245409011841,
+   "log_ref": 2.850042409475632,
+   "sha256": "94431ae460a13ff4",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az120.r0.75.slip3.00": {
@@ -1178,6 +2636,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az120.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.91939377784729,
+   "log_min": -1.2283456325531006,
+   "sha256": "38400d3813a075ef",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az120.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.146390438079834,
+   "log_min": 2.267908811569214,
+   "log_ref": 2.785613435324056,
+   "sha256": "543e9356bec2c406",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az120.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1192,6 +2677,33 @@
    "sha256": "2b90c8001957114f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2044365406036377,
+   "log_min": -0.4729081094264984,
+   "sha256": "241d3b10586f0923",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.310662031173706,
+   "log_min": 2.1305484771728516,
+   "log_ref": 2.785620115029896,
+   "sha256": "08d6a13dedd18683",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az130.r0.00.slip3.00": {
@@ -1210,6 +2722,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.291661500930786,
+   "log_min": -0.45068204402923584,
+   "sha256": "15f0c077a50cbcc0",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.338632822036743,
+   "log_min": 2.3360047340393066,
+   "log_ref": 2.85005156237349,
+   "sha256": "daa51cb924fa790c",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az130.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1224,6 +2763,33 @@
    "sha256": "7be8818bbc7f76d7",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.467341184616089,
+   "log_min": -0.19384907186031342,
+   "sha256": "991ed3a995a22d48",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.499906301498413,
+   "log_min": 2.4981346130371094,
+   "log_ref": 2.9794466157909185,
+   "sha256": "fbfed8d5315dc312",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az130.r0.50.slip3.00": {
@@ -1242,6 +2808,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8695218563079834,
+   "log_min": -0.9053932428359985,
+   "sha256": "98987591d3d32d70",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1413686275482178,
+   "log_min": 2.5227913856506348,
+   "log_ref": 2.8501514374498074,
+   "sha256": "bcbea8ab3bc8d9fb",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az130.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1256,6 +2849,33 @@
    "sha256": "5eec194ac45fc2d5",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8776891231536865,
+   "log_min": -1.0775102376937866,
+   "sha256": "a4fc721aac83edd4",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az130.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1151058673858643,
+   "log_min": 2.3405539989471436,
+   "log_ref": 2.7857334737628574,
+   "sha256": "dd4294abb2d12be5",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az130.r1.00.slip3.00": {
@@ -1274,6 +2894,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1535024642944336,
+   "log_min": -0.4868181645870209,
+   "sha256": "6edd514a4cbccc7b",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3041534423828125,
+   "log_min": 2.100579023361206,
+   "log_ref": 2.7856501843660557,
+   "sha256": "5f4d86858967fd56",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az140.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1288,6 +2935,33 @@
    "sha256": "72efcc921e5b8dde",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.190645217895508,
+   "log_min": -0.4156670570373535,
+   "sha256": "6c4bd38cbbb4f2d8",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.346970796585083,
+   "log_min": 2.202559232711792,
+   "log_ref": 2.8500749264304837,
+   "sha256": "72836fbd4c4bff14",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az140.r0.25.slip3.00": {
@@ -1306,6 +2980,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2928855419158936,
+   "log_min": -0.192856565117836,
+   "sha256": "ac833e3d9780a4eb",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4488558769226074,
+   "log_min": 2.524095058441162,
+   "log_ref": 2.9794466235967554,
+   "sha256": "af5c74154a354450",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az140.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1320,6 +3021,33 @@
    "sha256": "ec38e29bf1f3de64",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8725905418395996,
+   "log_min": -0.927648663520813,
+   "sha256": "8968fd00077df60d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0397069454193115,
+   "log_min": 2.588256597518921,
+   "log_ref": 2.850042700286023,
+   "sha256": "4432a748273d5fb1",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az140.r0.75.slip3.00": {
@@ -1338,6 +3066,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az140.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8703060150146484,
+   "log_min": -1.0468504428863525,
+   "sha256": "9c989cf740ff6a99",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az140.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.01096248626709,
+   "log_min": 2.41532826423645,
+   "log_ref": 2.7856121642226044,
+   "sha256": "575f12ebd824f46a",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az140.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1352,6 +3107,33 @@
    "sha256": "2ffcb6cbdd3b82a7",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.130582094192505,
+   "log_min": -0.4643000066280365,
+   "sha256": "183739130b6675ff",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2833433151245117,
+   "log_min": 2.207987070083618,
+   "log_ref": 2.7856627126824907,
+   "sha256": "41805c7695efffca",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az150.r0.00.slip3.00": {
@@ -1370,6 +3152,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1818323135375977,
+   "log_min": -0.617771327495575,
+   "sha256": "59a2436cd6c7b58a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3360795974731445,
+   "log_min": 2.247016429901123,
+   "log_ref": 2.85009741163917,
+   "sha256": "6d3043145df79a60",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az150.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1384,6 +3193,33 @@
    "sha256": "e624ee36cd4c7258",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.335956335067749,
+   "log_min": -0.18062077462673187,
+   "sha256": "1985d5a6792f24c9",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4760615825653076,
+   "log_min": 2.6054911613464355,
+   "log_ref": 2.9794466167603373,
+   "sha256": "f043fbc56946fb2c",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.fixed.galerkin.uniform.az150.r0.50.slip3.00": {
@@ -1402,6 +3238,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.853203296661377,
+   "log_min": -1.031196117401123,
+   "sha256": "64edc049401218b5",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.12014102935791,
+   "log_min": 2.5899579524993896,
+   "log_ref": 2.8500895052112956,
+   "sha256": "11931b68f56b025e",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az150.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1418,6 +3281,33 @@
     20944
    ]
   },
+  "taiwan_system.fixed.galerkin.uniform.az150.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.7889010906219482,
+   "log_min": -1.2339551448822021,
+   "sha256": "a3e94b805c8d8f4f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.fixed.galerkin.uniform.az150.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.98580002784729,
+   "log_min": 2.4570722579956055,
+   "log_ref": 2.7856537325005837,
+   "sha256": "a0f334605a3df6ef",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.fixed.galerkin.uniform.az150.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1432,6 +3322,33 @@
    "sha256": "72a1984946a0b3e1",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.209418773651123,
+   "log_min": -0.29830002784729004,
+   "sha256": "25133d0fda97549c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.331282615661621,
+   "log_min": 1.940948486328125,
+   "log_ref": 2.785605210787452,
+   "sha256": "0ac9938ff841e214",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az090.r0.00.slip3.00": {
@@ -1458,6 +3375,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1988301277160645,
+   "log_min": -0.2802635729312897,
+   "sha256": "66f86dd30ced30d3",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3464980125427246,
+   "log_min": 1.9453071355819702,
+   "log_ref": 2.8500343138837962,
+   "sha256": "a6d98312273339cc",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az090.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1480,6 +3424,33 @@
    "sha256": "56fecc814cc99b6d",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1975090503692627,
+   "log_min": -0.3721954822540283,
+   "sha256": "74d69ddbe5769f31",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3865981101989746,
+   "log_min": 2.433961868286133,
+   "log_ref": 2.9794466161338646,
+   "sha256": "6676d892055784c7",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az090.r0.50.slip3.00": {
@@ -1506,6 +3477,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8754870891571045,
+   "log_min": -1.120466709136963,
+   "sha256": "e6025da08fbb1be6",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1415657997131348,
+   "log_min": 2.3318378925323486,
+   "log_ref": 2.8500280354561096,
+   "sha256": "867f016078f2f0a4",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az090.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1528,6 +3526,33 @@
    "sha256": "65676f01b4680cb2",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.83705735206604,
+   "log_min": -1.3941015005111694,
+   "sha256": "c4fb445a56094234",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az090.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.112356185913086,
+   "log_min": 2.155552387237549,
+   "log_ref": 2.785599140025912,
+   "sha256": "22c2136253f59367",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az090.r1.00.slip3.00": {
@@ -1554,6 +3579,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2238693237304688,
+   "log_min": -0.2908240258693695,
+   "sha256": "c847786904c30958",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.344149589538574,
+   "log_min": 1.8932355642318726,
+   "log_ref": 2.7856036754657842,
+   "sha256": "fa71a80bf621322c",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az100.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1576,6 +3628,33 @@
    "sha256": "d7bc942a0fcba7d0",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.214160203933716,
+   "log_min": -0.2564578950405121,
+   "sha256": "adffb0d9c8ab25e9",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3441035747528076,
+   "log_min": 2.0688014030456543,
+   "log_ref": 2.8500322123650186,
+   "sha256": "e8c496694c08a846",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az100.r0.25.slip3.00": {
@@ -1602,6 +3681,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2183587551116943,
+   "log_min": 0.02978511154651642,
+   "sha256": "7bd0f50deb886003",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3524394035339355,
+   "log_min": 2.3971612453460693,
+   "log_ref": 2.979446615862137,
+   "sha256": "45bc2fc4c523dab4",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az100.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1624,6 +3730,33 @@
    "sha256": "5151c550a2f1181b",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.925006866455078,
+   "log_min": -0.5677915811538696,
+   "sha256": "4bfe841cb5f04e45",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.148374319076538,
+   "log_min": 2.4266326427459717,
+   "log_ref": 2.8500314074763264,
+   "sha256": "90033bfa4a6e6d61",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az100.r0.75.slip3.00": {
@@ -1650,6 +3783,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az100.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9264473915100098,
+   "log_min": -1.0488027334213257,
+   "sha256": "009d90ab9a79df30",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az100.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.124781370162964,
+   "log_min": 2.150240898132324,
+   "log_ref": 2.7856022400045086,
+   "sha256": "9ee116f7a585764b",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az100.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1672,6 +3832,33 @@
    "sha256": "4f1bb67b61ff369c",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.233069896697998,
+   "log_min": -0.165485680103302,
+   "sha256": "66f2959cb2b8fc22",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3540546894073486,
+   "log_min": 1.9539580345153809,
+   "log_ref": 2.785604041108142,
+   "sha256": "cc919d0694fa6cb5",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az110.r0.00.slip3.00": {
@@ -1698,6 +3885,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.225982666015625,
+   "log_min": -0.402167409658432,
+   "sha256": "06746bafc511b74b",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.356858730316162,
+   "log_min": 2.1122069358825684,
+   "log_ref": 2.8500327382088146,
+   "sha256": "a91faedab625bb1b",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az110.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1720,6 +3934,33 @@
    "sha256": "00d2d8ae8fe4914c",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2577109336853027,
+   "log_min": 0.11190875619649887,
+   "sha256": "c75bb467192109e1",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.375501871109009,
+   "log_min": 2.3339223861694336,
+   "log_ref": 2.9794466157643145,
+   "sha256": "5fda7c925176200e",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az110.r0.50.slip3.00": {
@@ -1746,6 +3987,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9385528564453125,
+   "log_min": -0.4240671992301941,
+   "sha256": "a71c010db2863f82",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.181208610534668,
+   "log_min": 2.250333070755005,
+   "log_ref": 2.8500289188356445,
+   "sha256": "a98855cc920b2f62",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az110.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1768,6 +4036,33 @@
    "sha256": "cb3913902bfae6e1",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9503400325775146,
+   "log_min": -0.9011251330375671,
+   "sha256": "fab9ca57f16388fb",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az110.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1642847061157227,
+   "log_min": 2.1611950397491455,
+   "log_ref": 2.7855999434097827,
+   "sha256": "b67e2f3df1517829",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az110.r1.00.slip3.00": {
@@ -1794,6 +4089,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.237436532974243,
+   "log_min": -0.15949949622154236,
+   "sha256": "5cfbf06edd6000e6",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.36037278175354,
+   "log_min": 2.0115723609924316,
+   "log_ref": 2.785621395098391,
+   "sha256": "95ad305016f58697",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az120.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1816,6 +4138,33 @@
    "sha256": "cca9423a12336140",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2346363067626953,
+   "log_min": -0.14351139962673187,
+   "sha256": "1919e07cc67de6c5",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.369196891784668,
+   "log_min": 2.2607834339141846,
+   "log_ref": 2.8500489196075245,
+   "sha256": "b31e4504cc81b00f",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az120.r0.25.slip3.00": {
@@ -1842,6 +4191,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2781782150268555,
+   "log_min": 0.06481768935918808,
+   "sha256": "c543433472c94c2c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.410597801208496,
+   "log_min": 2.4080650806427,
+   "log_ref": 2.97944661578936,
+   "sha256": "6cfa0bf04b3b1123",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az120.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1864,6 +4240,33 @@
    "sha256": "c581817a7303be00",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9328582286834717,
+   "log_min": -0.4157097637653351,
+   "sha256": "aade428704989a58",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.183706045150757,
+   "log_min": 2.376197099685669,
+   "log_ref": 2.850042409475632,
+   "sha256": "1a0392a5759d9386",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az120.r0.75.slip3.00": {
@@ -1890,6 +4293,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az120.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9328269958496094,
+   "log_min": -0.9286640882492065,
+   "sha256": "e17be53f4a298ec2",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az120.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1536173820495605,
+   "log_min": 2.210712432861328,
+   "log_ref": 2.785613435324056,
+   "sha256": "d37b83cd2e0db065",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az120.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1912,6 +4342,33 @@
    "sha256": "f3fc9cf0d6c43c78",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.23541259765625,
+   "log_min": -0.18390418589115143,
+   "sha256": "b81c8a6fea836064",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.361001968383789,
+   "log_min": 2.04982590675354,
+   "log_ref": 2.785620115029896,
+   "sha256": "3865fe23a58cbee1",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az130.r0.00.slip3.00": {
@@ -1938,6 +4395,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.234461545944214,
+   "log_min": -0.13522328436374664,
+   "sha256": "48a7568a1363c767",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.374691963195801,
+   "log_min": 2.2213311195373535,
+   "log_ref": 2.85005156237349,
+   "sha256": "620fb190435faf7d",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az130.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -1960,6 +4444,33 @@
    "sha256": "eb97c9e9bd61ef67",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.282808303833008,
+   "log_min": -0.04325101897120476,
+   "sha256": "4a8b25092a1f8d13",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.429612636566162,
+   "log_min": 2.456028461456299,
+   "log_ref": 2.9794466157909185,
+   "sha256": "1936084ebe72a7cd",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az130.r0.50.slip3.00": {
@@ -1986,6 +4497,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.94718599319458,
+   "log_min": -0.2661609351634979,
+   "sha256": "f9bf5287047791a3",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1459383964538574,
+   "log_min": 2.4992034435272217,
+   "log_ref": 2.8501514374498074,
+   "sha256": "744ae32fc549d7e9",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az130.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2008,6 +4546,33 @@
    "sha256": "4225ef6d9f556595",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.910020589828491,
+   "log_min": -0.8496299982070923,
+   "sha256": "b31cddc9c66f2d8a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az130.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.118678331375122,
+   "log_min": 2.235978603363037,
+   "log_ref": 2.7857334737628574,
+   "sha256": "b2a530f9a2690896",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az130.r1.00.slip3.00": {
@@ -2034,6 +4599,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.225083827972412,
+   "log_min": -0.21744707226753235,
+   "sha256": "bab3e229b7661354",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3532893657684326,
+   "log_min": 1.9892889261245728,
+   "log_ref": 2.7856501843660557,
+   "sha256": "af2ff8692a364841",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az140.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2056,6 +4648,33 @@
    "sha256": "3730c18a69daf830",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.223386764526367,
+   "log_min": -0.1652272492647171,
+   "sha256": "afd74f4ea7a13181",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3680427074432373,
+   "log_min": 2.0930566787719727,
+   "log_ref": 2.8500749264304837,
+   "sha256": "f4890fc5b0ab29e5",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az140.r0.25.slip3.00": {
@@ -2082,6 +4701,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.298827648162842,
+   "log_min": -0.03349321335554123,
+   "sha256": "01f7cfe9a850918a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4524335861206055,
+   "log_min": 2.4903931617736816,
+   "log_ref": 2.9794466235967554,
+   "sha256": "3c16b71a7023e7ff",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az140.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2104,6 +4750,33 @@
    "sha256": "a48c4c8ce84e6b8f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9345738887786865,
+   "log_min": -0.4446837902069092,
+   "sha256": "e5c87605cfab5cda",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0510129928588867,
+   "log_min": 2.580265998840332,
+   "log_ref": 2.850042700286023,
+   "sha256": "97103b0d238e5527",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az140.r0.75.slip3.00": {
@@ -2130,6 +4803,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az140.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9306373596191406,
+   "log_min": -0.7857099175453186,
+   "sha256": "d2d863415e608183",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az140.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.021548271179199,
+   "log_min": 2.420095682144165,
+   "log_ref": 2.7856121642226044,
+   "sha256": "fa092d81f01544cb",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az140.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2152,6 +4852,33 @@
    "sha256": "936a1ba67aad6fcb",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2044920921325684,
+   "log_min": -0.25800958275794983,
+   "sha256": "31c28debc33f5804",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3346352577209473,
+   "log_min": 1.9870994091033936,
+   "log_ref": 2.7856627126824907,
+   "sha256": "ded353d3dbf12d95",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az150.r0.00.slip3.00": {
@@ -2178,6 +4905,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.196615695953369,
+   "log_min": -0.18116487562656403,
+   "sha256": "6c2cf2db85ba070f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3499338626861572,
+   "log_min": 2.207043170928955,
+   "log_ref": 2.85009741163917,
+   "sha256": "1a82b3acdb38ccc7",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az150.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2200,6 +4954,33 @@
    "sha256": "c41c8f5a5a29614e",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.340480089187622,
+   "log_min": -0.007961618714034557,
+   "sha256": "712178783a357683",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.478425979614258,
+   "log_min": 2.564803123474121,
+   "log_ref": 2.9794466167603373,
+   "sha256": "5af63275a71d8c21",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az150.r0.50.slip3.00": {
@@ -2226,6 +5007,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.892484664916992,
+   "log_min": -0.3869474232196808,
+   "sha256": "cac49f7f10d8ee75",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1299521923065186,
+   "log_min": 2.5452377796173096,
+   "log_ref": 2.8500895052112956,
+   "sha256": "f13cadc84d838d98",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.lithostatic.az150.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2248,6 +5056,33 @@
    "sha256": "707f1dd1d36fdef3",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8598594665527344,
+   "log_min": -0.7279507517814636,
+   "sha256": "946197ffe142c21d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.lithostatic.az150.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0223848819732666,
+   "log_min": 2.456759214401245,
+   "log_ref": 2.7856537325005837,
+   "sha256": "4762b4313e18f0d3",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.lithostatic.az150.r1.00.slip3.00": {
@@ -2274,6 +5109,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az090.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.170987367630005,
+   "log_min": -0.5393781661987305,
+   "sha256": "9f05b51766089f18",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3153975009918213,
+   "log_min": 1.947487235069275,
+   "log_ref": 2.785605210787452,
+   "sha256": "e72f9f801a09d2b0",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az090.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2296,6 +5158,33 @@
    "sha256": "9f0e76cd228197fe",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1672351360321045,
+   "log_min": -0.47213858366012573,
+   "sha256": "cf8138e29c3f9ceb",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3302011489868164,
+   "log_min": 1.8514351844787598,
+   "log_ref": 2.8500343138837962,
+   "sha256": "dcdb0226de5eae7a",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az090.r0.25.slip3.00": {
@@ -2322,6 +5211,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az090.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.172877311706543,
+   "log_min": -0.5937094688415527,
+   "sha256": "5237aaf763844139",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3713126182556152,
+   "log_min": 2.478259801864624,
+   "log_ref": 2.9794466161338646,
+   "sha256": "821ac02f0c33cb18",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az090.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2344,6 +5260,33 @@
    "sha256": "3ec0677b2aa807a2",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8069419860839844,
+   "log_min": -1.548561930656433,
+   "sha256": "a16f73751ad2317c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.127530574798584,
+   "log_min": 2.303123950958252,
+   "log_ref": 2.8500280354561096,
+   "sha256": "e6baced15985521a",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az090.r0.75.slip3.00": {
@@ -2370,6 +5313,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az090.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8130264282226562,
+   "log_min": -1.642160177230835,
+   "sha256": "8ce92e49fef77317",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az090.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.0999202728271484,
+   "log_min": 2.1163558959960938,
+   "log_ref": 2.785599140025912,
+   "sha256": "f2fa04d944fb3b99",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az090.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2392,6 +5362,33 @@
    "sha256": "d870bb623eec4fef",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1610357761383057,
+   "log_min": -0.32375797629356384,
+   "sha256": "d9d8760de2f5071c",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3114914894104004,
+   "log_min": 1.9510769844055176,
+   "log_ref": 2.7856036754657842,
+   "sha256": "8e442ebac3a48d18",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az100.r0.00.slip3.00": {
@@ -2418,6 +5415,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az100.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1519179344177246,
+   "log_min": -0.4418869912624359,
+   "sha256": "36f3a8d4db28dbcb",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3127570152282715,
+   "log_min": 2.0933682918548584,
+   "log_ref": 2.8500322123650186,
+   "sha256": "8ae268fd2525ca72",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az100.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2440,6 +5464,33 @@
    "sha256": "a5281f2baf648e4f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1590514183044434,
+   "log_min": -0.23008376359939575,
+   "sha256": "214876e86e2529f6",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3233680725097656,
+   "log_min": 2.486562967300415,
+   "log_ref": 2.979446615862137,
+   "sha256": "dcdecb88daab0085",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az100.r0.50.slip3.00": {
@@ -2466,6 +5517,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az100.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8983254432678223,
+   "log_min": -0.8737803101539612,
+   "sha256": "72626c51d0bae8a3",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.133404016494751,
+   "log_min": 2.381077527999878,
+   "log_ref": 2.8500314074763264,
+   "sha256": "638702d82c61c105",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az100.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2488,6 +5566,33 @@
    "sha256": "1cb119747f6df95e",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.910860538482666,
+   "log_min": -1.047682523727417,
+   "sha256": "a78d3fb2a7555500",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az100.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.115480661392212,
+   "log_min": 2.0789177417755127,
+   "log_ref": 2.7856022400045086,
+   "sha256": "0678df1770835472",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az100.r1.00.slip3.00": {
@@ -2514,6 +5619,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az110.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1732265949249268,
+   "log_min": -0.3386039733886719,
+   "sha256": "ea8ab99d380920a8",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.309889554977417,
+   "log_min": 1.9981595277786255,
+   "log_ref": 2.785604041108142,
+   "sha256": "4a16fedffa02e7ac",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az110.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2536,6 +5668,33 @@
    "sha256": "334c2b0762be025c",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.167778968811035,
+   "log_min": -0.5080028772354126,
+   "sha256": "68c601400a0521a9",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.314819812774658,
+   "log_min": 1.9862585067749023,
+   "log_ref": 2.8500327382088146,
+   "sha256": "166fdbb3783709c0",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az110.r0.25.slip3.00": {
@@ -2562,6 +5721,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az110.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.199988842010498,
+   "log_min": -0.08782092481851578,
+   "sha256": "41b8381b810e6e2d",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3363568782806396,
+   "log_min": 2.4076812267303467,
+   "log_ref": 2.9794466157643145,
+   "sha256": "8e9e6b0528065704",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az110.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2584,6 +5770,33 @@
    "sha256": "3353a79e98ed5065",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.923290491104126,
+   "log_min": -0.9355599284172058,
+   "sha256": "a47fc56453de5919",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1727306842803955,
+   "log_min": 2.3516247272491455,
+   "log_ref": 2.8500289188356445,
+   "sha256": "31d2068e8267ec1b",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az110.r0.75.slip3.00": {
@@ -2610,6 +5823,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az110.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9337892532348633,
+   "log_min": -1.0837147235870361,
+   "sha256": "7cb7bbee46d82020",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az110.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1544477939605713,
+   "log_min": 2.2208080291748047,
+   "log_ref": 2.7855999434097827,
+   "sha256": "a23faaf1e21885b9",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az110.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2632,6 +5872,33 @@
    "sha256": "3db8dfa8a9d2ad3d",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1800923347473145,
+   "log_min": -0.3699215352535248,
+   "sha256": "35998180fc70b410",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3181521892547607,
+   "log_min": 2.0518624782562256,
+   "log_ref": 2.785621395098391,
+   "sha256": "734bf965210c960d",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az120.r0.00.slip3.00": {
@@ -2658,6 +5925,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az120.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1805453300476074,
+   "log_min": -0.3566872179508209,
+   "sha256": "1dc220afdab7f387",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3304593563079834,
+   "log_min": 2.193096399307251,
+   "log_ref": 2.8500489196075245,
+   "sha256": "b4b904c82a2d6ab5",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az120.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2680,6 +5974,33 @@
    "sha256": "a816417910104e4f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2198572158813477,
+   "log_min": -0.2072160542011261,
+   "sha256": "a60467332e47a4f5",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.371309518814087,
+   "log_min": 2.426978349685669,
+   "log_ref": 2.97944661578936,
+   "sha256": "84f7771f62599108",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az120.r0.50.slip3.00": {
@@ -2706,6 +6027,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az120.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.918933391571045,
+   "log_min": -0.9388218522071838,
+   "sha256": "2d3fb242f6adb1fa",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1759657859802246,
+   "log_min": 2.409867525100708,
+   "log_ref": 2.850042409475632,
+   "sha256": "c7c4fbf88c26c90f",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az120.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2728,6 +6076,33 @@
    "sha256": "58791bbc5c7dcdaa",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.919715404510498,
+   "log_min": -1.1983927488327026,
+   "sha256": "732b7139012775b0",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az120.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1463735103607178,
+   "log_min": 2.2675678730010986,
+   "log_ref": 2.785613435324056,
+   "sha256": "e8506f83435753b3",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az120.r1.00.slip3.00": {
@@ -2754,6 +6129,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az130.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.180053949356079,
+   "log_min": -0.47546467185020447,
+   "sha256": "709cd8ae2aa42cd4",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3204257488250732,
+   "log_min": 2.1213366985321045,
+   "log_ref": 2.785620115029896,
+   "sha256": "89f710dff23293f4",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az130.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2776,6 +6178,33 @@
    "sha256": "de5d597e1e2e141b",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1840744018554688,
+   "log_min": -0.44700565934181213,
+   "sha256": "175e2f64cac98bbb",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.339118480682373,
+   "log_min": 2.248185873031616,
+   "log_ref": 2.85005156237349,
+   "sha256": "d661df4333353a3e",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az130.r0.25.slip3.00": {
@@ -2802,6 +6231,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az130.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2286200523376465,
+   "log_min": -0.19169257581233978,
+   "sha256": "c00231c8d90b9c3a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4070627689361572,
+   "log_min": 2.5081379413604736,
+   "log_ref": 2.9794466157909185,
+   "sha256": "0bb6ff74673dc631",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az130.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2824,6 +6280,33 @@
    "sha256": "d89c03feef7c1fc0",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.8696041107177734,
+   "log_min": -0.8052950501441956,
+   "sha256": "bf54d146a1fd8332",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.141364574432373,
+   "log_min": 2.5233261585235596,
+   "log_ref": 2.8501514374498074,
+   "sha256": "4de1c2ab73eb7062",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az130.r0.75.slip3.00": {
@@ -2850,6 +6333,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az130.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.878126859664917,
+   "log_min": -1.024592399597168,
+   "sha256": "9d874339ea78b26f",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az130.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.115154266357422,
+   "log_min": 2.3395843505859375,
+   "log_ref": 2.7857334737628574,
+   "sha256": "8c7f2e86a5612a01",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az130.r1.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2872,6 +6382,33 @@
    "sha256": "69ee84d19189ec05",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.170668601989746,
+   "log_min": -0.47258034348487854,
+   "sha256": "37c8b6da311c2193",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.313537836074829,
+   "log_min": 2.120850086212158,
+   "log_ref": 2.7856501843660557,
+   "sha256": "48e59aba13e6d3df",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az140.r0.00.slip3.00": {
@@ -2898,6 +6435,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az140.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1895904541015625,
+   "log_min": -0.3902159035205841,
+   "sha256": "8e4f7029ce6de363",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3461809158325195,
+   "log_min": 2.0783088207244873,
+   "log_ref": 2.8500749264304837,
+   "sha256": "8363724a116bf49d",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az140.r0.25.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2920,6 +6484,33 @@
    "sha256": "2b9c02a19bc61b51",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.295119047164917,
+   "log_min": -0.18207107484340668,
+   "sha256": "03db90da5feeb996",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.450190544128418,
+   "log_min": 2.5454137325286865,
+   "log_ref": 2.9794466235967554,
+   "sha256": "828d216a4ca896b6",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az140.r0.50.slip3.00": {
@@ -2946,6 +6537,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az140.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.837815284729004,
+   "log_min": -1.0686675310134888,
+   "sha256": "31267ecfa77ea147",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.039712429046631,
+   "log_min": 2.5778210163116455,
+   "log_ref": 2.850042700286023,
+   "sha256": "2e5acd289e4002a4",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az140.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -2968,6 +6586,33 @@
    "sha256": "e1ee521f4cff22d1",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.836986541748047,
+   "log_min": -1.0938105583190918,
+   "sha256": "860857a291ad3dd2",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az140.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.011253595352173,
+   "log_min": 2.423882007598877,
+   "log_ref": 2.7856121642226044,
+   "sha256": "599684cccd673261",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az140.r1.00.slip3.00": {
@@ -2994,6 +6639,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az150.r0.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.14795184135437,
+   "log_min": -0.4626019299030304,
+   "sha256": "e10ccaea4d2b6fb5",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r0.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.2933521270751953,
+   "log_min": 2.04121470451355,
+   "log_ref": 2.7856627126824907,
+   "sha256": "163019e6651fcf0e",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az150.r0.00.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -3016,6 +6688,33 @@
    "sha256": "52aca716a166ca0f",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r0.25.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1810009479522705,
+   "log_min": -0.5816085338592529,
+   "sha256": "aebad3967d07769a",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r0.25.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.3353817462921143,
+   "log_min": 2.2466602325439453,
+   "log_ref": 2.85009741163917,
+   "sha256": "20b947ac96f0405c",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az150.r0.25.slip3.00": {
@@ -3042,6 +6741,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az150.r0.50.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.337472677230835,
+   "log_min": -0.16968753933906555,
+   "sha256": "6a145189b6401f95",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r0.50.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.4767701625823975,
+   "log_min": 2.6305065155029297,
+   "log_ref": 2.9794466167603373,
+   "sha256": "d260d38700329cf5",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az150.r0.50.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -3066,6 +6792,33 @@
     20944
    ]
   },
+  "taiwan_system.free.galerkin.uniform.az150.r0.75.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.855745553970337,
+   "log_min": -0.9022122621536255,
+   "sha256": "fa78016c19e631f6",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r0.75.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 3.1209404468536377,
+   "log_min": 2.5885374546051025,
+   "log_ref": 2.8500895052112956,
+   "sha256": "ea84d0f6f56e317d",
+   "shape": [
+    552,
+    285
+   ]
+  },
   "taiwan_system.free.galerkin.uniform.az150.r0.75.slip3.00": {
    "bytes": 83776,
    "dtype": "float32",
@@ -3088,6 +6841,33 @@
    "sha256": "e2b98b72ad4182d1",
    "shape": [
     20944
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r1.00.slice10.vm_slip": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.7928378582000732,
+   "log_min": -1.0176138877868652,
+   "sha256": "678889cb71eebfa1",
+   "shape": [
+    552,
+    285
+   ]
+  },
+  "taiwan_system.free.galerkin.uniform.az150.r1.00.slice10.vm_total": {
+   "bytes": 157320,
+   "dtype": "uint8",
+   "encoding": "log10_u8",
+   "levels": 254,
+   "log_max": 2.9597339630126953,
+   "log_min": 2.4562251567840576,
+   "log_ref": 2.7856537325005837,
+   "sha256": "17c5f029f139d21e",
+   "shape": [
+    552,
+    285
    ]
   },
   "taiwan_system.free.galerkin.uniform.az150.r1.00.slip3.00": {
@@ -31270,9 +35050,10 @@
   "load": 3.0,
   "metric": "slip",
   "model": "uniform",
-  "preset": "top",
+  "preset": "oblique",
   "r": 0.5,
   "rake": "free",
+  "slice": "vm_slip",
   "theta": 130.0,
   "view_fault": 63
  },
@@ -34249,6 +38030,39 @@
  },
  "rake": "Aki-Richards: 0 left-lateral, 90 reverse, 180 right-lateral; under the fixed rule set per element by the tensor, under the free rule solved; on a vertical structure the sign of the dip component is a per-facet convention and on a horizontal facet the rake means nothing",
  "schema": 1,
+ "slice": {
+  "depth_km": 10.0,
+  "fields": [
+   "vm_total",
+   "vm_slip"
+  ],
+  "labels": {
+   "vm_slip": "von Mises of the slip's own stress",
+   "vm_total": "von Mises of the total stress at the load (regional + slip)"
+  },
+  "levels": 254,
+  "load": 3.0,
+  "note": "von Mises of the deviatoric stress on the plane z = -depth, log10 MPa quantised to uint8 per array (log_min, log_max; 0 = no data); the regional deviator at the load plus the mollified stress of the slip with its eigenstress removed",
+  "nx": 285,
+  "ny": 552,
+  "spacing_km": 0.75,
+  "unit": "MPa",
+  "window_log10": {
+   "vm_slip": [
+    -0.8819001913070679,
+    2.578504800796509
+   ],
+   "vm_total": [
+    2.6970107555389404,
+    3.000157356262207
+   ]
+  },
+  "window_rel": {
+   "vm_total": 0.3
+  },
+  "x0": -138.82843913905336,
+  "y0": -200.25451948883983
+ },
  "source": "taiwan_system.py",
  "sweep": {
   "done": {

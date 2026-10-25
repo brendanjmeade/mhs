@@ -45,7 +45,7 @@ python studies/active_fractal/onfault.py solve && ... field --k 1 && ... payload
 python studies/active_fractal/onfault.py thresholds                                 # /avalanche/, the opening figure
 python studies/active_fractal/avalanche.py assemble A && ... run A && ... lcp A && ... figure   # /avalanche/, per variant
 python studies/active_fractal/taiwan.py assemble && ... assemble --form galerkin && ... run && ... figure && ... payload   # /taiwan/
-python studies/active_fractal/taiwan_system.py assemble && ... run && ... collect && ... figure && ... payload   # /taiwan_system/
+python studies/active_fractal/taiwan_system.py assemble && ... run && ... collect && ... figure && ... slice && ... payload   # /taiwan_system/
 ```
 
 The avalanche page is prose and four PNG figures in `src/figures/`, written

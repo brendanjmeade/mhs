@@ -23,7 +23,7 @@ const sections = [
       page loads the system it belongs to: every seismogenic structure of
       the Taiwan Earthquake Model except the plate interface, 65 meshes and
       20,944 triangles in one half space, 28,000&nbsp;km&sup2; of fault
-      surface along 1,480&nbsp;km of trace, from the vertical faults of the
+      surface along 1,450&nbsp;km of trace, from the vertical faults of the
       north to the 15&deg; thrusts of the west, under the same seventy
       regional stress tensors, the same two effective-stress models and
       the same two slip rules. Every structure now loads every other, so
@@ -33,7 +33,11 @@ const sections = [
     <p>
       What is painted is one value per element: the slip at three times the
       first failure, the load at which the element first slipped, the rake
-      of that slip, or the rake the tensor imposes. The legend says how many
+      of that slip, or the rake the tensor imposes. A cutting plane
+      10&nbsp;km down is painted with the logarithm of the von Mises stress
+      on it: what the slip radiates on its own, one scale for every case,
+      or the total at the load, windowed about that case&rsquo;s regional
+      level. The faults pass through the plane. The legend says how many
       of the 65 structures are half active under the chosen tensor, and the
       figure says which structures fail first, at which azimuth, and what
       the rest of the system does to the Longitudinal Valley Fault.
@@ -63,9 +67,11 @@ const sections = [
       <label data-ctl="metric"><span>metric</span></label>
       <label data-ctl="load"><span>load</span></label>
       <div class="rng" data-ctl="window"><span class="lbl">window</span></div>
+      <label data-ctl="slice"><span>slice</span></label>
     </div>
-    <div data-canvas class="canvas" aria-label="Sixty-five Taiwan fault structures coloured by the static LCP's slip, activation load or rake, one value per element"></div>
+    <div data-canvas class="canvas" aria-label="Sixty-five Taiwan fault structures coloured by the static LCP's slip, activation load or rake, one value per element, cut by a horizontal plane at 10 km depth painted with the logarithm of the von Mises stress"></div>
     <div data-bar class="bar"></div>
+    <div data-bar2 class="bar"></div>
     <p data-legend class="legend"></p>
     <div class="panel">
       <label data-ctl="mark"><span>mark saturated</span></label>
@@ -87,7 +93,7 @@ const sections = [
     and latitudes 21.8&deg; and 25.3&deg;, in the frame of the Taiwan page:
     x east and y north in kilometres from the junction of the two
     Longitudinal Valley Fault segments, z up, the surface at zero. The
-    system spans 129&nbsp;km east&ndash;west and 203&nbsp;km north&ndash;south
+    system spans 194&nbsp;km east&ndash;west and 393&nbsp;km north&ndash;south
     and reaches 20&nbsp;km down. Eight structures dip under 20&deg;, the
     low-angle thrusts of the western foothills; seventeen dip between 20&deg;
     and 45&deg;; twenty-eight between 45&deg; and 80&deg;, the Longitudinal
@@ -287,6 +293,39 @@ const sections = [
     converged, the active fraction agrees to 0.001 and the Galerkin
     moment is 7&nbsp;% lower, as on the single fault.
   </p>
+  <p>
+    <b>The plane at 10&nbsp;km: a regional field with the faults drawn on
+    it.</b> The cutting plane is the von Mises stress at three times
+    &lambda;<sub>0</sub> on a 0.75&nbsp;km grid through the whole system,
+    where 51 of the 65 structures reach; it is the regional deviator at the
+    load plus the mollified stress of the solved slip, with the eigenstress
+    of the smeared slip removed, 157,000 points per case and 3.8 hours for
+    the 140 cases, the half-space image kernel being what costs. The
+    regional level is 610&ndash;954&nbsp;MPa by tensor, and the slip hardly
+    moves it: over the plane the slip&rsquo;s own von Mises is
+    11&nbsp;MPa at the median case, 1.5&nbsp;% of the regional, and the
+    total stays within 10&nbsp;% of the regional on 96&nbsp;% of the plane
+    at the median case and 91&nbsp;% at the worst, the fault-normal thrust.
+    Twenty kilometres from the nearest cut the perturbation is below
+    1&nbsp;% everywhere. What the plane shows is therefore the cuts
+    themselves: within 5&nbsp;km of one the slip&rsquo;s field is
+    11&nbsp;% of the regional at the median and the total departs by more
+    than 10&nbsp;% on a fifth of those points, falling to 0.34 of the
+    regional in the shadow beside structure 19 and rising to 2.7 times it
+    beside the low-angle thrust 50 under the default tensor (0.10 and 4.2
+    across the sweep), always within an element width of the cut, where
+    the mollified near field of a piecewise-constant slip is not a
+    converged stress concentration. The strongest halos at this depth
+    belong to structures 8, 10, 1 and 9 and the thrust-like tensors; under
+    the strike-slip tensor the slip&rsquo;s field exceeds a tenth of the
+    regional on 2&ndash;3&nbsp;% of the plane against 17&nbsp;% under the
+    fault-normal thrust. The viewer paints the slip&rsquo;s own field by
+    default, three decades on one scale for every case, because that is
+    where the structure is; the total is painted through a window of
+    &plusmn;0.3 decades about the case&rsquo;s own regional level, since
+    the regional level alone differs between cases by more than the slip
+    changes it.
+  </p>
 
   <h2 id="what-this-is-not">What this is not</h2>
   <ul>
@@ -310,6 +349,7 @@ const sections = [
 python studies/active_fractal/taiwan_system.py run --workers 12        # 140 scans as tasks, resumable
 python studies/active_fractal/taiwan_system.py collect                 # out/taiwan_system_sweep.npz
 python studies/active_fractal/taiwan_system.py figure                  # website/src/figures/taiwan_system_sweep.png
+python studies/active_fractal/taiwan_system.py slice --workers 16      # von Mises at 10 km for every case, ~4 h
 python studies/active_fractal/taiwan_system.py payload                 # website/public/data/taiwan_system_*</code></pre>
 
   <script>
