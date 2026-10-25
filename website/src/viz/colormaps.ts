@@ -57,3 +57,23 @@ export function cssGradient(name: MapName): string {
   );
   return `linear-gradient(to right, ${stops.join(", ")})`;
 }
+
+/** The colour of band k of n: the LUT at the band's centre. */
+export function bandColor(name: MapName, k: number, n: number): [number, number, number] {
+  const t = lut(name);
+  const i = Math.min(255, Math.max(0, Math.round(((k + 0.5) / n) * 255))) * 4;
+  return [t[i], t[i + 1], t[i + 2]];
+}
+
+/** CSS gradient of filled-contour bands whose edges sit at `stops`
+ * (fractions of the bar, ascending), one flat colour per band. */
+export function bandGradient(name: MapName, stops: number[]): string {
+  const n = stops.length + 1;
+  const parts: string[] = [];
+  for (let k = 0; k < n; k++) {
+    const [r, g, b] = bandColor(name, k, n);
+    const a = k === 0 ? 0 : 100 * stops[k - 1], z = k === n - 1 ? 100 : 100 * stops[k];
+    parts.push(`rgb(${r},${g},${b}) ${a.toFixed(2)}%`, `rgb(${r},${g},${b}) ${z.toFixed(2)}%`);
+  }
+  return `linear-gradient(to right, ${parts.join(", ")})`;
+}

@@ -28,8 +28,8 @@
 import {
   Box3, BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, GLSL3,
   Group, LinearFilter, LineBasicMaterial, LineLoop, LineSegments, Mesh,
-  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RGBAFormat, Scene, ShaderMaterial,
-  Vector2, Vector3, WebGLRenderer, Color,
+  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RedFormat, RGBAFormat, Scene,
+  ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderer, Color,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { lut, type MapName } from "./colormaps";
@@ -83,6 +83,44 @@ void main() {
   if (uMark && (t < 0.0 || t > 1.0)) { fragColor = vec4(0.13, 0.13, 0.14, 1.0); return; }
   fragColor = vec4(texture(uLut, vec2(clamp(t, 0.0, 1.0), 0.5)).rgb, 1.0);
 }`;
+
+// The cutting plane: a quantised scalar field (uint8, 0 = no data, 1..levels
+// spanning log_min..log_max) sampled with linear filtering and then BANDED
+// in the fragment, so the contour edges are crisp between grid points
+// instead of blurred over a texel. Band k of n takes the LUT colour at
+// (k + 1/2)/n; the edges sit at e0 + j step, the first band is everything
+// below e0 and the last everything above the last edge.
+const SLICE_VERT = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+
+const SLICE_FRAG = `
+precision highp float;
+layout(location = 0) out vec4 fragColor;
+varying vec2 vUv;
+uniform sampler2D uTex;
+uniform sampler2D uLut;
+uniform vec3  uLog;        // log_min, log_max, levels
+uniform vec3  uBand;       // e0, step, n
+uniform float uOpacity;
+void main() {
+  float v = texture(uTex, vUv).r * 255.0;
+  if (v < 0.5) { fragColor = vec4(0.78, 0.78, 0.78, uOpacity); return; }
+  float lg = uLog.x + (v - 1.0) / (uLog.z - 1.0) * (uLog.y - uLog.x);
+  float k = clamp(floor((lg - uBand.x) / uBand.y) + 1.0, 0.0, uBand.z - 1.0);
+  fragColor = vec4(texture(uLut, vec2((k + 0.5) / uBand.z, 0.5)).rgb, uOpacity);
+}`;
+
+/** What `setSlice` paints: the field as the payload ships it, its decode,
+ * the contour bands and the colour table. */
+export interface SliceSpec {
+  z: number; x0: number; y0: number; nx: number; ny: number; dx: number; dy: number;
+  values: Uint8Array; logMin: number; logMax: number; levels: number;
+  bands: { e0: number; step: number; n: number }; lut: Uint8Array;
+}
 
 /** The metrics as the manifest names them, with what the page calls them. */
 export const METRICS: Record<string, { label: string; signed: boolean; map: MapName }> = {
@@ -249,24 +287,36 @@ export class OnFaultScene {
    * faults pass through it: what rises above the plane is crisp, what goes
    * on below shows through the paint, and the cut is where the two meet.
    * `null` removes it. */
-  setSlice(spec: { z: number; x0: number; y0: number; nx: number; ny: number;
-                   dx: number; dy: number; rgba: Uint8Array } | null) {
+  setSlice(spec: SliceSpec | null) {
     if (this.slice) {
       this.content.remove(this.slice);
-      const m = this.slice.material as MeshBasicMaterial;
-      m.map?.dispose(); m.dispose();
+      const m = this.slice.material as ShaderMaterial;
+      (m.uniforms.uTex.value as DataTexture).dispose();
+      (m.uniforms.uLut.value as DataTexture).dispose();
+      m.dispose();
       this.slice.geometry.dispose();
       this.slice = null;
     }
     if (spec) {
-      const tex = new DataTexture(spec.rgba, spec.nx, spec.ny, RGBAFormat);
+      const tex = new DataTexture(spec.values, spec.nx, spec.ny, RedFormat, UnsignedByteType);
       tex.minFilter = tex.magFilter = LinearFilter;
+      tex.unpackAlignment = 1;                 // rows of any width, not multiples of 4
       tex.needsUpdate = true;
+      const lutTex = new DataTexture(spec.lut, 256, 1, RGBAFormat);
+      lutTex.minFilter = lutTex.magFilter = LinearFilter;
+      lutTex.needsUpdate = true;
+      const mat = new ShaderMaterial({
+        vertexShader: SLICE_VERT, fragmentShader: SLICE_FRAG, glslVersion: GLSL3,
+        side: DoubleSide, transparent: true, depthWrite: false,
+        uniforms: {
+          uTex: { value: tex }, uLut: { value: lutTex },
+          uLog: { value: new Vector3(spec.logMin, spec.logMax, spec.levels) },
+          uBand: { value: new Vector3(spec.bands.e0, spec.bands.step, spec.bands.n) },
+          uOpacity: { value: 0.72 },
+        },
+      });
       const w = spec.nx * spec.dx, h = spec.ny * spec.dy;
-      const plane = new Mesh(new PlaneGeometry(w, h),
-                             new MeshBasicMaterial({ map: tex, side: DoubleSide,
-                                                     transparent: true, opacity: 0.72,
-                                                     depthWrite: false }));
+      const plane = new Mesh(new PlaneGeometry(w, h), mat);
       plane.position.set(spec.x0 + (spec.nx - 1) * spec.dx / 2,
                          spec.y0 + (spec.ny - 1) * spec.dy / 2, spec.z);
       plane.renderOrder = 3;

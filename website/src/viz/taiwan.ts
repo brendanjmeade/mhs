@@ -8,7 +8,7 @@
 // (`taiwan_system.astro`) under another manifest and array prefix.
 
 import { OnFaultScene } from "./onfault";
-import { cssGradient, lut, type MapName } from "./colormaps";
+import { bandColor, bandGradient, cssGradient, lut, type MapName } from "./colormaps";
 import type { Preset } from "./stage";
 
 interface Case {
@@ -88,7 +88,19 @@ const fmt = (v: number, d = 1) => {
 /** The saved PNG with the colour bar and its caption drawn in, so that the
  * image stands on its own: the WebGL frame is copied onto a 2-D canvas and
  * the bar is painted from the same LUT the shader samples. */
-interface Bar { map: MapName; lo: string; hi: string; caption: string }
+interface Bar { map: MapName; lo: string; hi: string; caption: string; stops?: number[] }
+
+/** Filled-contour bands over a log10 window: edges on multiples of a step
+ * in decades, the step the smallest of a short list that keeps the count
+ * at or under 16, the window's ends inside the first and last band. */
+export function contourBands(lo: number, hi: number):
+    { e0: number; step: number; n: number; stops: number[] } {
+  const step = [0.05, 0.1, 0.2, 0.25, 0.5, 1].find((d) => (hi - lo) / d <= 16) ?? 1;
+  const e0 = Math.ceil(lo / step - 1e-9) * step;
+  const stops: number[] = [];
+  for (let j = 0; e0 + j * step < hi - 1e-9; j++) stops.push((e0 + j * step - lo) / (hi - lo));
+  return { e0, step, n: stops.length + 1, stops };
+}
 
 function composeShot(dataUrl: string, bars: Bar[]): Promise<string> {
   return new Promise((resolve) => {
@@ -107,8 +119,17 @@ function composeShot(dataUrl: string, bars: Bar[]): Promise<string> {
         const y0 = H - bh - 40 * s - j * (bh + 44 * s);
         const table = lut(b.map);
         for (let i = 0; i < bw; i++) {
-          const k = Math.min(255, Math.floor((i / (bw - 1)) * 255)) * 4;
-          g.fillStyle = `rgb(${table[k]},${table[k + 1]},${table[k + 2]})`;
+          const f = i / (bw - 1);
+          if (b.stops) {
+            const n = b.stops.length + 1;
+            let k = 0;
+            while (k < b.stops.length && f >= b.stops[k]) k++;
+            const [r, gg, bb] = bandColor(b.map, k, n);
+            g.fillStyle = `rgb(${r},${gg},${bb})`;
+          } else {
+            const k = Math.min(255, Math.floor(f * 255)) * 4;
+            g.fillStyle = `rgb(${table[k]},${table[k + 1]},${table[k + 2]})`;
+          }
           g.fillRect(x0 + i, y0, 1, bh);
         }
         g.strokeStyle = "#3c4046"; g.lineWidth = s;
@@ -316,7 +337,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
       const bars: Bar[] = [{ map: METRICS[metric].map, lo: e.lo, hi: e.hi,
                              caption: `${e.mid} — ${describe()}` }];
       const s2 = sliceEnds();
-      if (s2) bars.push({ map: SLICE_MAP, lo: s2.lo, hi: s2.hi, caption: s2.mid });
+      if (s2) bars.push({ map: SLICE_MAP, lo: s2.lo, hi: s2.hi, caption: s2.mid, stops: s2.stops });
       void composeShot(view.screenshot(), bars).then((url) => {
         const a = document.createElement("a");
         a.href = url;
@@ -398,13 +419,15 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   }
 
   /** The cutting plane's bar ends and caption, or null when it is off. */
-  function sliceEnds(): { lo: string; hi: string; mid: string; how: string } | null {
+  function sliceEnds(): { lo: string; hi: string; mid: string; how: string; stops: number[] } | null {
     const w = sliceWindow();
     if (!w || !man.slice) return null;
-    const how = w.ref === null ? "one window for every case"
-      : `window centred on this case's regional level, ${fmt(10 ** w.ref)} MPa, ±${man.slice.window_rel![sliceField]} decades`;
-    return { lo: `${fmt(10 ** w.lo)} MPa`, hi: `${fmt(10 ** w.hi)} MPa`, how,
-             mid: `${man.slice.labels[sliceField]}, log scale, on the plane ${man.slice.depth_km} km down`
+    const b = contourBands(w.lo, w.hi);
+    const how = (w.ref === null ? "one window for every case"
+      : `window centred on this case's regional level, ${fmt(10 ** w.ref)} MPa, ±${man.slice.window_rel![sliceField]} decades`)
+      + `, filled contours every ${b.step} decade`;
+    return { lo: `${fmt(10 ** w.lo)} MPa`, hi: `${fmt(10 ** w.hi)} MPa`, how, stops: b.stops,
+             mid: `${man.slice.labels[sliceField]}, log scale, bands of ${b.step} decade, on the plane ${man.slice.depth_km} km down`
                   + (w.ref === null ? "" : `, regional ${fmt(10 ** w.ref)} MPa at the centre`) };
   }
 
@@ -416,7 +439,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
     if (!e) return;
     const strip = document.createElement("div");
     strip.className = "strip";
-    strip.style.background = cssGradient(SLICE_MAP);
+    strip.style.background = bandGradient(SLICE_MAP, e.stops);
     const ends = document.createElement("div");
     ends.className = "ends";
     ends.innerHTML = `<span>${e.lo}</span><span class="mid">${e.mid}</span><span>${e.hi}</span>`;
@@ -426,7 +449,7 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
   const sliceCache = new Map<string, Uint8Array>();
   let sliceSeq = 0;
   /** Paint the cutting plane for the current case: the quantised log10
-   * field through `sliceWindow()`. */
+   * field, banded through `sliceWindow()` as filled contours. */
   async function refreshSlice() {
     const mine = ++sliceSeq;
     paintBar2();
@@ -446,22 +469,11 @@ export async function startTaiwan(root: HTMLElement, baseUrl: string,
       if (mine !== sliceSeq) return;
       const w = sliceWindow();
       if (!w) return;
-      const { lo, hi } = w;
-      const levels = a.levels ?? S2.levels;
-      const span = a.log_max - a.log_min;
-      const table = lut(SLICE_MAP);
-      const rgba = new Uint8Array(q.length * 4);
-      for (let i = 0; i < q.length; i++) {
-        const v = q[i];
-        if (v === 0) { rgba[4 * i] = rgba[4 * i + 1] = rgba[4 * i + 2] = 200; rgba[4 * i + 3] = 255; continue; }
-        const lg = a.log_min + ((v - 1) / (levels - 1)) * span;
-        const t = Math.min(1, Math.max(0, (lg - lo) / (hi - lo)));
-        const k = Math.round(t * 255) * 4;
-        rgba[4 * i] = table[k]; rgba[4 * i + 1] = table[k + 1]; rgba[4 * i + 2] = table[k + 2];
-        rgba[4 * i + 3] = 255;
-      }
+      const b = contourBands(w.lo, w.hi);
       view.setSlice({ z: -S2.depth_km, x0: S2.x0, y0: S2.y0, nx: S2.nx, ny: S2.ny,
-                      dx: S2.spacing_km, dy: S2.spacing_km, rgba });
+                      dx: S2.spacing_km, dy: S2.spacing_km, values: q,
+                      logMin: a.log_min, logMax: a.log_max, levels: a.levels ?? S2.levels,
+                      bands: { e0: b.e0, step: b.step, n: b.n }, lut: lut(SLICE_MAP) });
       paintLegend();
     } catch (e) {
       status.textContent = `failed to load the slice: ${e}`;

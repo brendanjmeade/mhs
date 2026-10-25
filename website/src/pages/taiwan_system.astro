@@ -34,10 +34,10 @@ const sections = [
       What is painted is one value per element: the slip at three times the
       first failure, the load at which the element first slipped, the rake
       of that slip, or the rake the tensor imposes. A cutting plane
-      10&nbsp;km down is painted with the logarithm of the von Mises stress
-      on it: what the slip radiates on its own, one scale for every case,
-      or the total at the load, windowed about that case&rsquo;s regional
-      level. The faults pass through the plane. The legend says how many
+      10&nbsp;km down carries filled contours of the logarithm of the von
+      Mises stress on it: what the slip radiates on its own, one scale for
+      every case, or the total at the load, windowed about that
+      case&rsquo;s regional level. The faults pass through the plane. The legend says how many
       of the 65 structures are half active under the chosen tensor, and the
       figure says which structures fail first, at which azimuth, and what
       the rest of the system does to the Longitudinal Valley Fault.
@@ -319,12 +319,14 @@ const sections = [
     belong to structures 8, 10, 1 and 9 and the thrust-like tensors; under
     the strike-slip tensor the slip&rsquo;s field exceeds a tenth of the
     regional on 2&ndash;3&nbsp;% of the plane against 17&nbsp;% under the
-    fault-normal thrust. The viewer paints the slip&rsquo;s own field by
-    default, three decades on one scale for every case, because that is
-    where the structure is; the total is painted through a window of
-    &plusmn;0.3 decades about the case&rsquo;s own regional level, since
-    the regional level alone differs between cases by more than the slip
-    changes it.
+    fault-normal thrust. The viewer paints the plane as filled contours,
+    banded in the fragment shader after the grid is interpolated so the
+    contour edges fall between grid points. The slip&rsquo;s own field is
+    the default, three decades on one scale for every case in bands of a
+    quarter decade, because that is where the structure is; the total is
+    painted through a window of &plusmn;0.3 decades about the
+    case&rsquo;s own regional level in bands of 0.05, since the regional
+    level alone differs between cases by more than the slip changes it.
   </p>
 
   <h2 id="what-this-is-not">What this is not</h2>
