@@ -230,6 +230,10 @@ button:disabled { opacity: .5; cursor: default; }
  on the page rather than a widget, so it keeps its own frame and its own
  background, and `look: neutral` exists to check what the lighting is doing. */
 #viewer.iso .canvas { min-height: 520px; background: #0b0d12; border-radius: 2px; }
+/* Babylon sizes its drawing buffer from the canvas's CSS box, and a percentage
+   height needs a definite parent height: without this the damage-zone canvas
+   falls back to the 2:1 default and fills only the top of its plate. */
+#viewer.dz .canvas { height: 560px; }
 #viewer .legend {
   font-size: 12px; color: var(--fg-dim); margin: 6px 0 10px;
   font-variant-numeric: tabular-nums;

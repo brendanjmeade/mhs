@@ -1,0 +1,1391 @@
+{
+ "arrays": {
+  "areas": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.areas.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "classical.count": {
+   "bytes": 24268,
+   "dtype": "uint16",
+   "file": "dz.classical.count.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "classical.ev_lam": {
+   "bytes": 208312,
+   "dtype": "float32",
+   "file": "dz.classical.ev_lam.bin",
+   "shape": [
+    52078
+   ]
+  },
+  "classical.ev_moment": {
+   "bytes": 208312,
+   "dtype": "float32",
+   "file": "dz.classical.ev_moment.bin",
+   "shape": [
+    52078
+   ]
+  },
+  "classical.ev_n": {
+   "bytes": 104156,
+   "dtype": "uint16",
+   "file": "dz.classical.ev_n.bin",
+   "shape": [
+    52078
+   ]
+  },
+  "classical.foot_idx": {
+   "bytes": 2191400,
+   "dtype": "uint16",
+   "file": "dz.classical.foot_idx.bin",
+   "shape": [
+    1095700
+   ]
+  },
+  "classical.foot_k": {
+   "bytes": 41056,
+   "dtype": "uint32",
+   "file": "dz.classical.foot_k.bin",
+   "shape": [
+    10264
+   ]
+  },
+  "classical.foot_off": {
+   "bytes": 41060,
+   "dtype": "uint32",
+   "file": "dz.classical.foot_off.bin",
+   "shape": [
+    10265
+   ]
+  },
+  "classical.lam_first": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.classical.lam_first.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "classical.slip_m": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.classical.slip_m.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "d_master_eps": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.d_master_eps.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "fault_id": {
+   "bytes": 48536,
+   "dtype": "int32",
+   "file": "dz.fault_id.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "ff_over_lam0": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.ff_over_lam0.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "mollified.count": {
+   "bytes": 24268,
+   "dtype": "uint16",
+   "file": "dz.mollified.count.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "mollified.ev_lam": {
+   "bytes": 199412,
+   "dtype": "float32",
+   "file": "dz.mollified.ev_lam.bin",
+   "shape": [
+    49853
+   ]
+  },
+  "mollified.ev_moment": {
+   "bytes": 199412,
+   "dtype": "float32",
+   "file": "dz.mollified.ev_moment.bin",
+   "shape": [
+    49853
+   ]
+  },
+  "mollified.ev_n": {
+   "bytes": 99706,
+   "dtype": "uint16",
+   "file": "dz.mollified.ev_n.bin",
+   "shape": [
+    49853
+   ]
+  },
+  "mollified.foot_idx": {
+   "bytes": 2034936,
+   "dtype": "uint16",
+   "file": "dz.mollified.foot_idx.bin",
+   "shape": [
+    1017468
+   ]
+  },
+  "mollified.foot_k": {
+   "bytes": 37684,
+   "dtype": "uint32",
+   "file": "dz.mollified.foot_k.bin",
+   "shape": [
+    9421
+   ]
+  },
+  "mollified.foot_off": {
+   "bytes": 37688,
+   "dtype": "uint32",
+   "file": "dz.mollified.foot_off.bin",
+   "shape": [
+    9422
+   ]
+  },
+  "mollified.lam_first": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.mollified.lam_first.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "mollified.slip_m": {
+   "bytes": 48536,
+   "dtype": "float32",
+   "file": "dz.mollified.slip_m.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "riedel": {
+   "bytes": 12134,
+   "dtype": "int8",
+   "file": "dz.riedel.bin",
+   "shape": [
+    12134
+   ]
+  },
+  "tris": {
+   "bytes": 436824,
+   "dtype": "float32",
+   "file": "dz.tris.bin",
+   "shape": [
+    12134,
+    3,
+    3
+   ]
+  }
+ },
+ "axis_up": "z",
+ "big_event": 10,
+ "box": {
+  "hi": [
+   6.2672024380827525,
+   8.606183295130652,
+   0.0
+  ],
+  "lo": [
+   -3.833493155436885,
+   -8.318629223716282,
+   -6.99145695144683
+  ]
+ },
+ "eps_km": 0.020000000000000004,
+ "h_km": 0.2,
+ "kernels": {
+  "classical": {
+   "B_master": 1.036265428188414,
+   "B_population": 0.712352459550421,
+   "alpha": 1.6664901146670368,
+   "lam0": 0.11826542374173456,
+   "lam_end": 0.23653051190123714,
+   "master_ever": 4123,
+   "max_event_moment_Nm": 5.8151243782255224e+16,
+   "max_size": 2786,
+   "mineig": -412.42565469066733,
+   "n_early_population": 3719,
+   "n_events": 52078,
+   "population_ever": 6620,
+   "population_faults_ever": 493,
+   "population_moment_Nm": 2.6007683707693604e+18,
+   "runaway": false,
+   "total_moment_Nm": 2.462160605512216e+19
+  },
+  "mollified": {
+   "B_master": 1.0295173348634687,
+   "B_population": 0.698566819991696,
+   "alpha": 1.6637574170870586,
+   "lam0": 0.11826542374173456,
+   "lam_end": 0.23652771060691735,
+   "master_ever": 4123,
+   "max_event_moment_Nm": 5.27283107078837e+16,
+   "max_size": 2265,
+   "mineig": 0.34659006424453764,
+   "n_early_population": 3704,
+   "n_events": 49853,
+   "population_ever": 6605,
+   "population_faults_ever": 491,
+   "population_moment_Nm": 2.6460841388921324e+18,
+   "runaway": false,
+   "total_moment_Nm": 2.472916926213222e+19
+  }
+ },
+ "master": {
+  "a": 4.0,
+  "amp_km": 0.1015675862155791,
+  "attach": null,
+  "dip": 65.0,
+  "height_rms_km": 0.07756430448786408,
+  "junction": null,
+  "median_edge_km": 0.19740131177112646,
+  "n": 4123,
+  "name": "M",
+  "run_km": 5.0,
+  "seed": 11,
+  "slope_rms": 0.11691390935514935,
+  "tilt_rms_deg": 6.639597452707592,
+  "trace": [
+   0.0,
+   0.0
+  ],
+  "trace_length_km": 11.928203230275509,
+  "v_c": 2.0
+ },
+ "n_elements": 12134,
+ "n_faults": 580,
+ "n_master": 4123,
+ "population": {
+  "a_realized": 1.9059574411579097,
+  "cell_km": 0.25,
+  "d_geom_before_thinning": 2.3774437510817346,
+  "n_cells": 19683,
+  "n_elements": 8011,
+  "n_faults": 579,
+  "n_fragment": 10,
+  "n_in_band": 8424,
+  "n_pruned_elements": 154,
+  "n_seen": 614,
+  "n_too_tall": 25,
+  "n_truncated_elements": 560,
+  "pool": 1815
+ },
+ "receiver": {
+  "friction": 0.6,
+  "normal": [
+   0.90630778703665,
+   -0.0,
+   0.4226182617406992
+  ],
+  "sign": "normal is tension positive; positive dCFS is toward failure",
+  "slip_direction": [
+   0.10368594629605592,
+   -0.9694366284100039,
+   -0.22235522939147448
+  ]
+ },
+ "riedel": [
+  {
+   "name": "Y",
+   "offset_deg": 0.0,
+   "share": 0.3
+  },
+  {
+   "name": "R",
+   "offset_deg": -15.0,
+   "share": 0.35
+  },
+  {
+   "name": "P",
+   "offset_deg": 15.0,
+   "share": 0.15
+  },
+  {
+   "name": "R'",
+   "offset_deg": -75.0,
+   "share": 0.15
+  },
+  {
+   "name": "X",
+   "offset_deg": 75.0,
+   "share": 0.05
+  }
+ ],
+ "scenes": {
+  "envelope": {
+   "band_eps": 6.0,
+   "band_share": 0.07372505543237251,
+   "centre": null,
+   "grid": {
+    "dims": [
+     22,
+     41,
+     18
+    ],
+    "origin": [
+     -3.0,
+     -8.0,
+     -7.0
+    ],
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spacing": 0.4
+   },
+   "lobe_percentile": 99.0,
+   "max_triangles": 40000,
+   "shell_percentiles": [
+    80.0,
+    95.0,
+    99.0,
+    99.8
+   ],
+   "spacing_over_eps": 19.999999999999996
+  }
+ },
+ "schema": 1,
+ "sense": {
+  "dextral": true,
+  "master_rake_deg": -166.39388314797432,
+  "master_tau_dip": -0.18633721736837444,
+  "master_tau_strike": -0.7698661135367612,
+  "shmax_azimuth_deg": 60.000000000000014
+ },
+ "surfaces": [
+  {
+   "area_km2": 316.8370098876363,
+   "bytes": 209832,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 1.0207817727771755,
+    "median": 0.00041833134425348333
+   },
+   "file": "iso/envelope.mollified.von_mises.p80.glb",
+   "kernel": "mollified",
+   "level_GPa": 0.06564330075792776,
+   "level_MPa": 65.64330075792776,
+   "level_rel_error": 5.123753380396814e-06,
+   "level_tag": "p80",
+   "pieces": 93,
+   "rung": 0,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "12ecf2dbbd3b8f8b",
+   "triangles": 6026,
+   "triangles_before_decimation": 6026,
+   "vertices": 5681
+  },
+  {
+   "area_km2": 323.6078966122384,
+   "bytes": 213264,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 1.0207817727771755,
+    "median": 0.00041833134425348333
+   },
+   "file": "iso/envelope.classical.von_mises.p80.glb",
+   "kernel": "classical",
+   "level_GPa": 0.06564330075792776,
+   "level_MPa": 65.64330075792776,
+   "level_rel_error": 1.6449236823688716e-05,
+   "level_tag": "p80",
+   "pieces": 93,
+   "rung": 0,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "fbb3449923c8dd41",
+   "triangles": 6094,
+   "triangles_before_decimation": 6094,
+   "vertices": 5790
+  },
+  {
+   "area_km2": 184.7749435884965,
+   "bytes": 137880,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.052340019901845,
+    "median": 0.004730224609375
+   },
+   "file": "iso/envelope.mollified.von_mises.p95.glb",
+   "kernel": "mollified",
+   "level_GPa": 0.11972453077026797,
+   "level_MPa": 119.72453077026798,
+   "level_rel_error": 4.662995392143949e-06,
+   "level_tag": "p95",
+   "pieces": 68,
+   "rung": 1,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "7f487ac8cd1fb509",
+   "triangles": 3608,
+   "triangles_before_decimation": 3608,
+   "vertices": 3892
+  },
+  {
+   "area_km2": 193.5395376002751,
+   "bytes": 139560,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.052340019901845,
+    "median": 0.004730224609375
+   },
+   "file": "iso/envelope.classical.von_mises.p95.glb",
+   "kernel": "classical",
+   "level_GPa": 0.11972453077026797,
+   "level_MPa": 119.72453077026798,
+   "level_rel_error": 9.116354844660288e-06,
+   "level_tag": "p95",
+   "pieces": 72,
+   "rung": 1,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "03fd994f39fafb82",
+   "triangles": 3628,
+   "triangles_before_decimation": 3628,
+   "vertices": 3952
+  },
+  {
+   "area_km2": 56.327061307902696,
+   "bytes": 53508,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.0762330519409264,
+    "median": 0.027851104736328125
+   },
+   "file": "iso/envelope.mollified.von_mises.p99.glb",
+   "kernel": "mollified",
+   "level_GPa": 0.17588582691601,
+   "level_MPa": 175.88582691601002,
+   "level_rel_error": 3.5107902274805973e-06,
+   "level_tag": "p99",
+   "pieces": 45,
+   "rung": 2,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "4a163b503b435d41",
+   "triangles": 1144,
+   "triangles_before_decimation": 1144,
+   "vertices": 1608
+  },
+  {
+   "area_km2": 69.14066904372513,
+   "bytes": 65756,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.0762330519409264,
+    "median": 0.027851104736328125
+   },
+   "file": "iso/envelope.classical.von_mises.p99.glb",
+   "kernel": "classical",
+   "level_GPa": 0.17588582691601,
+   "level_MPa": 175.88582691601002,
+   "level_rel_error": 4.8886283993700216e-06,
+   "level_tag": "p99",
+   "pieces": 59,
+   "rung": 2,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "de007768551309e7",
+   "triangles": 1348,
+   "triangles_before_decimation": 1348,
+   "vertices": 2017
+  },
+  {
+   "area_km2": 7.5073833251183935,
+   "bytes": 14288,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 3.250044913677265,
+    "median": 0.25650548934936523
+   },
+   "file": "iso/envelope.mollified.von_mises.p99.8.glb",
+   "kernel": "mollified",
+   "level_GPa": 0.30397591285288966,
+   "level_MPa": 303.9759128528897,
+   "level_rel_error": 1.993691191568085e-06,
+   "level_tag": "p99.8",
+   "pieces": 14,
+   "rung": 3,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "a6e5cce35378c2fd",
+   "triangles": 252,
+   "triangles_before_decimation": 252,
+   "vertices": 418
+  },
+  {
+   "area_km2": 12.411584599908478,
+   "bytes": 24916,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 3.250044913677265,
+    "median": 0.25650548934936523
+   },
+   "file": "iso/envelope.classical.von_mises.p99.8.glb",
+   "kernel": "classical",
+   "level_GPa": 0.30397591285288966,
+   "level_MPa": 303.9759128528897,
+   "level_rel_error": 4.157445790415005e-06,
+   "level_tag": "p99.8",
+   "pieces": 30,
+   "rung": 3,
+   "scalar": "von_mises",
+   "scene": "envelope",
+   "sha256": "1e41461f05b3252b",
+   "triangles": 392,
+   "triangles_before_decimation": 392,
+   "vertices": 792
+  },
+  {
+   "area_km2": 6.339809807978759,
+   "bytes": 17080,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.5436663485654227,
+    "median": 0.0014144396675765916
+   },
+   "file": "iso/envelope.mollified.dcfs.+.glb",
+   "kernel": "mollified",
+   "level_GPa": 0.08051743757584968,
+   "level_MPa": 80.51743757584968,
+   "level_rel_error": 6.731339213697053e-06,
+   "level_tag": "+",
+   "pieces": 25,
+   "rung": 0,
+   "scalar": "dcfs",
+   "scene": "envelope",
+   "sha256": "f2e50961bf2fcc61",
+   "triangles": 232,
+   "triangles_before_decimation": 232,
+   "vertices": 546
+  },
+  {
+   "area_km2": 7.861588917895211,
+   "bytes": 19560,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.5436663485654227,
+    "median": 0.0014144396675765916
+   },
+   "file": "iso/envelope.classical.dcfs.+.glb",
+   "kernel": "classical",
+   "level_GPa": 0.08051743757584968,
+   "level_MPa": 80.51743757584968,
+   "level_rel_error": 5.257293430215558e-06,
+   "level_tag": "+",
+   "pieces": 29,
+   "rung": 0,
+   "scalar": "dcfs",
+   "scene": "envelope",
+   "sha256": "a0a0479db353245c",
+   "triangles": 260,
+   "triangles_before_decimation": 260,
+   "vertices": 636
+  },
+  {
+   "area_km2": 39.954301437882606,
+   "bytes": 45788,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.5806807450065983,
+    "median": 0.020424365997314453
+   },
+   "file": "iso/envelope.mollified.dcfs.-.glb",
+   "kernel": "mollified",
+   "level_GPa": -0.08051743757584968,
+   "level_MPa": -80.51743757584968,
+   "level_rel_error": 5.473857234624904e-06,
+   "level_tag": "-",
+   "pieces": 35,
+   "rung": 1,
+   "scalar": "dcfs",
+   "scene": "envelope",
+   "sha256": "5b910f16da5dd51f",
+   "triangles": 952,
+   "triangles_before_decimation": 952,
+   "vertices": 1382
+  },
+  {
+   "area_km2": 47.05396776018027,
+   "bytes": 54244,
+   "decimation_deviation_km": 0.0,
+   "distance_to_other_kernel_km": {
+    "max": 2.5806807450065983,
+    "median": 0.020424365997314453
+   },
+   "file": "iso/envelope.classical.dcfs.-.glb",
+   "kernel": "classical",
+   "level_GPa": -0.08051743757584968,
+   "level_MPa": -80.51743757584968,
+   "level_rel_error": 5.418820014295863e-06,
+   "level_tag": "-",
+   "pieces": 43,
+   "rung": 1,
+   "scalar": "dcfs",
+   "scene": "envelope",
+   "sha256": "031f02a8c592b099",
+   "triangles": 1080,
+   "triangles_before_decimation": 1080,
+   "vertices": 1671
+  }
+ ],
+ "trace": [
+  [
+   0.0,
+   -5.9641
+  ],
+  [
+   0.0,
+   -5.9641
+  ],
+  [
+   0.0,
+   -5.7653
+  ],
+  [
+   0.0,
+   -5.7653
+  ],
+  [
+   0.0,
+   -5.7653
+  ],
+  [
+   0.0,
+   -5.5665
+  ],
+  [
+   0.0,
+   -5.5665
+  ],
+  [
+   0.0,
+   -5.5665
+  ],
+  [
+   0.0,
+   -5.3677
+  ],
+  [
+   0.0,
+   -5.3677
+  ],
+  [
+   0.0,
+   -5.3677
+  ],
+  [
+   0.0,
+   -5.1689
+  ],
+  [
+   0.0,
+   -5.1689
+  ],
+  [
+   0.0,
+   -5.1689
+  ],
+  [
+   0.0,
+   -4.9701
+  ],
+  [
+   0.0,
+   -4.9701
+  ],
+  [
+   0.0,
+   -4.9701
+  ],
+  [
+   0.0,
+   -4.7713
+  ],
+  [
+   0.0,
+   -4.7713
+  ],
+  [
+   0.0,
+   -4.7713
+  ],
+  [
+   0.0,
+   -4.5725
+  ],
+  [
+   0.0,
+   -4.5725
+  ],
+  [
+   0.0,
+   -4.5725
+  ],
+  [
+   0.0,
+   -4.3737
+  ],
+  [
+   0.0,
+   -4.3737
+  ],
+  [
+   0.0,
+   -4.3737
+  ],
+  [
+   0.0,
+   -4.1749
+  ],
+  [
+   0.0,
+   -4.1749
+  ],
+  [
+   0.0,
+   -4.1749
+  ],
+  [
+   0.0,
+   -3.9761
+  ],
+  [
+   0.0,
+   -3.9761
+  ],
+  [
+   0.0,
+   -3.9761
+  ],
+  [
+   0.0,
+   -3.7773
+  ],
+  [
+   0.0,
+   -3.7773
+  ],
+  [
+   0.0,
+   -3.7773
+  ],
+  [
+   0.0,
+   -3.5785
+  ],
+  [
+   0.0,
+   -3.5785
+  ],
+  [
+   0.0,
+   -3.5785
+  ],
+  [
+   0.0,
+   -3.3797
+  ],
+  [
+   0.0,
+   -3.3797
+  ],
+  [
+   0.0,
+   -3.3797
+  ],
+  [
+   0.0,
+   -3.1809
+  ],
+  [
+   0.0,
+   -3.1809
+  ],
+  [
+   0.0,
+   -3.1809
+  ],
+  [
+   0.0,
+   -2.9821
+  ],
+  [
+   0.0,
+   -2.9821
+  ],
+  [
+   0.0,
+   -2.9821
+  ],
+  [
+   0.0,
+   -2.7832
+  ],
+  [
+   0.0,
+   -2.7832
+  ],
+  [
+   0.0,
+   -2.7832
+  ],
+  [
+   0.0,
+   -2.5844
+  ],
+  [
+   0.0,
+   -2.5844
+  ],
+  [
+   0.0,
+   -2.5844
+  ],
+  [
+   0.0,
+   -2.3856
+  ],
+  [
+   0.0,
+   -2.3856
+  ],
+  [
+   0.0,
+   -2.3856
+  ],
+  [
+   0.0,
+   -2.1868
+  ],
+  [
+   0.0,
+   -2.1868
+  ],
+  [
+   0.0,
+   -2.1868
+  ],
+  [
+   0.0,
+   -1.988
+  ],
+  [
+   0.0,
+   -1.988
+  ],
+  [
+   0.0,
+   -1.988
+  ],
+  [
+   0.0,
+   -1.7892
+  ],
+  [
+   0.0,
+   -1.7892
+  ],
+  [
+   0.0,
+   -1.7892
+  ],
+  [
+   0.0,
+   -1.5904
+  ],
+  [
+   0.0,
+   -1.5904
+  ],
+  [
+   0.0,
+   -1.5904
+  ],
+  [
+   0.0,
+   -1.3916
+  ],
+  [
+   0.0,
+   -1.3916
+  ],
+  [
+   0.0,
+   -1.3916
+  ],
+  [
+   0.0,
+   -1.1928
+  ],
+  [
+   0.0,
+   -1.1928
+  ],
+  [
+   0.0,
+   -1.1928
+  ],
+  [
+   0.0,
+   -0.994
+  ],
+  [
+   0.0,
+   -0.994
+  ],
+  [
+   0.0,
+   -0.994
+  ],
+  [
+   0.0,
+   -0.7952
+  ],
+  [
+   0.0,
+   -0.7952
+  ],
+  [
+   0.0,
+   -0.7952
+  ],
+  [
+   0.0,
+   -0.5964
+  ],
+  [
+   0.0,
+   -0.5964
+  ],
+  [
+   0.0,
+   -0.5964
+  ],
+  [
+   0.0,
+   -0.3976
+  ],
+  [
+   0.0,
+   -0.3976
+  ],
+  [
+   0.0,
+   -0.3976
+  ],
+  [
+   0.0,
+   -0.1988
+  ],
+  [
+   0.0,
+   -0.1988
+  ],
+  [
+   0.0,
+   -0.1988
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.1988
+  ],
+  [
+   0.0,
+   0.1988
+  ],
+  [
+   0.0,
+   0.1988
+  ],
+  [
+   0.0,
+   0.3976
+  ],
+  [
+   0.0,
+   0.3976
+  ],
+  [
+   0.0,
+   0.3976
+  ],
+  [
+   0.0,
+   0.5964
+  ],
+  [
+   0.0,
+   0.5964
+  ],
+  [
+   0.0,
+   0.5964
+  ],
+  [
+   0.0,
+   0.7952
+  ],
+  [
+   0.0,
+   0.7952
+  ],
+  [
+   0.0,
+   0.7952
+  ],
+  [
+   0.0,
+   0.994
+  ],
+  [
+   0.0,
+   0.994
+  ],
+  [
+   0.0,
+   0.994
+  ],
+  [
+   0.0,
+   1.1928
+  ],
+  [
+   0.0,
+   1.1928
+  ],
+  [
+   0.0,
+   1.1928
+  ],
+  [
+   0.0,
+   1.3916
+  ],
+  [
+   0.0,
+   1.3916
+  ],
+  [
+   0.0,
+   1.3916
+  ],
+  [
+   0.0,
+   1.5904
+  ],
+  [
+   0.0,
+   1.5904
+  ],
+  [
+   0.0,
+   1.5904
+  ],
+  [
+   0.0,
+   1.7892
+  ],
+  [
+   0.0,
+   1.7892
+  ],
+  [
+   0.0,
+   1.7892
+  ],
+  [
+   0.0,
+   1.988
+  ],
+  [
+   0.0,
+   1.988
+  ],
+  [
+   0.0,
+   1.988
+  ],
+  [
+   0.0,
+   2.1868
+  ],
+  [
+   0.0,
+   2.1868
+  ],
+  [
+   0.0,
+   2.1868
+  ],
+  [
+   0.0,
+   2.3856
+  ],
+  [
+   0.0,
+   2.3856
+  ],
+  [
+   0.0,
+   2.3856
+  ],
+  [
+   0.0,
+   2.5844
+  ],
+  [
+   0.0,
+   2.5844
+  ],
+  [
+   0.0,
+   2.5844
+  ],
+  [
+   0.0,
+   2.7832
+  ],
+  [
+   0.0,
+   2.7832
+  ],
+  [
+   0.0,
+   2.7832
+  ],
+  [
+   0.0,
+   2.9821
+  ],
+  [
+   0.0,
+   2.9821
+  ],
+  [
+   0.0,
+   2.9821
+  ],
+  [
+   0.0,
+   3.1809
+  ],
+  [
+   0.0,
+   3.1809
+  ],
+  [
+   0.0,
+   3.1809
+  ],
+  [
+   0.0,
+   3.3797
+  ],
+  [
+   0.0,
+   3.3797
+  ],
+  [
+   0.0,
+   3.3797
+  ],
+  [
+   0.0,
+   3.5785
+  ],
+  [
+   0.0,
+   3.5785
+  ],
+  [
+   0.0,
+   3.5785
+  ],
+  [
+   0.0,
+   3.7773
+  ],
+  [
+   0.0,
+   3.7773
+  ],
+  [
+   0.0,
+   3.7773
+  ],
+  [
+   0.0,
+   3.9761
+  ],
+  [
+   0.0,
+   3.9761
+  ],
+  [
+   0.0,
+   3.9761
+  ],
+  [
+   0.0,
+   4.1749
+  ],
+  [
+   0.0,
+   4.1749
+  ],
+  [
+   0.0,
+   4.1749
+  ],
+  [
+   0.0,
+   4.3737
+  ],
+  [
+   0.0,
+   4.3737
+  ],
+  [
+   0.0,
+   4.3737
+  ],
+  [
+   0.0,
+   4.5725
+  ],
+  [
+   0.0,
+   4.5725
+  ],
+  [
+   0.0,
+   4.5725
+  ],
+  [
+   0.0,
+   4.7713
+  ],
+  [
+   0.0,
+   4.7713
+  ],
+  [
+   0.0,
+   4.7713
+  ],
+  [
+   0.0,
+   4.9701
+  ],
+  [
+   0.0,
+   4.9701
+  ],
+  [
+   0.0,
+   4.9701
+  ],
+  [
+   0.0,
+   5.1689
+  ],
+  [
+   0.0,
+   5.1689
+  ],
+  [
+   0.0,
+   5.1689
+  ],
+  [
+   0.0,
+   5.3677
+  ],
+  [
+   0.0,
+   5.3677
+  ],
+  [
+   0.0,
+   5.3677
+  ],
+  [
+   0.0,
+   5.5665
+  ],
+  [
+   0.0,
+   5.5665
+  ],
+  [
+   0.0,
+   5.5665
+  ],
+  [
+   0.0,
+   5.7653
+  ],
+  [
+   0.0,
+   5.7653
+  ],
+  [
+   0.0,
+   5.7653
+  ],
+  [
+   0.0,
+   5.9641
+  ],
+  [
+   0.0,
+   5.9641
+  ]
+ ],
+ "units": "km, GPa"
+}

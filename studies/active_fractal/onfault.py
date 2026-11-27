@@ -271,7 +271,7 @@ def hooke(e: np.ndarray) -> np.ndarray:
     return sig
 
 
-def classical_matrix(tris: np.ndarray) -> np.ndarray:
+def classical_matrix(tris: np.ndarray, chunk: int | None = None) -> np.ndarray:
     """cutde's interaction matrix at the centroids, in ``kernel``'s own layout.
 
     ``(n_src, n_b, n_a, n_rec)`` exactly as ``kernel.assemble`` stores it, so
@@ -283,7 +283,11 @@ def classical_matrix(tris: np.ndarray) -> np.ndarray:
 
     At its own centroid a classical element is finite -- that is the one place
     it is -- and the diagonal comes out negative, which the same gate as the
-    mollified matrix checks. Not cached: six seconds.
+    mollified matrix checks. Not cached: six seconds on the page's system.
+    ``chunk`` receivers at a time bounds cutde's ``(r, 6, s, 3)`` strain
+    array, 20 GB on a 12k-element system taken whole; every receiver is
+    computed on its own, so the chunked result is the unchunked one bit for
+    bit.
     """
     import cutde.halfspace as hs
     frame_gate(tris)
@@ -291,13 +295,16 @@ def classical_matrix(tris: np.ndarray) -> np.ndarray:
     nu = mhs.Material(mu=MU, lam=LAM).nu_if_you_must
     cen = mhs.collocation_points(tris, 0)
     frame = tdcs.slip_frame(tris)
-    E = np.asarray(hs.strain_matrix(cen.copy(), tris.copy(), nu))  # (r,6,s,3)
     Kc = np.empty((n, K.N_B, K.N_A, n))
-    for b in range(K.N_B):
-        sig = hooke(voigt_tensor(np.transpose(E[:, :, :, b], (0, 2, 1))))
-        t = np.einsum("rsab,rb->rsa", sig, frame[:, 2, :])      # (r, s, 3)
-        for a in range(K.N_A):
-            Kc[:, b, a, :] = np.einsum("rsa,ra->sr", t, frame[:, a, :])
+    step = n if chunk is None else max(1, int(chunk))
+    for r0 in range(0, n, step):
+        r1 = min(n, r0 + step)
+        E = np.asarray(hs.strain_matrix(cen[r0:r1].copy(), tris.copy(), nu))
+        for b in range(K.N_B):
+            sig = hooke(voigt_tensor(np.transpose(E[:, :, :, b], (0, 2, 1))))
+            t = np.einsum("rsab,rb->rsa", sig, frame[r0:r1, 2, :])    # (r, s, 3)
+            for a in range(K.N_A):
+                Kc[:, b, a, r0:r1] = np.einsum("rsa,ra->sr", t, frame[r0:r1, a, :])
     K.refuse_if_sign_wrong(Kc)
     return np.ascontiguousarray(Kc)
 

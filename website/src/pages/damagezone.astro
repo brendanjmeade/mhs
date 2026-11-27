@@ -1,0 +1,237 @@
+---
+import Base from "../layouts/Base.astro";
+import About from "../components/About.astro";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const sections = [
+  { id: "the-system", label: "The system" },
+  { id: "the-history", label: "The history" },
+  { id: "two-kernels-one-history", label: "Two kernels, one history" },
+  { id: "the-field", label: "The field" },
+  { id: "what-this-is-and-is-not", label: "What this is, and is not" },
+  { id: "reproducing-it", label: "Reproducing it" },
+];
+---
+<Base
+  title="mhs — Damage zone"
+  description="A rough master fault with a fractal damage zone of secondary faults, loaded to failure through the mollified and the classical kernel: the avalanche history on both, element by element, and the stress field of the final state as nested shells."
+  current="damagezone"
+>
+  <Fragment slot="sidebar">
+    <h1>Damage zone<span class="sub">a rough master fault and its fractal population</span></h1>
+    <nav class="toc">
+      <h3>Contents</h3>
+      <ol>
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <hr />
+    <p class="contact">
+      Every number on this page is printed by
+      <code>studies/active_fractal/damagezone.py</code>; the figures and the
+      viewer's data are its output, committed with the page.
+    </p>
+    <About />
+  </Fragment>
+
+  <div id="viewer" class="iso dz">
+    <div class="panel">
+      <label data-ctl="kernel"><span>history</span></label>
+      <label data-ctl="paint"><span>colour</span></label>
+      <label data-ctl="load"><span>load</span></label>
+      <span class="btns" data-ctl="play"></span>
+    </div>
+    <div data-canvas class="canvas" aria-label="A rough master fault breaking the free surface, its population of secondary faults coloured by when each element first failed, and translucent stress shells around them"></div>
+    <div class="bar">
+      <div class="strip" data-bar></div>
+      <div class="ends"><span data-bar-lo></span><span class="mid" data-bar-label></span><span data-bar-hi></span></div>
+    </div>
+    <p data-legend class="legend"></p>
+    <div class="panel">
+      <label data-ctl="shells"><span>shells</span></label>
+      <label data-ctl="scalar"><span>scalar</span></label>
+      <label data-ctl="shellkernel"><span>kernel</span></label>
+      <label data-ctl="rungs"><span>rungs</span></label>
+    </div>
+    <div class="panel">
+      <label data-ctl="cut"><span>cut</span></label>
+      <label data-ctl="faults"><span>faults</span></label>
+      <span class="lbl">view</span>
+      <span class="btns" data-ctl="view"></span>
+      <span class="btns" data-ctl="shot"></span>
+    </div>
+    <p data-status class="status">loading&hellip;</p>
+  </div>
+  <p class="note">
+    Drag to orbit, scroll to zoom. The viewer's initial state can be given in
+    the query string, so a view is a link:
+    <code>?kernel=classical&amp;paint=slip&amp;load=1.5&amp;shells=envelope&amp;scalar=dcfs&amp;rungs=2&amp;cut=1.2&amp;view=strike</code>.
+  </p>
+
+  <h2 id="the-system">The system</h2>
+  <p>
+    One rough master fault and a population of planar faults around it, all
+    synthetic, all at one element size. The master is a stadium of radius
+    4&nbsp;km pulled 5&nbsp;km apart along strike, cut by the free surface: a
+    trace of 11.9&nbsp;km, 6&nbsp;km down dip, dipping 65&deg; toward
+    +<i>x</i>, meshed at <i>h</i> = 0.2&nbsp;km with the rim sampled on its
+    curve and the trace exactly on <i>z</i>&nbsp;=&nbsp;0 (the mesher of the
+    <a href={`${base}onfault/`}>on-fault</a> page). Its roughness is the
+    published one-wavelength field at a facet slope of 0.12 and a 2&nbsp;km
+    correlation length, tapered to zero at the rim and the trace: 78&nbsp;m
+    rms of relief, 6.6&deg; rms of tilt, 4123 elements.
+  </p>
+  <p>
+    The population is a <b>damage zone</b>. Centres come from the
+    multiplicative cascade of the <a href={`${base}fractal/`}>active
+    fractal</a> page, thinned by the power-law decay of fracture density away
+    from a principal slip surface, min(1,&nbsp;(<i>d</i>/0.3&nbsp;km)<sup>&minus;0.8</sup>)
+    in the distance <i>d</i> to the master's rough surface. Lengths are a
+    bounded Pareto on 0.4&ndash;2.5&nbsp;km (cumulative exponent 2, realised
+    1.91), widths half the length, dips 60&ndash;85&deg;, and strikes a Riedel
+    set about the master's: strands parallel to it (Y), the synthetic R and P
+    shears 15&deg; either side, the antithetic R&prime; and X at 75&deg;.
+    A secondary terminates against the master &mdash; an element with a vertex
+    over the master's footprint on the far side of the fault's own centre is
+    dropped &mdash; and the generator's element floors apply between every pair
+    of elements. 579 faults, 8011 elements, 560 elements truncated at the
+    master and 154 pruned; the nearest secondary centroid stands 2.5&nbsp;eps
+    off the master's surface, the first percentile at 4.7&nbsp;eps.
+  </p>
+  <p>
+    The load is the strike-slip deviator with S<sub>Hmax</sub> at 30&deg; to
+    the master's strike, which makes the master <b>dextral</b> (rake
+    &minus;166&deg;) and is what decides which offset is R and which is P;
+    friction 0.6 with a 10&nbsp;% drop, 150&nbsp;MPa effective normal stress,
+    mean-stress ratio 2/3 &mdash; the on-fault page's values. Alone, the Y
+    strands fail at a median 1.12&nbsp;&lambda;<sub>0</sub>, R at 1.30, P
+    and R&prime; at 1.41, and X almost never (2&nbsp;% of its elements at any
+    load): orientation alone sets a range of distances from failure, and the
+    interaction with the master is what moves elements across it.
+  </p>
+
+  <h2 id="the-history">The history</h2>
+  <p>
+    The loading is the <a href={`${base}avalanche/`}>avalanche</a> page's: an
+    element reaching static strength slips to dynamic strength and re-locks,
+    an event is the cascade that follows one failure, and the load parameter
+    &lambda; is not time. The master alone is a critical branching process by
+    geometry (branching ratio 1.03 here, 0.70 across the population), so the
+    master's avalanches are the system's and the population participates in
+    them. To twice the first-failure load: 49,853 events on the mollified
+    kernel, the largest of 2265 elements, a size exponent of 1.66 beyond ten
+    elements; every master element slipped, 6605 of the 8011 population
+    elements on 491 of the 579 faults, and 3704 of those failed <i>earlier</i>
+    than they would have alone. The population carries 11&nbsp;% of the
+    moment. Play the loading above: elements light as the load passes their
+    first failure, and the footprint of the largest event in each step flashes.
+  </p>
+
+  <h2 id="two-kernels-one-history">Two kernels, one history</h2>
+  <figure class="panels">
+    <img src={`${base}figures/damagezone_kernels.png`} alt="Six panels comparing the mollified and classical histories: the master's coupling onto each secondary element against its standoff, the event-size distributions, the cumulative moment, the fraction of secondaries that slipped by standoff, first-failure loads of every secondary on one kernel against the other, and the ratio of cumulative slip by standoff." />
+    <figcaption>
+      Both kernels through the same friction, load and solver; only the matrix
+      differs. (a) The master's positive transfer onto each secondary element,
+      over that element's self-stiffness, against its standoff from the
+      master's surface in eps. (b) Event sizes beyond the transient. (c)
+      Cumulative moment. (d) The share of secondary elements that ever slipped,
+      by standoff, against the share that fails alone by the end load. (e)
+      First-failure load of every secondary element, classical against
+      mollified, coloured by standoff. (f) Cumulative slip, classical over
+      mollified, by standoff.
+    </figcaption>
+  </figure>
+  <p>
+    The same system was loaded through the classical triangular dislocation
+    matrix (cutde's half space, the master's trace included), and the two
+    histories are the same history. 52,078 events against 49,853, the largest
+    2786 against 2265 elements, the same exponent (1.67 against 1.66), the
+    same moment to 0.4&nbsp;%, 6620 against 6605 population elements slipped
+    on 493 against 491 faults; of the secondaries that slipped, 6604 slipped on
+    both kernels, one on the mollified alone and sixteen on the classical
+    alone, and their first-failure loads fall on the diagonal of panel (e).
+    The classical kernel's cumulative slip runs 3&nbsp;% under the mollified
+    one at every standoff (panel f), a self-stiffness offset &mdash; its
+    diagonal is 8&nbsp;% stiffer &mdash; and not a near-field effect.
+  </p>
+  <p>
+    That is the honest result, and it is the one the
+    <a href={`${base}roughness/`}>rough-crack</a> page predicted: at a
+    receiver centroid more than a few eps from every master edge the two
+    kernels agree to a per cent, and the generator's floors keep every
+    secondary centroid at least 2.5&nbsp;eps off the master's surface. Only
+    seven secondary elements stand within 3&nbsp;eps. The classical matrix is
+    nonetheless a different object: its symmetric part has a least eigenvalue
+    of &minus;412 against +0.35 for the mollified one, its branching ratio
+    peaks at 6.7 against 2.4, and the static complementarity solves on it did
+    not converge where the mollified ones did. The <b>matrix</b> is not where
+    the kernels part; the <b>field</b> is.
+  </p>
+
+  <h2 id="the-field">The field</h2>
+  <p>
+    The shells are level sets of the stress of the final state &mdash; the
+    mollified history's cumulative slip on every element &mdash; evaluated on
+    a grid through both kernels, so the difference between the two sets of
+    shells is the kernel's and nothing else. The <i>envelope</i> scene holds
+    the whole system at 5&nbsp;eps; the <i>detail</i> scene is a slab in the
+    master's frame at 0.6&nbsp;eps around its most crowded stretch of damage
+    zone. Von Mises stress at the 80th, 95th, 99th and 99.8th percentiles of
+    the mollified field in the box, both kernels at the same numbers; the
+    Coulomb lobes are &plusmn; the 99th percentile of |&Delta;CFS| on the
+    master's own mean plane and slip direction.
+  </p>
+  <p>
+    The mollified readout costs 37&nbsp;&micro;s per observer&ndash;source
+    pair in the near field on sixteen workers, 120&nbsp;hours for the envelope
+    alone, so the field is a measured hybrid: cutde everywhere, the mollified
+    kernel within 6&nbsp;eps of the nearest element. Measured on 150 points
+    per band of distance to the nearest element, the two kernels' von Mises
+    disagreement has a median of 5.8&nbsp;% and a 99th percentile of 540&nbsp;%
+    within one eps, 1.0&nbsp;% and 13&nbsp;% at 2&ndash;3&nbsp;eps,
+    0.1&nbsp;% and 2.1&nbsp;% at 6&ndash;10&nbsp;eps, and
+    0.004&nbsp;% and 0.05&nbsp;% beyond twenty. The saved field carries every
+    point's distance so the line can be drawn elsewhere.
+  </p>
+
+  <h2 id="what-this-is-and-is-not">What this is, and is not</h2>
+  <p>
+    A synthetic system, so no slip rate is claimed anywhere on this page: the
+    load parameter is a load, the events are differences of equilibria, and
+    the population's response is a one-event Coulomb response to a master that
+    is itself failing in avalanches. One friction everywhere, a fixed rake per
+    element from the regional load, the slip-induced normal stress not fed
+    back, no fluids, no healing. One realisation of the roughness and the
+    cascade. The master dips 65&deg; rather than vertically because the
+    upward-normal convention needs every facet to keep n<sub>z</sub> above
+    0.05 under the roughness. The hybrid field is the mollified field wherever
+    the two kernels differ by more than 2&nbsp;%; where they differ by less,
+    it is cutde's.
+  </p>
+
+  <h2 id="reproducing-it">Reproducing it</h2>
+  <pre><code>python studies/active_fractal/damagezone.py build                 # the geometry and its gates, 3 s
+python studies/active_fractal/damagezone.py assemble --workers 16  # the mollified matrix, 24 min
+python studies/active_fractal/damagezone.py run --kernel mollified # the history, seconds
+python studies/active_fractal/damagezone.py run --kernel classical # cutde's matrix, 14 min, then the history
+python studies/active_fractal/damagezone.py figure
+python studies/active_fractal/damagezone.py field --scene envelope  # hours
+python studies/active_fractal/damagezone.py field --scene detail    # hours
+python studies/active_fractal/damagezone.py mesh --scene envelope &amp;&amp; ... mesh --scene detail
+python studies/active_fractal/damagezone.py payload
+python studies/active_fractal/selfcheck.py -k damagezone</code></pre>
+  <p class="cap">
+    The shells are binary glTF in kilometres, <i>z</i> up and depth negative,
+    with no transform node; every surface carries its scene, kernel, scalar,
+    level, triangle count and sha256 in
+    <a href={`${base}data/dz/dz_manifest.json`}>dz_manifest.json</a>, beside
+    the float32 arrays the viewer paints the faults from.
+  </p>
+
+  <script>
+    import { startDz } from "../viz/damagezone";
+    startDz(document.getElementById("viewer")!, import.meta.env.BASE_URL);
+  </script>
+</Base>

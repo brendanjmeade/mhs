@@ -3265,6 +3265,107 @@ def c_taiwan() -> None:
                bool(np.corrcoef(-net.tris[:, :, 2].mean(axis=1),
                                 with_tensor.sigma_eff_0)[0, 1] > 0.999), "")
 
+# ----------------------------------------------------------- [damagezone] ---
+def c_damagezone() -> None:
+    """The master-plus-damage-zone system: the gates its build runs, the
+    truncation and the floors against the master, the standoff's exactness,
+    the load's sense and the Riedel labels, and the chunked classical matrix."""
+    print("\n[damagezone] a rough master with a fractal damage zone")
+    import damagezone as Dz                                    # noqa: PLC0415
+    import onfault as OF                                       # noqa: PLC0415
+    import system as Sy                                        # noqa: PLC0415
+    from scipy.spatial import cKDTree                          # noqa: PLC0415
+    try:
+        net, rec = Dz.build()
+        built = True
+    except SystemExit as e:                                    # pragma: no cover
+        built, net, rec = False, None, str(e)
+    check_true("the system builds through every gate", built,
+               "" if built else rec)
+    if not built:
+        return
+    nm = rec["n_master"]
+    tris, eps = net.tris, net.eps
+    print(f"       {net.n_elements} elements: master {nm}, "
+          f"{net.n_faults - 1} secondaries with {net.n_elements - nm}")
+    check_true("every secondary vertex is below the surface",
+               bool(np.all(tris[nm:, :, 2] < 0.0)),
+               f"max z {tris[nm:, :, 2].max():+.3e}")
+    check_true("the master's trace sits at z = 0 exactly",
+               bool(np.any(tris[:nm, :, 2] == 0.0))
+               and bool(np.all(tris[:nm, :, 2] <= 0.0)),
+               f"{int((tris[:nm, :, 2] == 0.0).sum())} trace vertices")
+    nz = Dz.unit_normals(tris)[:, 2]
+    check("every facet keeps n_z above MIN_NZ", float(nz.min()), OF.MIN_NZ,
+          below=False)
+    check("cutde's frame equals tdcs's on every facet",
+          OF.frame_gate(tris), 1e-12)
+    # the standoff is exact: brute force over every master facet on a sample
+    rng = np.random.default_rng(3)
+    cen = tris.mean(axis=1)
+    sample = rng.choice(np.arange(nm, net.n_elements), 200, replace=False)
+    dist, signed, over, facet = Dz.nearest_facet(cen[sample], tris[:nm])
+    brute = np.array([Sy.point_triangle_distance(
+        np.repeat(p[None], nm, 0), tris[:nm]).min() for p in cen[sample]])
+    check("nearest_facet equals the brute-force distance (km)",
+          float(np.abs(dist - brute).max()), 1e-12)
+    # a point whose projection falls inside the facet it was measured against
+    # is over it, and there the distance IS the plane offset
+    T = tris[facet]
+    nrm = Dz.unit_normals(T)
+    proj = cen[sample] - ((cen[sample] - T[:, 0]) * nrm).sum(1)[:, None] * nrm
+    inside = np.ones(sample.size, bool)
+    for i in range(3):
+        e = T[:, (i + 1) % 3] - T[:, i]
+        inside &= ((np.cross(e, proj - T[:, i]) * nrm).sum(1) > 0.0)
+    check_true("a point projecting inside its facet is over it, dist == |signed|",
+               bool(np.all(over[inside]))
+               and bool(np.all(np.abs(dist[inside] - np.abs(signed[inside]))
+                               <= 1e-12)),
+               f"{int(inside.sum())} inside, {int(over.sum())} over, of 200")
+    # truncation: no secondary vertex over the master on its fault's far side
+    d_all, s_all, o_all, _ = Dz.nearest_facet(tris[nm:].reshape(-1, 3), tris[:nm])
+    _, s_c, _, _ = Dz.nearest_facet(net.center[1:], tris[:nm])
+    side_f = np.where(s_c >= 0.0, 1.0, -1.0)[net.fault_id[nm:] - 1]
+    far = o_all & (np.sign(s_all) != np.repeat(side_f, 3)) & (s_all != 0.0)
+    check_true("no secondary vertex lies over the master on the far side",
+               not bool(far.any()), f"{int(far.sum())} vertices")
+    # the floors against the master, in eps
+    d_sec = rec["d_master"][nm:] / eps
+    check("every secondary centroid clears the master's face (eps)",
+          float(d_sec.min()), N.MIN_FACE_CLEARANCE_OVER_EPS, below=False)
+    dd, _ = cKDTree(cen).query(cen, k=2)
+    check("every pair of centroids keeps the separation floor (eps)",
+          float(dd[:, 1].min() / eps), N.MIN_SEP_OVER_EPS, below=False)
+    # the load: S_Hmax 30 degrees from the strike, a dextral master, R clockwise
+    fric = Dz.friction(net)
+    sense = Dz.sense(fric, rec)
+    check("S_Hmax sits at the stated azimuth (deg)",
+          abs(sense["shmax_azimuth_deg"] - Dz.SHMAX_AZIMUTH_DEG), 1e-9)
+    check_true("the master is dextral under the load", sense["dextral"],
+               f"rake {sense['master_rake_deg']:.1f} deg")
+    offs = {n: o for n, o, _ in Dz.RIEDEL}
+    check_true("R is rotated clockwise from the master, P counter-clockwise",
+               offs["R"] < 0.0 < offs["P"] and offs["R'"] < 0.0 < offs["X"],
+               f"R {offs['R']:+g}, P {offs['P']:+g}")
+    az, cls = Dz.riedel_azimuths(np.random.default_rng(0), 40000, 90.0)
+    share = np.bincount(cls, minlength=len(Dz.RIEDEL)) / cls.size
+    want = np.array([s for _, _, s in Dz.RIEDEL])
+    check("the Riedel shares are drawn as stated",
+          float(np.abs(share - want / want.sum()).max()), 0.01)
+    check("each class scatters about its offset (deg)",
+          float(max(abs((az[cls == c] - 90.0).mean() - o)
+                    for c, (_, o, _) in enumerate(Dz.RIEDEL))), 0.3)
+    # the chunked classical matrix is the whole one bit for bit
+    _, small = Sy.build_system((dict(name="t", a=2.0, dip=30.0, seed=1,
+                                     trace=(0.0, 0.0), v_c=1.5),), 0.5,
+                               rms_slope=0.2, corr=2.0)
+    whole = OF.classical_matrix(small.tris)
+    check_true("classical_matrix chunked equals unchunked bit for bit",
+               np.array_equal(whole, OF.classical_matrix(small.tris, chunk=7)),
+               f"{small.n_elements} elements, chunk 7")
+
+
 CLAUSES = {"estimator": c_estimator, "subset": c_subset,
            "network": c_network, "budget": c_budget, "cascade": c_cascade,
            "kernel": c_kernel, "crack": c_crack, "load": c_load,
@@ -3273,7 +3374,7 @@ CLAUSES = {"estimator": c_estimator, "subset": c_subset,
            "cloud": c_cloud, "rough": c_rough, "iso": c_iso,
            "system": c_system, "onfault": c_onfault, "trace": c_trace,
            "nodal": c_nodal, "taiwan": c_taiwan, "rake": c_rake,
-           "galerkin": c_galerkin}
+           "galerkin": c_galerkin, "damagezone": c_damagezone}
 
 
 def main() -> bool:
