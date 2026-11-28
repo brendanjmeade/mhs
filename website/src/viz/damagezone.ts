@@ -35,12 +35,13 @@ import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
 import { VertexBuffer } from "@babylonjs/core/Buffers/buffer";
 import { CreateLines } from "@babylonjs/core/Meshes/Builders/linesBuilder";
-import { CreatePlane } from "@babylonjs/core/Meshes/Builders/planeBuilder";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
-import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Material } from "@babylonjs/core/Materials/material";
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader";
 import { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
+import { RawCubeTexture } from "@babylonjs/core/Materials/Textures/rawCubeTexture";
+import { Constants } from "@babylonjs/core/Engines/constants";
+import { DefaultRenderingPipeline } from "@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline";
 import "@babylonjs/core/Materials/Textures/Loaders/envTextureLoader";
 import "@babylonjs/loaders/glTF/2.0";
 
@@ -125,6 +126,54 @@ function cssRamp(table: number[][]): string {
     `rgb(${c.map((v) => Math.round(v * 255)).join(",")})`).join(",")})`;
 }
 
+// ----------------------------------------------------------- environment --
+/** A small cube map painted in code: sky above, floor below, two softboxes.
+ *  Not prefiltered, so rough surfaces see it only approximately; the glossy
+ *  shells are the point and they see it sharp. */
+function studioEnvironment(scene: Scene, size = 64): RawCubeTexture {
+  const faces: Uint8Array[] = [];
+  // Babylon's face order: +x, -x, +y, -y, +z, -z (the scene is z up, so +z is the sky)
+  for (let face = 0; face < 6; face++) {
+    const px = new Uint8Array(size * size * 4);
+    for (let j = 0; j < size; j++) {
+      for (let i = 0; i < size; i++) {
+        const u = (i + 0.5) / size * 2 - 1, v = (j + 0.5) / size * 2 - 1;
+        // the direction this texel looks along
+        let d: [number, number, number];
+        switch (face) {
+          case 0: d = [1, -v, -u]; break;
+          case 1: d = [-1, -v, u]; break;
+          case 2: d = [u, 1, v]; break;
+          case 3: d = [u, -1, -v]; break;
+          case 4: d = [u, -v, 1]; break;
+          default: d = [-u, -v, -1];
+        }
+        const n = Math.hypot(d[0], d[1], d[2]);
+        const z = d[2] / n, x = d[0] / n, y = d[1] / n;
+        // sky to floor gradient
+        const t = (z + 1) / 2;
+        let r = 0.10 + 0.55 * t, g = 0.12 + 0.60 * t, b = 0.16 + 0.70 * t;
+        // two softboxes: a warm one high to the -x +y side, a cool one low to +x -y
+        const box = (cx: number, cy: number, cz: number, w: number, k: number) => {
+          const dot = x * cx + y * cy + z * cz;
+          return dot > w ? k * Math.min(1, (dot - w) / (1 - w) * 4) : 0;
+        };
+        const warm = box(-0.45, 0.6, 0.66, 0.93, 1.6);
+        const cool = box(0.7, -0.5, 0.2, 0.95, 0.9);
+        r += warm * 1.0 + cool * 0.75; g += warm * 0.95 + cool * 0.85; b += warm * 0.85 + cool * 1.0;
+        const o = 4 * (j * size + i);
+        px[o] = Math.min(255, r * 255); px[o + 1] = Math.min(255, g * 255);
+        px[o + 2] = Math.min(255, b * 255); px[o + 3] = 255;
+      }
+    }
+    faces.push(px);
+  }
+  const tex = new RawCubeTexture(scene, faces, size, Constants.TEXTUREFORMAT_RGBA,
+                                 Constants.TEXTURETYPE_UNSIGNED_INT, true);
+  tex.gammaSpace = true;
+  return tex;
+}
+
 // ---------------------------------------------------------------- scene --
 export type Paint = "first" | "count" | "slip";
 export type View = "oblique" | "strike" | "cross" | "top";
@@ -132,11 +181,11 @@ const PAINT_LABEL: Record<Paint, string> = {
   first: "load at first failure, λ/λ₀", count: "failures per element",
   slip: "cumulative slip (m)",
 };
-const RUNG_COLOURS = [[0.20, 0.42, 0.72], [0.25, 0.66, 0.68], [0.55, 0.75, 0.45], [0.95, 0.72, 0.30], [0.90, 0.33, 0.24]];
+const RUNG_COLOURS = [[0.12, 0.36, 1.00], [0.10, 0.80, 1.00], [0.45, 1.00, 0.70], [1.00, 0.88, 0.18], [1.00, 0.36, 0.08]];
 const MAX_RUNGS = 5;
 /** A shell's rung as a fraction of its ladder, 0 the outermost, 1 the innermost. */
 const rungFrac = (s: Surface) => { const n = s.rungs ?? 4; return n > 1 ? s.rung / (n - 1) : 1; };
-const LOBE_COLOURS: Record<string, number[]> = { "+": [0.86, 0.26, 0.22], "-": [0.22, 0.42, 0.78] };
+const LOBE_COLOURS: Record<string, number[]> = { "+": [1.00, 0.42, 0.10], "-": [0.18, 0.50, 1.00] };
 const UNSLIPPED = [0.16, 0.17, 0.20];
 const LOCKED = [0.30, 0.31, 0.34];
 
@@ -153,10 +202,16 @@ export class DzScene {
   private n = 0;
   private nm = 0;
   constructor(readonly canvas: HTMLCanvasElement, readonly man: Manifest) {
-    this.engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true });
+    this.engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true }, true);
     this.scene = new Scene(this.engine);
     this.scene.useRightHandedSystem = true;
-    this.scene.clearColor = new Color4(0.043, 0.051, 0.071, 1);
+    // the clear colour is tone-mapped with everything else, so it is set dark
+    this.scene.clearColor = new Color4(0.028, 0.032, 0.046, 1);
+    // A synthetic studio for the PBR materials: a bright sky, a dark floor and
+    // two softboxes, so glossy surfaces have something to reflect. Built in
+    // code so the page ships no environment file.
+    this.scene.environmentTexture = studioEnvironment(this.scene);
+    this.scene.environmentIntensity = 1.1;
     this.box = man.box;
     const c = this.centre();
     this.camera = new ArcRotateCamera("cam", -1.0, 1.1, 30, c, this.scene);
@@ -168,14 +223,29 @@ export class DzScene {
     this.camera.maxZ = 500;
     this.camera.attachControl(canvas, true);
     const hemi = new HemisphericLight("hemi", new Vector3(0.2, -0.3, 1), this.scene);
-    hemi.intensity = 0.55;
-    hemi.groundColor = new Color3(0.08, 0.09, 0.12);
+    hemi.intensity = 0.6;
+    hemi.groundColor = new Color3(0.10, 0.11, 0.14);
     const key = new DirectionalLight("key", new Vector3(-0.6, 1.0, -1.2), this.scene);
-    key.intensity = 1.6;
-    key.diffuse = new Color3(1.0, 0.95, 0.88);
+    key.intensity = 2.2;
+    key.diffuse = new Color3(1.0, 0.96, 0.90);
     const fill = new DirectionalLight("fill", new Vector3(1.0, -0.5, -0.3), this.scene);
-    fill.intensity = 0.6;
-    fill.diffuse = new Color3(0.80, 0.88, 1.0);
+    fill.intensity = 0.8;
+    fill.diffuse = new Color3(0.82, 0.90, 1.0);
+    // anti-aliasing, a touch of sharpening and bloom, filmic tone mapping
+    const pipe = new DefaultRenderingPipeline("look", true, this.scene, [this.camera]);
+    pipe.fxaaEnabled = true;
+    pipe.sharpenEnabled = true;
+    pipe.sharpen.edgeAmount = 0.25;
+    pipe.bloomEnabled = true;
+    pipe.bloomThreshold = 0.55;
+    pipe.bloomWeight = 0.35;
+    pipe.bloomKernel = 64;
+    pipe.bloomScale = 0.5;
+    pipe.imageProcessingEnabled = true;
+    pipe.imageProcessing.toneMappingEnabled = true;
+    pipe.imageProcessing.toneMappingType = 1;   // ACES
+    pipe.imageProcessing.exposure = 1.5;
+    pipe.imageProcessing.contrast = 1.25;
     this.engine.runRenderLoop(() => this.scene.render());
     addEventListener("resize", () => this.engine.resize());
   }
@@ -213,11 +283,12 @@ export class DzScene {
       vd.positions = pos; vd.normals = nrm; vd.indices = idx; vd.colors = col;
       vd.applyToMesh(mesh, true);
       const mat = new PBRMaterial(name + "_mat", this.scene);
-      mat.metallic = 0.0; mat.roughness = 0.85;
+      mat.metallic = 0.0; mat.roughness = 0.5;
       mat.backFaceCulling = false;
       mat.twoSidedLighting = true;
       mat.albedoColor = new Color3(1, 1, 1);
-      mat.specularIntensity = 0.25;
+      mat.specularIntensity = 0.5;
+      mat.environmentIntensity = 0.5;    // the paint must stay legible
       mesh.material = mat;
       mesh.useVertexColors = true;
       made.push(mesh);
@@ -225,17 +296,8 @@ export class DzScene {
     }
     [this.master, this.population] = made;
     // the free surface and the trace
-    const { lo, hi } = this.box;
-    const w = hi[0] - lo[0] + 2, h = hi[1] - lo[1] + 2;
-    const sheet = CreatePlane("surface", { width: w, height: h, sideOrientation: Mesh.DOUBLESIDE }, this.scene);
-    sheet.position = new Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0);
-    const sm = new StandardMaterial("surface_mat", this.scene);
-    sm.diffuseColor = new Color3(0.55, 0.58, 0.64);
-    sm.specularColor = new Color3(0.05, 0.05, 0.05);
-    sm.alpha = 0.12;
-    sm.backFaceCulling = false;
-    sheet.material = sm;
-    sheet.isPickable = false;
+    // the free surface is marked by the trace alone: a sheet, however faint,
+    // greys the whole plate once the image is tone-mapped
     const trace = CreateLines("trace", {
       points: this.man.trace.map(([x, y]) => new Vector3(x, y, 0.002)),
     }, this.scene);
@@ -299,12 +361,22 @@ export class DzScene {
     const colour = s.scalar === "dcfs" ? LOBE_COLOURS[s.level_tag[0]]
       : RUNG_COLOURS[Math.round(f * (RUNG_COLOURS.length - 1))];
     for (const m of meshes) {
+      // glass: a tinted, nearly transparent body under a polished, reflective
+      // skin. Specular and reflections stay opaque over the alpha (Babylon's
+      // default), which is what reads as glass; the clear coat adds the
+      // sharp highlight of the key light.
       const mat = new PBRMaterial(s.file + "_mat", this.scene);
       mat.albedoColor = new Color3(colour[0], colour[1], colour[2]);
-      mat.emissiveColor = new Color3(colour[0] * 0.12, colour[1] * 0.12, colour[2] * 0.12);
+      // self-lit: the colour glows through the glass and the bloom picks it up
+      mat.emissiveColor = new Color3(colour[0] * 0.45, colour[1] * 0.45, colour[2] * 0.45);
       mat.metallic = 0.0;
-      mat.roughness = 0.35;
-      mat.alpha = s.scalar === "dcfs" ? 0.3 + 0.3 * f : 0.25 + 0.5 * f;
+      mat.roughness = 0.10;
+      mat.specularIntensity = 1.0;
+      mat.environmentIntensity = 1.0;
+      mat.clearCoat.isEnabled = true;
+      mat.clearCoat.intensity = 1.0;
+      mat.clearCoat.roughness = 0.04;
+      mat.alpha = s.scalar === "dcfs" ? 0.35 + 0.3 * f : 0.28 + 0.42 * f;
       mat.transparencyMode = Material.MATERIAL_ALPHABLEND;
       mat.backFaceCulling = false;
       mat.twoSidedLighting = true;
