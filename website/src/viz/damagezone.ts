@@ -50,6 +50,7 @@ import "@babylonjs/loaders/glTF/2.0";
 interface ArrayRec { file: string; dtype: string; shape: number[]; bytes: number }
 interface Surface {
   scene: string; kernel: string; scalar: string; ladder?: string; level_tag: string; rung: number; rungs?: number;
+  load?: number;   // lam / lam0 of the state contoured, for a scene sampled per load
   level_GPa: number; level_MPa: number; file: string; triangles: number;
   area_km2: number; pieces: number;
   distance_to_other_kernel_km?: { median: number; max: number };
@@ -68,7 +69,8 @@ export interface Manifest {
   trace: number[][]; box: { lo: number[]; hi: number[] };
   surfaces?: Surface[];
   scenes?: Record<string, { grid: { dims: number[]; spacing: number }; spacing_over_eps: number;
-                            band_eps: number; band_share: number; centre: number[] | null }>;
+                            band_eps: number; band_share: number; centre: number[] | null;
+                            loads?: number[] }>;
   master: Record<string, number | string>; sense: { dextral: boolean; master_rake_deg: number };
 }
 
@@ -131,7 +133,7 @@ function cssRamp(table: number[][]): string {
 /** A small cube map painted in code: sky above, floor below, two softboxes.
  *  Not prefiltered, so rough surfaces see it only approximately; the glossy
  *  shells are the point and they see it sharp. */
-function studioEnvironment(scene: Scene, size = 64): RawCubeTexture {
+function studioEnvironment(scene: Scene, size = 128): RawCubeTexture {
   const faces: Uint8Array[] = [];
   // Babylon's face order: +x, -x, +y, -y, +z, -z (the scene is z up, so +z is the sky)
   for (let face = 0; face < 6; face++) {
@@ -151,17 +153,27 @@ function studioEnvironment(scene: Scene, size = 64): RawCubeTexture {
         }
         const n = Math.hypot(d[0], d[1], d[2]);
         const z = d[2] / n, x = d[0] / n, y = d[1] / n;
-        // sky to floor gradient
+        // A light studio: a pale floor (the camera looks down, so most of
+        // what a surface reflects is the floor) under a brighter sky, a
+        // horizon line, and panels with crisp edges all round, because hard
+        // edges in the environment are what a polished surface shows.
         const t = (z + 1) / 2;
-        let r = 0.10 + 0.55 * t, g = 0.12 + 0.60 * t, b = 0.16 + 0.70 * t;
-        // two softboxes: a warm one high to the -x +y side, a cool one low to +x -y
+        let r = 0.34 + 0.36 * t, g = 0.36 + 0.38 * t, b = 0.40 + 0.42 * t;
+        const horizon = Math.max(0, 1 - Math.abs(z) / 0.035) * 0.8;
+        r += horizon * 0.95; g += horizon * 0.97; b += horizon * 1.0;
         const box = (cx: number, cy: number, cz: number, w: number, k: number) => {
-          const dot = x * cx + y * cy + z * cz;
-          return dot > w ? k * Math.min(1, (dot - w) / (1 - w) * 4) : 0;
+          const n_ = Math.hypot(cx, cy, cz);
+          const dot = (x * cx + y * cy + z * cz) / n_;
+          return dot > w ? k * Math.min(1, (dot - w) / (1 - w) * 10) : 0;
         };
-        const warm = box(-0.45, 0.6, 0.66, 0.93, 1.6);
-        const cool = box(0.7, -0.5, 0.2, 0.95, 0.9);
-        r += warm * 1.0 + cool * 0.75; g += warm * 0.95 + cool * 0.85; b += warm * 0.85 + cool * 1.0;
+        const warm = box(-0.45, 0.6, 0.66, 0.955, 2.0);    // the key, high to -x +y
+        const cool = box(0.7, -0.5, 0.2, 0.965, 1.2);      // the fill, low to +x -y
+        const top = box(0, 0, 1, 0.93, 1.0);               // straight overhead
+        const ring = box(0, 1, 0.4, 0.975, 0.9) + box(0, -1, 0.4, 0.975, 0.9)
+                   + box(1, 0, 0.5, 0.975, 0.9) + box(-1, 0.2, 0.3, 0.975, 0.9);
+        r += warm * 1.0 + cool * 0.72 + top * 0.95 + ring * 0.96;
+        g += warm * 0.94 + cool * 0.84 + top * 0.97 + ring * 0.97;
+        b += warm * 0.82 + cool * 1.0 + top * 1.0 + ring * 1.0;
         const o = 4 * (j * size + i);
         px[o] = Math.min(255, r * 255); px[o + 1] = Math.min(255, g * 255);
         px[o + 2] = Math.min(255, b * 255); px[o + 3] = 255;
@@ -229,6 +241,7 @@ export class DzScene {
     const key = new DirectionalLight("key", new Vector3(-0.6, 1.0, -1.2), this.scene);
     key.intensity = 2.2;
     key.diffuse = new Color3(1.0, 0.96, 0.90);
+    key.specular = new Color3(1.0, 0.98, 0.95);
     const fill = new DirectionalLight("fill", new Vector3(1.0, -0.5, -0.3), this.scene);
     fill.intensity = 0.8;
     fill.diffuse = new Color3(0.82, 0.90, 1.0);
@@ -281,12 +294,12 @@ export class DzScene {
       vd.positions = pos; vd.normals = nrm; vd.indices = idx; vd.colors = col;
       vd.applyToMesh(mesh, true);
       const mat = new PBRMaterial(name + "_mat", this.scene);
-      mat.metallic = 0.0; mat.roughness = 0.5;
+      mat.metallic = 0.0; mat.roughness = 0.32;
       mat.backFaceCulling = false;
       mat.twoSidedLighting = true;
       mat.albedoColor = new Color3(1, 1, 1);
-      mat.specularIntensity = 0.5;
-      mat.environmentIntensity = 0.5;    // the paint must stay legible
+      mat.specularIntensity = 0.7;
+      mat.environmentIntensity = 0.6;    // the paint must stay legible
       mesh.material = mat;
       mesh.useVertexColors = true;
       made.push(mesh);
@@ -368,11 +381,12 @@ export class DzScene {
       const mat = new PBRMaterial(s.file + "_mat", this.scene);
       mat.metadata = { colour, f, lobe: s.scalar === "dcfs" };
       mat.metallic = 0.0;
-      mat.roughness = 0.10;
+      mat.roughness = 0.05;
       mat.specularIntensity = 1.0;
       mat.clearCoat.isEnabled = true;
       mat.clearCoat.intensity = 1.0;
-      mat.clearCoat.roughness = 0.04;
+      mat.clearCoat.roughness = 0.02;
+      mat.clearCoat.indexOfRefraction = 1.6;
       mat.transparencyMode = Material.MATERIAL_ALPHABLEND;
       this.dressShell(mat);
       mat.backFaceCulling = false;
@@ -397,12 +411,12 @@ export class DzScene {
       const k = 0.62;
       mat.albedoColor = new Color3(colour[0] * k, colour[1] * k, colour[2] * k);
       mat.emissiveColor = new Color3(colour[0] * 0.04, colour[1] * 0.04, colour[2] * 0.04);
-      mat.environmentIntensity = 0.45;
+      mat.environmentIntensity = 0.7;
       mat.alpha = lobe ? 0.5 + 0.3 * f : 0.45 + 0.4 * f;
     } else {
       // self-lit: the colour glows through the glass and the bloom picks it up
       mat.albedoColor = new Color3(colour[0], colour[1], colour[2]);
-      mat.emissiveColor = new Color3(colour[0] * 0.45, colour[1] * 0.45, colour[2] * 0.45);
+      mat.emissiveColor = new Color3(colour[0] * 0.38, colour[1] * 0.38, colour[2] * 0.38);
       mat.environmentIntensity = 1.0;
       mat.alpha = lobe ? 0.35 + 0.3 * f : 0.28 + 0.42 * f;
     }
@@ -432,6 +446,12 @@ export class DzScene {
     if (this.trace) { this.trace.color = light ? new Color3(0.1, 0.1, 0.12) : new Color3(1, 1, 1); }
     for (const [, meshes] of this.shellRoots)
       for (const m of meshes) if (m.material instanceof PBRMaterial) this.dressShell(m.material);
+  }
+
+  /** Fetch shells into the cache without showing them: the other loads of a
+   *  scene sampled per load, so the animation steps without a stall. */
+  async prefetch(base: string, surfaces: Surface[]) {
+    for (const s of surfaces) await this.loadShell(base, s);
   }
 
   private seq = 0;
@@ -617,7 +637,8 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
       `${nSlipped[0]} of ${man.n_master} master elements and ${nSlipped[1]} of ` +
       `${man.n_elements - man.n_master} population elements have slipped; ` +
       `${eventsAt(lam)} of ${s.n_events} events so far. ` +
-      (shellScene !== "none" ? `Shells: ${shellKernel} ${shellScalar.replace("_", " ")}, ${shellScene} scene.` : "");
+      (shellScene !== "none" ? `Shells: ${shellKernel} ${shellScalar.replace("_", " ")}, ${shellScene} scene` +
+        (shownLoad !== null ? ` at ${shownLoad.toFixed(1)} λ₀.` : ", the end state.") : "");
   }
   function countAt(l: number): [number, number] {
     let a = 0, b = 0;
@@ -636,7 +657,7 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   // --- the animation: the load ramps, footprints flash --------------------
   let lastFlash = -1;
   const lamCtl = range("load", 1.0, 2.0, 0.002, lam, (v) => `${v.toFixed(3)} λ₀`, (v) => {
-    lam = v; playing = false; repaint();
+    lam = v; playing = false; repaint(); followLoad();
   });
   let raf = 0;
   function step(ts: number) {
@@ -645,6 +666,7 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
     lam = Math.min(2.0, lam + 0.0025);
     if (lamCtl) { lamCtl.input.value = String(lam); lamCtl.out.textContent = `${lam.toFixed(3)} λ₀`; }
     repaint();
+    followLoad();
     // the biggest footprint that fell in this step flashes
     let best = -1, bestN = 0;
     for (let w = 0; w < footK.length; w++) {
@@ -678,7 +700,8 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
     paint = v as Paint; repaint();
   });
   const scenes = ["none", ...sceneNames];
-  sel("shells", scenes.map((s) => [s, s === "none" ? "none" : `${s} (${man.scenes![s].spacing_over_eps.toFixed(1)} eps)`]),
+  sel("shells", scenes.map((s) => [s, s === "none" ? "none" :
+      `${s} (${man.scenes![s].spacing_over_eps.toFixed(1)} eps${man.scenes![s].loads ? ", follows the load" : ""})`]),
       shellScene, (v) => { shellScene = v; void refreshShells(); });
   sel("scalar", [["von_mises", "von Mises shells"], ["dcfs", "Coulomb lobes on the master's plane"]],
       shellScalar, (v) => { shellScalar = v; void refreshShells(); });
@@ -709,13 +732,30 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
     a.click();
   });
 
+  /** For a scene sampled per load, the level at or below the load shown. */
+  function shellLoad(): number | null {
+    const loads = man.scenes?.[shellScene]?.loads;
+    if (!loads) return null;
+    let best: number | null = null;
+    for (const L of loads) if (L <= lam + 1e-9 && (best === null || L > best)) best = L;
+    return best;
+  }
+  let shownLoad: number | null = null;
+  function followLoad() {
+    if (shellScene !== "none" && man.scenes?.[shellScene]?.loads && shellLoad() !== shownLoad) void refreshShells();
+  }
+
   async function refreshShells() {
     // the innermost `rungs` levels of the chosen ladder (a lobe pair counts once)
-    const want = (man.surfaces ?? []).filter((s) =>
+    const selected = (s: Surface) =>
       s.scene === shellScene && s.kernel === shellKernel && s.scalar === shellScalar &&
-      (s.ladder ?? "pct") === ladder && s.rung >= (s.rungs ?? 4) - rungs);
+      (s.ladder ?? "pct") === ladder && s.rung >= (s.rungs ?? 4) - rungs;
+    const atLoad = shellLoad();
+    shownLoad = atLoad;
+    const want = (man.surfaces ?? []).filter((s) => selected(s) && (s.load === undefined || s.load === atLoad));
     if (shellScene === "none" || !want.length) {
       await view.showShells(base, []);
+      if (shellScene !== "none" && atLoad === null) status.textContent = "no shells below the first sampled load";
       writeLegend();
       return;
     }
@@ -728,9 +768,11 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
     }
     try {
       const ok = await view.showShells(base, want);
-      if (ok) status.textContent = want.map((s) =>
+      if (ok) status.textContent = (atLoad === null ? "" : `at ${atLoad.toFixed(1)} λ₀: `) + want.map((s) =>
         `${s.scalar === "dcfs" ? "dCFS " : ""}${s.level_MPa.toFixed(s.level_MPa % 1 ? 1 : 0)} MPa` +
         `${(s.ladder ?? "pct") === "pct" && s.scalar !== "dcfs" ? " (" + s.level_tag + ")" : ""}, ${s.triangles} tri`).join("; ");
+      // the other loads of this selection, fetched behind the scenes
+      if (atLoad !== null) void view.prefetch(base, (man.surfaces ?? []).filter((s) => selected(s) && s.load !== atLoad));
     } catch (e) {
       status.textContent = `shells failed: ${e}`;
     }

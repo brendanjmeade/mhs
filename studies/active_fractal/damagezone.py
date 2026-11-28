@@ -447,6 +447,9 @@ class Recorder:
         self.count = np.zeros(n, np.int64)
         self.n_new, self.trigger = [], []
         self.foot_idx, self.foot_off, self.foot_k = [], [0], []
+        # every event's slip increments, sparsely: the state at any load is
+        # their sum up to it (``slip_at``)
+        self.inc_idx, self.inc_ds, self.inc_off = [], [], [0]
 
     def __call__(self, k, lam, j, moved, ds):
         new = moved & np.isnan(self.lam_first)
@@ -454,8 +457,11 @@ class Recorder:
         self.count[moved] += 1
         self.n_new.append(int(new.sum()))
         self.trigger.append(int(j))
-        if int(moved.sum()) >= BIG:
-            idx = np.flatnonzero(moved)
+        idx = np.flatnonzero(moved)
+        self.inc_idx.append(idx)
+        self.inc_ds.append(np.asarray(ds)[idx])
+        self.inc_off.append(self.inc_off[-1] + idx.size)
+        if idx.size >= BIG:
             self.foot_idx.append(idx)
             self.foot_off.append(self.foot_off[-1] + idx.size)
             self.foot_k.append(k - 1)
@@ -464,6 +470,10 @@ class Recorder:
         idx = (np.concatenate(self.foot_idx) if self.foot_idx
                else np.zeros(0, np.int64))
         return idx, np.array(self.foot_off), np.array(self.foot_k)
+
+    def increments(self):
+        return (np.concatenate(self.inc_idx).astype(np.int32),
+                np.array(self.inc_off, np.int64), np.concatenate(self.inc_ds))
 
 
 def matrix(net, kernel: str) -> np.ndarray:
@@ -531,6 +541,7 @@ def cmd_run(a) -> int:
               sweeps=np.array([e.sweeps for e in events]),
               trigger=np.array(recorder.trigger))
     foot = recorder.footprint()
+    inc = recorder.increments()
     count, lam_first = recorder.count, recorder.lam_first
     ever = count > 0
     sol_s = St.solve(P, d, g_s, state.lam, warm=state.s)
@@ -579,6 +590,7 @@ def cmd_run(a) -> int:
                         cpl_max=cpl_max, cpl_pos=cpl_pos,
                         static_s=sol_s.delta, static_d=sol_d.delta,
                         foot_idx=foot[0], foot_off=foot[1], foot_k=foot[2],
+                        inc_idx=inc[0], inc_off=inc[1], inc_ds=inc[2],
                         summary=json.dumps(summary, default=float),
                         **{"ev_" + k: v for k, v in ev.items()})
     print(f"  saved {path} ({dt:.0f} s of history)", flush=True)
@@ -601,11 +613,26 @@ def power_law_alpha(sizes, s_min: int = S_MIN) -> tuple[float, int]:
 #: refuses an observer at z >= 0; the detail slab is in the master's own
 #: (strike, down-dip, normal) frame, sized to hold a stretch of master and
 #: the secondaries abutting it.
+#: The loading scene is the envelope's box at 0.2 km, sampled at each of
+#: LADDER_LOADS so the shells can follow the load: one readout per level,
+#: about an hour each on sixteen workers.
+LADDER_LOADS = (1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0)
 SCENES = {
     "envelope": dict(kind="box", lo=(-3.0, -8.0, -7.0), hi=(5.5, 8.0, -0.04),
                      spacing=0.1),
     "detail": dict(kind="slab", size=(0.8, 0.8, 0.24), spacing=0.0125),
+    "loading": dict(kind="box", lo=(-3.0, -8.0, -7.0), hi=(5.5, 8.0, -0.04),
+                    spacing=0.2, loads=LADDER_LOADS),
 }
+
+
+def field_path(scene: str, spacing: float | None, load: float | None) -> pathlib.Path:
+    name = f"damagezone_field_{scene}"
+    if spacing is not None:
+        name += f"_{spacing:g}"
+    if load is not None:
+        name += f"_L{load:g}"
+    return OUT / (name + ".npz")
 FIELD_FRICTION = 0.6
 #: The mollified kernel is evaluated only within this many eps of the nearest
 #: element; farther out the field is cutde's. Measured by ``field --probe``
@@ -649,6 +676,22 @@ def final_slip(kernel: str = "mollified"):
     z, s = load(kernel)
     slip = Fr.slip_cartesian(z["tris"], z["slip_dir"], z["slip"])
     return z["tris"], slip, z["count"] > 0, s
+
+
+def slip_at(lam_over_lam0: float, kernel: str = "mollified"):
+    """``(tris, slip_xyz, active, summary)`` of a run's state at a load: the
+    sum of every event's slip increments up to it, on each element's fixed
+    rake. At the end of the history it is ``final_slip`` to rounding."""
+    z, s = load(kernel)
+    if "inc_idx" not in z:
+        raise SystemExit(f"the {kernel} run has no slip increments: re-run it")
+    lam = lam_over_lam0 * float(z["lam0"])
+    n_ev = int(np.searchsorted(z["ev_lam"], lam, side="right"))
+    stop = int(z["inc_off"][n_ev])
+    amount = np.zeros(z["tris"].shape[0])
+    np.add.at(amount, z["inc_idx"][:stop], z["inc_ds"][:stop])
+    slip = Fr.slip_cartesian(z["tris"], z["slip_dir"], amount)
+    return z["tris"], slip, amount > 0, s
 
 
 def crowded_point(tris: np.ndarray, nm: int, reach: float = 0.6) -> np.ndarray:
@@ -781,7 +824,14 @@ def mollified_field(pts, tris, slip, eps, n_hat, s_hat, workers) -> np.ndarray:
 
 def cmd_field(a) -> int:
     import isosurf as I
-    tris, slip, active, s = final_slip("mollified")
+    if "loads" in SCENES[a.scene] and a.load is None:
+        raise SystemExit(f"scene {a.scene} is sampled per load: give --load")
+    if a.load is None:
+        tris, slip, active, s = final_slip("mollified")
+        shown = s["lam_end"] / s["lam0"]
+    else:
+        tris, slip, active, s = slip_at(a.load, "mollified")
+        shown = a.load
     nm = s["n_master"]
     g = grid_of(a.scene, tris, nm, a.spacing)
     pts, dims = g["pts"], g["dims"]
@@ -789,13 +839,15 @@ def cmd_field(a) -> int:
     print(f"  scene {a.scene}: grid {[int(d) for d in dims]} at {g['spacing']} km "
           f"= {g['spacing'] / EPS:.1f} eps, {npt} points x {nsrc} sources = "
           f"{npt * nsrc / 1e9:.2f} G pairs; slip from the mollified history at "
-          f"{s['lam_end'] / s['lam0']:.2f} lam0, {int(active.sum())} elements "
+          f"{shown:.2f} lam0, {int(active.sum())} elements "
           f"slipped", flush=True)
     if "centre" in g["meta"]:
         print(f"  slab centred at {np.round(g['meta']['centre'], 3).tolist()} with "
               f"{g['meta']['secondaries_within_reach']} secondary centroids within "
               f"0.6 km", flush=True)
-    n_hat, s_hat = receiver(tris, slip, nm)
+    # the receiver is the END state's at every load, so the lobes of one
+    # load can be compared with the next
+    n_hat, s_hat = receiver(tris, final_slip("mollified")[1], nm)
     print(f"  dCFS receiver: the master's mean plane, normal "
           f"{np.round(n_hat, 4).tolist()}, slip {np.round(s_hat, 4).tolist()}, "
           f"friction {FIELD_FRICTION}", flush=True)
@@ -843,12 +895,12 @@ def cmd_field(a) -> int:
                   f"{rel.max() if rel.size else np.nan:.2e}  non-finite "
                   f"{int((~np.isfinite(cm)).sum())}", flush=True)
         return 0
-    out = OUT / (f"damagezone_field_{a.scene}.npz" if a.spacing is None else
-                 f"damagezone_field_{a.scene}_{a.spacing:g}.npz")
+    out = field_path(a.scene, a.spacing, a.load)
 
     def save(**extra):
         np.savez_compressed(
             out, dims=dims, origin=g["origin"], rot=g["rot"], spacing=g["spacing"],
+            load=(np.nan if a.load is None else a.load),
             tris=tris, slip=slip, eps=EPS, scene=a.scene, scalars=np.array(I.SCALARS),
             n_hat=n_hat, s_hat=s_hat, friction=FIELD_FRICTION, n_master=nm,
             active=active, centre=np.array(g["meta"].get("centre", [np.nan] * 3)),
@@ -905,28 +957,45 @@ SHELL_LOG_MPA = (20.0, 50.0, 100.0, 200.0, 500.0)
 LOBE_LOG_MPA = (10.0, 20.0, 50.0, 100.0)
 MESH_SCALARS = ("von_mises", "dcfs")
 MAX_SHELL_TRIANGLES = 40_000
+#: The loading scene is ten fields at 0.2 km, so its shells are capped lower
+#: and its percentile levels are the END state's, the same numbers at every
+#: load, or the shells could not be compared from one load to the next.
+MAX_SHELL_TRIANGLES_LOADING = 20_000
 PAYLOAD_SCHEMA = 1
 SITE_DATA = HERE.parents[1] / "website" / "public" / "data" / "dz"
 
 
-def cmd_mesh(a) -> int:
-    """Level sets of a saved field as binary glTF, both kernels, through
-    ``isosurf``'s contour, decimation and writer; the manifest gets every
-    surface's level, counts, level error and the distance between the two
-    kernels' versions of the same shell."""
+def percentile_levels(z) -> dict:
+    """The percentile ladder's levels of one saved field, GPa, by scalar."""
+    import isosurf as I
+    scal = list(z["scalars"])
+    dims = z["dims"]
+    out = {}
+    for name in MESH_SCALARS:
+        mv = I.fill_nonfinite(z["mhs"][scal.index(name)], dims)[0]
+        if name == "dcfs":
+            out[name] = [("+", +float(np.percentile(np.abs(mv), LOBE_PERCENTILE)), 0),
+                         ("-", -float(np.percentile(np.abs(mv), LOBE_PERCENTILE)), 0)]
+        else:
+            out[name] = [(f"p{pc:g}", float(np.percentile(mv, pc)), li)
+                         for li, pc in enumerate(SHELL_PERCENTILES)]
+    return out
+
+
+def mesh_field(z, pct: dict, max_tris: int, load: float | None) -> tuple[list, float]:
+    """Level sets of one saved field as binary glTF, both kernels, through
+    ``isosurf``'s contour, decimation and writer: the surface records for
+    the manifest (level, counts, level error, the distance between the two
+    kernels' versions of the same shell) and the worst level error."""
     import hashlib
     import isosurf as I
-    path = OUT / (f"damagezone_field_{a.scene}.npz" if a.spacing is None else
-                  f"damagezone_field_{a.scene}_{a.spacing:g}.npz")
-    z = np.load(path, allow_pickle=False)
-    if "mhs" not in z:
-        raise SystemExit(f"{path} has no mollified pass yet")
     dims, spacing = z["dims"], float(z["spacing"])
     origin, rot = z["origin"], z["rot"]
     scene = str(z["scene"])
     scal = list(z["scalars"])
     out = SITE_DATA
     (out / "iso").mkdir(parents=True, exist_ok=True)
+    prefix = scene if load is None else f"{scene}.L{load:g}"
     surfaces = []
     worst = 0.0
     for name in MESH_SCALARS:
@@ -936,22 +1005,18 @@ def cmd_mesh(a) -> int:
         if nf_m or nf_c:
             print(f"  {name}: filled {nf_m} mollified and {nf_c} classical non-finite "
                   f"nodes, largest magnitude used {mag:.3e} GPa")
-        ladders = {}
+        ladders = {"pct": pct[name]}
         if name == "dcfs":
-            top = float(np.percentile(np.abs(mv), LOBE_PERCENTILE))
-            ladders["pct"] = [("+", +top, 0), ("-", -top, 0)]
             ladders["log"] = [(f"{sg}{L:g}", sg_v * L * 1e-3, li)
                               for li, L in enumerate(LOBE_LOG_MPA)
                               for sg, sg_v in (("+", 1.0), ("-", -1.0))]
         else:
-            ladders["pct"] = [(f"p{pc:g}", float(np.percentile(mv, pc)), li)
-                              for li, pc in enumerate(SHELL_PERCENTILES)]
             ladders["log"] = [(f"{L:g}", L * 1e-3, li) for li, L in enumerate(SHELL_LOG_MPA)]
         for ladder, tag, level, li in [(ld, *lv) for ld, lvs in ladders.items() for lv in lvs]:
             both = {}
             for kern, vals in (("mollified", mv), ("classical", cv)):
-                c = I.contour(vals, dims, spacing, level, max_tris=MAX_SHELL_TRIANGLES)
-                key = f"{scene}.{kern}.{name}.{ladder}.{tag}"
+                c = I.contour(vals, dims, spacing, level, max_tris=max_tris)
+                key = f"{prefix}.{kern}.{name}.{ladder}.{tag}"
                 if c is None:
                     print(f"  {key:40s} EMPTY at {level:+.4e} GPa")
                     continue
@@ -968,6 +1033,7 @@ def cmd_mesh(a) -> int:
                 surfaces.append(dict(
                     scene=scene, kernel=kern, scalar=name, ladder=ladder, level_tag=tag,
                     rung=li, rungs=len({r for _, _, r in ladders[ladder]}),
+                    **({} if load is None else dict(load=load)),
                     level_GPa=level, level_MPa=level * 1e3, file=fn,
                     triangles=int(c["triangles"].shape[0]),
                     vertices=int(c["points"].shape[0]),
@@ -986,6 +1052,36 @@ def cmd_mesh(a) -> int:
                 print(f"  {'':40s} classical to mollified: median {med * 1e3:7.1f} m, "
                       f"max {mx * 1e3:8.1f} m ({med / spacing:.3f} and "
                       f"{mx / spacing:.2f} cells)", flush=True)
+    return surfaces, worst
+
+
+def cmd_mesh(a) -> int:
+    """The shells of a scene into the site's data directory and manifest: one
+    field, or one per load for a scene sampled per load."""
+    sc = SCENES[a.scene]
+    loads = list(sc["loads"]) if "loads" in sc else [None]
+    paths = [field_path(a.scene, a.spacing, L) for L in loads]
+    paths = [p for p in paths if p.exists()]
+    if not paths:
+        raise SystemExit(f"no field saved for scene {a.scene}")
+    zs = [np.load(p, allow_pickle=False) for p in paths]
+    for p, z in zip(paths, zs):
+        if "mhs" not in z:
+            raise SystemExit(f"{p} has no mollified pass yet")
+    # the percentile levels: the END state's, so every load shares them
+    pct = percentile_levels(zs[-1])
+    max_tris = MAX_SHELL_TRIANGLES_LOADING if "loads" in sc else MAX_SHELL_TRIANGLES
+    surfaces, worst = [], 0.0
+    for z in zs:
+        load = None if "load" not in z or np.isnan(float(z["load"])) else float(z["load"])
+        if load is not None:
+            print(f"  --- load {load:g} lam0", flush=True)
+        srf, w = mesh_field(z, pct, max_tris, load)
+        surfaces += srf
+        worst = max(worst, w)
+    z = zs[-1]
+    dims, spacing, origin, rot, scene = z["dims"], float(z["spacing"]), z["origin"], z["rot"], str(z["scene"])
+    out = SITE_DATA
     man_path = out / "dz_manifest.json"
     man = json.loads(man_path.read_text()) if man_path.exists() else {}
     man.setdefault("schema", PAYLOAD_SCHEMA)
@@ -999,7 +1095,8 @@ def cmd_mesh(a) -> int:
         band_share=float(z["near"].mean()),
         shell_percentiles=list(SHELL_PERCENTILES), lobe_percentile=LOBE_PERCENTILE,
         shell_log_MPa=list(SHELL_LOG_MPA), lobe_log_MPa=list(LOBE_LOG_MPA),
-        max_triangles=MAX_SHELL_TRIANGLES,
+        max_triangles=max_tris,
+        **({"loads": [float(np.asarray(zz["load"])) for zz in zs]} if "loads" in sc else {}),
         centre=([float(v) for v in z["centre"]] if np.isfinite(z["centre"]).all()
                 else None))
     man["receiver"] = dict(normal=[float(v) for v in z["n_hat"]],
@@ -1095,6 +1192,7 @@ STANDOFF_BINS = np.array([2.0, 3.0, 5.0, 10.0, 20.0, 50.0, 100.0, 250.0])
 def load(kernel: str):
     z = np.load(OUT / f"damagezone_{kernel}.npz", allow_pickle=False)
     return z, json.loads(str(z["summary"]))
+
 
 
 def ccdf(x):
@@ -1416,6 +1514,9 @@ def main(argv=None) -> int:
     v.add_argument("--probe", type=int, default=0, metavar="N",
                    help="time N points stratified by distance, compare the kernels, "
                         "save nothing")
+    v.add_argument("--load", type=float, default=None, metavar="LAM",
+                   help="the history's state at LAM x lam0 instead of its end "
+                        "(required for a scene sampled per load)")
     v.add_argument("--spacing", type=float, default=None,
                    help="override the scene's spacing (km): a coarse preview, saved "
                         "under its own name")
