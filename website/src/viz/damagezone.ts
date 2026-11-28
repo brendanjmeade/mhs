@@ -47,7 +47,7 @@ import "@babylonjs/loaders/glTF/2.0";
 // ---------------------------------------------------------------- payload --
 interface ArrayRec { file: string; dtype: string; shape: number[]; bytes: number }
 interface Surface {
-  scene: string; kernel: string; scalar: string; level_tag: string; rung: number;
+  scene: string; kernel: string; scalar: string; ladder?: string; level_tag: string; rung: number; rungs?: number;
   level_GPa: number; level_MPa: number; file: string; triangles: number;
   area_km2: number; pieces: number;
   distance_to_other_kernel_km?: { median: number; max: number };
@@ -132,7 +132,10 @@ const PAINT_LABEL: Record<Paint, string> = {
   first: "load at first failure, λ/λ₀", count: "failures per element",
   slip: "cumulative slip (m)",
 };
-const RUNG_COLOURS = [[0.20, 0.42, 0.72], [0.25, 0.66, 0.68], [0.95, 0.72, 0.30], [0.90, 0.33, 0.24]];
+const RUNG_COLOURS = [[0.20, 0.42, 0.72], [0.25, 0.66, 0.68], [0.55, 0.75, 0.45], [0.95, 0.72, 0.30], [0.90, 0.33, 0.24]];
+const MAX_RUNGS = 5;
+/** A shell's rung as a fraction of its ladder, 0 the outermost, 1 the innermost. */
+const rungFrac = (s: Surface) => { const n = s.rungs ?? 4; return n > 1 ? s.rung / (n - 1) : 1; };
 const LOBE_COLOURS: Record<string, number[]> = { "+": [0.86, 0.26, 0.22], "-": [0.22, 0.42, 0.78] };
 const UNSLIPPED = [0.16, 0.17, 0.20];
 const LOCKED = [0.30, 0.31, 0.34];
@@ -292,14 +295,16 @@ export class DzScene {
     if (hit) return hit;
     const r = await SceneLoader.ImportMeshAsync("", base, s.file, this.scene);
     const meshes = r.meshes.filter((m) => m.getTotalVertices() > 0);
-    const colour = s.scalar === "dcfs" ? LOBE_COLOURS[s.level_tag] : RUNG_COLOURS[s.rung % RUNG_COLOURS.length];
+    const f = rungFrac(s);
+    const colour = s.scalar === "dcfs" ? LOBE_COLOURS[s.level_tag[0]]
+      : RUNG_COLOURS[Math.round(f * (RUNG_COLOURS.length - 1))];
     for (const m of meshes) {
       const mat = new PBRMaterial(s.file + "_mat", this.scene);
       mat.albedoColor = new Color3(colour[0], colour[1], colour[2]);
       mat.emissiveColor = new Color3(colour[0] * 0.12, colour[1] * 0.12, colour[2] * 0.12);
       mat.metallic = 0.0;
       mat.roughness = 0.35;
-      mat.alpha = s.scalar === "dcfs" ? 0.5 : 0.28 + 0.16 * s.rung;
+      mat.alpha = s.scalar === "dcfs" ? 0.3 + 0.3 * f : 0.25 + 0.5 * f;
       mat.transparencyMode = Material.MATERIAL_ALPHABLEND;
       mat.backFaceCulling = false;
       mat.twoSidedLighting = true;
@@ -345,6 +350,12 @@ export class DzScene {
     this.camera.alpha = a; this.camera.beta = b; this.camera.radius = r;
   }
 
+  /** Look at a point from the current direction, at a given distance. */
+  focus(c: number[], radius: number) {
+    this.camera.target = new Vector3(c[0], c[1], c[2]);
+    this.camera.radius = radius;
+  }
+
   screenshot(): string {
     this.scene.render();
     return this.canvas.toDataURL("image/png");
@@ -378,7 +389,7 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   const kernels = Object.keys(man.kernels);
   // The initial state can be set from the query string, so a view is a link:
   // ?kernel=classical&paint=slip&load=1.5&shells=envelope&scalar=dcfs
-  //  &shellkernel=classical&rungs=2&cut=1.2&faults=master&view=strike
+  //  &shellkernel=classical&ladder=log&rungs=2&cut=1.2&faults=master&view=strike
   const q = new URLSearchParams(location.search);
   const pick = <T extends string>(key: string, allowed: readonly T[], dflt: T): T => {
     const v = q.get(key);
@@ -395,8 +406,9 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   let playing = false;
   let shellScene = pick("shells", ["none", ...sceneNames], "none");
   let shellScalar = pick("scalar", ["von_mises", "dcfs"] as const, "von_mises");
+  let ladder = pick("ladder", ["pct", "log"] as const, "pct");
   let shellKernel = pick("shellkernel", ["mollified", "classical"] as const, "mollified");
-  let rungs = Math.round(num("rungs", 3, 1, 4));
+  let rungs = Math.round(num("rungs", 3, 1, MAX_RUNGS));
   let cut: number | null = q.has("cut") ? num("cut", 0, -1e9, 1e9) : null;
   const view0 = pick("view", ["oblique", "strike", "cross", "top"] as const, "oblique");
   const faults0 = pick("faults", ["both", "master", "population", "none"] as const, "both");
@@ -556,7 +568,9 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
       shellScalar, (v) => { shellScalar = v; void refreshShells(); });
   sel("shellkernel", [["mollified", "mollified"], ["classical", "classical"]], shellKernel,
       (v) => { shellKernel = v; void refreshShells(); });
-  range("rungs", 1, 4, 1, rungs, (v) => `${v} shell${v > 1 ? "s" : ""}`, (v) => { rungs = v; void refreshShells(); });
+  sel("ladder", [["pct", "percentiles of the field"], ["log", "20, 50, 100, 200, 500 MPa"]], ladder,
+      (v) => { ladder = v; void refreshShells(); });
+  range("rungs", 1, MAX_RUNGS, 1, rungs, (v) => `${v} shell${v > 1 ? "s" : ""}`, (v) => { rungs = v; void refreshShells(); });
   const { lo, hi } = man.box;
   range("cut", lo[0] - 0.5, hi[0] + 0.5, 0.05, cut ?? hi[0] + 0.5, (v) => v > hi[0] + 0.4 ? "no cut" : `x < ${v.toFixed(2)} km`,
         (v) => { cut = v > hi[0] + 0.4 ? null : v; view.setCut(cut); });
@@ -575,19 +589,27 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   });
 
   async function refreshShells() {
+    // the innermost `rungs` levels of the chosen ladder (a lobe pair counts once)
     const want = (man.surfaces ?? []).filter((s) =>
       s.scene === shellScene && s.kernel === shellKernel && s.scalar === shellScalar &&
-      (s.scalar === "dcfs" || s.rung >= 4 - rungs));
+      (s.ladder ?? "pct") === ladder && s.rung >= (s.rungs ?? 4) - rungs);
     if (shellScene === "none" || !want.length) {
       await view.showShells(base, []);
       writeLegend();
       return;
     }
     status.textContent = "loading shells…";
+    // a scene with a centre is a slab somewhere inside the system: fly to it
+    const sc = man.scenes?.[shellScene];
+    if (sc?.centre) {
+      const g = sc.grid;
+      view.focus(sc.centre, 3 * Math.max(...g.dims) * g.spacing);
+    }
     try {
       const ok = await view.showShells(base, want);
       if (ok) status.textContent = want.map((s) =>
-        `${s.scalar === "dcfs" ? "dCFS " + s.level_tag : "p" + s.level_tag.slice(1)} ${s.level_MPa.toFixed(2)} MPa, ${s.triangles} tri`).join("; ");
+        `${s.scalar === "dcfs" ? "dCFS " : ""}${s.level_MPa.toFixed(s.level_MPa % 1 ? 1 : 0)} MPa` +
+        `${(s.ladder ?? "pct") === "pct" && s.scalar !== "dcfs" ? " (" + s.level_tag + ")" : ""}, ${s.triangles} tri`).join("; ");
     } catch (e) {
       status.textContent = `shells failed: ${e}`;
     }

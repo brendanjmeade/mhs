@@ -891,12 +891,18 @@ def cmd_field(a) -> int:
 
 
 # ----------------------------------------------------------------- mesh --
-#: The nested shells: percentiles of the MOLLIFIED scalar inside each box,
-#: both kernels contoured at the same numbers (``isosurf.LEVEL_PERCENTILES``'s
-#: rule, with more rungs because the page stacks them as translucent nested
-#: shells). dCFS takes the +- lobes at one magnitude.
+#: The nested shells, two ladders. "pct": percentiles of the MOLLIFIED scalar
+#: inside each box, both kernels contoured at the same numbers
+#: (``isosurf.LEVEL_PERCENTILES``'s rule, with more rungs because the page
+#: stacks them as translucent nested shells); dCFS takes the +- lobes at one
+#: magnitude. "log": fixed levels in MPa, 1-2-5 per decade, the same numbers
+#: in every scene, so the low rungs are the connected far-field envelopes
+#: (20 MPa encloses 79 % of the envelope box, 50 MPa 30 %, 100 MPa 9 %) and a
+#: level the scene's field never crosses is simply absent.
 SHELL_PERCENTILES = (80.0, 95.0, 99.0, 99.8)
 LOBE_PERCENTILE = 99.0
+SHELL_LOG_MPA = (20.0, 50.0, 100.0, 200.0, 500.0)
+LOBE_LOG_MPA = (10.0, 20.0, 50.0, 100.0)
 MESH_SCALARS = ("von_mises", "dcfs")
 MAX_SHELL_TRIANGLES = 40_000
 PAYLOAD_SCHEMA = 1
@@ -930,16 +936,22 @@ def cmd_mesh(a) -> int:
         if nf_m or nf_c:
             print(f"  {name}: filled {nf_m} mollified and {nf_c} classical non-finite "
                   f"nodes, largest magnitude used {mag:.3e} GPa")
+        ladders = {}
         if name == "dcfs":
             top = float(np.percentile(np.abs(mv), LOBE_PERCENTILE))
-            levels = [("+", +top), ("-", -top)]
+            ladders["pct"] = [("+", +top, 0), ("-", -top, 0)]
+            ladders["log"] = [(f"{sg}{L:g}", sg_v * L * 1e-3, li)
+                              for li, L in enumerate(LOBE_LOG_MPA)
+                              for sg, sg_v in (("+", 1.0), ("-", -1.0))]
         else:
-            levels = [(f"p{pc:g}", float(np.percentile(mv, pc))) for pc in SHELL_PERCENTILES]
-        for li, (tag, level) in enumerate(levels):
+            ladders["pct"] = [(f"p{pc:g}", float(np.percentile(mv, pc)), li)
+                              for li, pc in enumerate(SHELL_PERCENTILES)]
+            ladders["log"] = [(f"{L:g}", L * 1e-3, li) for li, L in enumerate(SHELL_LOG_MPA)]
+        for ladder, tag, level, li in [(ld, *lv) for ld, lvs in ladders.items() for lv in lvs]:
             both = {}
             for kern, vals in (("mollified", mv), ("classical", cv)):
                 c = I.contour(vals, dims, spacing, level, max_tris=MAX_SHELL_TRIANGLES)
-                key = f"{scene}.{kern}.{name}.{tag}"
+                key = f"{scene}.{kern}.{name}.{ladder}.{tag}"
                 if c is None:
                     print(f"  {key:40s} EMPTY at {level:+.4e} GPa")
                     continue
@@ -954,7 +966,8 @@ def cmd_mesh(a) -> int:
                                                  color=(0.5, 0.5, 0.5), roughness=0.4)])
                 area, pieces = I.surface_extent(c["polydata"])
                 surfaces.append(dict(
-                    scene=scene, kernel=kern, scalar=name, level_tag=tag, rung=li,
+                    scene=scene, kernel=kern, scalar=name, ladder=ladder, level_tag=tag,
+                    rung=li, rungs=len({r for _, _, r in ladders[ladder]}),
                     level_GPa=level, level_MPa=level * 1e3, file=fn,
                     triangles=int(c["triangles"].shape[0]),
                     vertices=int(c["points"].shape[0]),
@@ -985,6 +998,7 @@ def cmd_mesh(a) -> int:
         spacing_over_eps=spacing / EPS, band_eps=float(z["band_eps"]),
         band_share=float(z["near"].mean()),
         shell_percentiles=list(SHELL_PERCENTILES), lobe_percentile=LOBE_PERCENTILE,
+        shell_log_MPa=list(SHELL_LOG_MPA), lobe_log_MPa=list(LOBE_LOG_MPA),
         max_triangles=MAX_SHELL_TRIANGLES,
         centre=([float(v) for v in z["centre"]] if np.isfinite(z["centre"]).all()
                 else None))

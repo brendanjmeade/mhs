@@ -52,6 +52,7 @@ const sections = [
       <label data-ctl="shells"><span>shells</span></label>
       <label data-ctl="scalar"><span>scalar</span></label>
       <label data-ctl="shellkernel"><span>kernel</span></label>
+      <label data-ctl="ladder"><span>levels</span></label>
       <label data-ctl="rungs"><span>rungs</span></label>
     </div>
     <div class="panel">
@@ -181,7 +182,14 @@ const sections = [
     zone. Von Mises stress at the 80th, 95th, 99th and 99.8th percentiles of
     the mollified field in the box, both kernels at the same numbers; the
     Coulomb lobes are &plusmn; the 99th percentile of |&Delta;CFS| on the
-    master's own mean plane and slip direction.
+    master's own mean plane and slip direction. The second ladder is
+    logarithmic and physical: 20, 50, 100, 200 and 500&nbsp;MPa of von Mises
+    stress, &plusmn;10, 20, 50 and 100&nbsp;MPa of &Delta;CFS, the same
+    numbers in both scenes. Its low rungs are the connected far-field
+    envelopes the percentiles never reach (20&nbsp;MPa encloses 79&nbsp;% of
+    the envelope box, 50&nbsp;MPa 30&nbsp;%, 100&nbsp;MPa 9&nbsp;%), open
+    where they meet the box; a level a scene's field never crosses is
+    absent from it.
   </p>
   <p>
     The mollified readout costs 37&nbsp;&micro;s per observer&ndash;source
@@ -194,6 +202,21 @@ const sections = [
     0.1&nbsp;% and 2.1&nbsp;% at 6&ndash;10&nbsp;eps, and
     0.004&nbsp;% and 0.05&nbsp;% beyond twenty. The saved field carries every
     point's distance so the line can be drawn elsewhere.
+  </p>
+  <p>
+    What the shells show is the same statement at two scales. In the
+    envelope, the 80th-percentile shells of the two kernels enclose
+    481 and 494&nbsp;km&sup2; and sit a median of 3&nbsp;m apart: away from
+    the faults the kernels are one kernel. At the 99.8th percentile the
+    classical shell is twice the mollified one, 64 against 32&nbsp;km&sup2;,
+    in 1046 pieces against 302, because the classical field is singular at
+    every element edge and the mollified one is bounded. In the detail slab,
+    at 0.6&nbsp;eps, the 99th-percentile shell is 0.14&nbsp;km&sup2; in two
+    pieces on the mollified kernel and 0.55&nbsp;km&sup2; in 176 pieces on
+    the classical one; at the 99.8th, 0.04 in four against 0.31 in 184; the
+    positive Coulomb lobe, 0.03&nbsp;km&sup2; in one piece against 0.14 in
+    150. The classical shells are not wrong there, they are the edges of the
+    elements; the mollified shells are what a fault of finite width does.
   </p>
 
   <h2 id="what-this-is-and-is-not">What this is, and is not</h2>
