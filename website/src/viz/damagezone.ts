@@ -35,6 +35,7 @@ import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
 import { VertexBuffer } from "@babylonjs/core/Buffers/buffer";
 import { CreateLines } from "@babylonjs/core/Meshes/Builders/linesBuilder";
+import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { Material } from "@babylonjs/core/Materials/material";
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader";
@@ -198,6 +199,9 @@ export class DzScene {
   private colours: Float32Array[] = [];      // per mesh, 4 per vertex
   private shells: AbstractMesh[] = [];
   private shellRoots = new Map<string, AbstractMesh[]>();
+  private pipe!: DefaultRenderingPipeline;
+  private trace!: LinesMesh;
+  light = false;   // the plate: dark (default) or white
   private box: { lo: number[]; hi: number[] };
   private n = 0;
   private nm = 0;
@@ -205,13 +209,10 @@ export class DzScene {
     this.engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true }, true);
     this.scene = new Scene(this.engine);
     this.scene.useRightHandedSystem = true;
-    // the clear colour is tone-mapped with everything else, so it is set dark
-    this.scene.clearColor = new Color4(0.028, 0.032, 0.046, 1);
     // A synthetic studio for the PBR materials: a bright sky, a dark floor and
     // two softboxes, so glossy surfaces have something to reflect. Built in
     // code so the page ships no environment file.
     this.scene.environmentTexture = studioEnvironment(this.scene);
-    this.scene.environmentIntensity = 1.1;
     this.box = man.box;
     const c = this.centre();
     this.camera = new ArcRotateCamera("cam", -1.0, 1.1, 30, c, this.scene);
@@ -232,20 +233,17 @@ export class DzScene {
     fill.intensity = 0.8;
     fill.diffuse = new Color3(0.82, 0.90, 1.0);
     // anti-aliasing, a touch of sharpening and bloom, filmic tone mapping
-    const pipe = new DefaultRenderingPipeline("look", true, this.scene, [this.camera]);
+    const pipe = this.pipe = new DefaultRenderingPipeline("look", true, this.scene, [this.camera]);
     pipe.fxaaEnabled = true;
     pipe.sharpenEnabled = true;
     pipe.sharpen.edgeAmount = 0.25;
     pipe.bloomEnabled = true;
-    pipe.bloomThreshold = 0.55;
-    pipe.bloomWeight = 0.35;
     pipe.bloomKernel = 64;
     pipe.bloomScale = 0.5;
     pipe.imageProcessingEnabled = true;
     pipe.imageProcessing.toneMappingEnabled = true;
     pipe.imageProcessing.toneMappingType = 1;   // ACES
-    pipe.imageProcessing.exposure = 1.5;
-    pipe.imageProcessing.contrast = 1.25;
+    this.setLook(false);
     this.engine.runRenderLoop(() => this.scene.render());
     addEventListener("resize", () => this.engine.resize());
   }
@@ -303,6 +301,8 @@ export class DzScene {
     }, this.scene);
     trace.color = new Color3(1, 1, 1);
     trace.alpha = 0.9;
+    this.trace = trace;
+    this.setLook(this.light);
     this.view("oblique");
   }
 
@@ -366,18 +366,15 @@ export class DzScene {
       // default), which is what reads as glass; the clear coat adds the
       // sharp highlight of the key light.
       const mat = new PBRMaterial(s.file + "_mat", this.scene);
-      mat.albedoColor = new Color3(colour[0], colour[1], colour[2]);
-      // self-lit: the colour glows through the glass and the bloom picks it up
-      mat.emissiveColor = new Color3(colour[0] * 0.45, colour[1] * 0.45, colour[2] * 0.45);
+      mat.metadata = { colour, f, lobe: s.scalar === "dcfs" };
       mat.metallic = 0.0;
       mat.roughness = 0.10;
       mat.specularIntensity = 1.0;
-      mat.environmentIntensity = 1.0;
       mat.clearCoat.isEnabled = true;
       mat.clearCoat.intensity = 1.0;
       mat.clearCoat.roughness = 0.04;
-      mat.alpha = s.scalar === "dcfs" ? 0.35 + 0.3 * f : 0.28 + 0.42 * f;
       mat.transparencyMode = Material.MATERIAL_ALPHABLEND;
+      this.dressShell(mat);
       mat.backFaceCulling = false;
       mat.twoSidedLighting = true;
       mat.needDepthPrePass = true;
@@ -389,6 +386,52 @@ export class DzScene {
     // every shell under it, whatever the shells' own state
     this.shellRoots.set(s.file, meshes);
     return meshes;
+  }
+
+  /** Colour, glow and transparency of one shell under the current look. */
+  private dressShell(mat: PBRMaterial) {
+    const { colour, f, lobe } = mat.metadata as { colour: number[]; f: number; lobe: boolean };
+    if (this.light) {
+      // on white the glass is a tinted body, darker and denser, with the
+      // studio's highlights for the gloss and almost no glow of its own
+      const k = 0.62;
+      mat.albedoColor = new Color3(colour[0] * k, colour[1] * k, colour[2] * k);
+      mat.emissiveColor = new Color3(colour[0] * 0.04, colour[1] * 0.04, colour[2] * 0.04);
+      mat.environmentIntensity = 0.45;
+      mat.alpha = lobe ? 0.5 + 0.3 * f : 0.45 + 0.4 * f;
+    } else {
+      // self-lit: the colour glows through the glass and the bloom picks it up
+      mat.albedoColor = new Color3(colour[0], colour[1], colour[2]);
+      mat.emissiveColor = new Color3(colour[0] * 0.45, colour[1] * 0.45, colour[2] * 0.45);
+      mat.environmentIntensity = 1.0;
+      mat.alpha = lobe ? 0.35 + 0.3 * f : 0.28 + 0.42 * f;
+    }
+  }
+
+  /** The plate: a dark one that glows, or a white one that is printed. */
+  setLook(light: boolean) {
+    this.light = light;
+    const ip = this.pipe.imageProcessing;
+    if (light) {
+      // no tone curve on the white plate: ACES would turn the paper grey
+      this.scene.clearColor = new Color4(0.985, 0.985, 0.98, 1);
+      this.pipe.bloomEnabled = false;
+      ip.toneMappingEnabled = false;
+      ip.exposure = 1.0; ip.contrast = 1.05;
+      this.scene.environmentIntensity = 0.7;
+    } else {
+      // the clear colour is tone-mapped with everything else, so it is set dark
+      this.scene.clearColor = new Color4(0.028, 0.032, 0.046, 1);
+      this.pipe.bloomEnabled = true;
+      this.pipe.bloomThreshold = 0.55;
+      this.pipe.bloomWeight = 0.35;
+      ip.toneMappingEnabled = true;
+      ip.exposure = 1.5; ip.contrast = 1.25;
+      this.scene.environmentIntensity = 1.1;
+    }
+    if (this.trace) { this.trace.color = light ? new Color3(0.1, 0.1, 0.12) : new Color3(1, 1, 1); }
+    for (const [, meshes] of this.shellRoots)
+      for (const m of meshes) if (m.material instanceof PBRMaterial) this.dressShell(m.material);
   }
 
   private seq = 0;
@@ -461,7 +504,7 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   const kernels = Object.keys(man.kernels);
   // The initial state can be set from the query string, so a view is a link:
   // ?kernel=classical&paint=slip&load=1.5&shells=envelope&scalar=dcfs
-  //  &shellkernel=classical&ladder=log&rungs=2&cut=1.2&faults=master&view=strike
+  //  &shellkernel=classical&ladder=log&rungs=2&cut=1.2&faults=master&view=strike&look=light
   const q = new URLSearchParams(location.search);
   const pick = <T extends string>(key: string, allowed: readonly T[], dflt: T): T => {
     const v = q.get(key);
@@ -484,6 +527,7 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   let cut: number | null = q.has("cut") ? num("cut", 0, -1e9, 1e9) : null;
   const view0 = pick("view", ["oblique", "strike", "cross", "top"] as const, "oblique");
   const faults0 = pick("faults", ["both", "master", "population", "none"] as const, "both");
+  const look0 = pick("look", ["dark", "light"] as const, "dark");
 
   const sel = (name: string, opts: [string, string][], value: string, onChange: (v: string) => void) => {
     const wrap = root.querySelector<HTMLElement>(`[data-ctl="${name}"]`);
@@ -653,6 +697,11 @@ export async function startDz(root: HTMLElement, baseUrl: string) {
   });
   if (faults0 !== "both") view.setFaults(faults0 === "master", faults0 === "population");
   for (const v of ["oblique", "strike", "cross", "top"] as View[]) btn("view", v, () => view.view(v));
+  sel("look", [["dark", "dark plate"], ["light", "white plate"]], look0, (v) => {
+    view.setLook(v === "light");
+    canvasEl.style.background = v === "light" ? "#fbfbfa" : "#0b0d12";
+  });
+  if (look0 === "light") { view.setLook(true); canvasEl.style.background = "#fbfbfa"; }
   btn("shot", "save PNG", () => {
     const a = document.createElement("a");
     a.href = view.screenshot();
